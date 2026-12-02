@@ -365,7 +365,7 @@ function shell(){
   const nav=[['fleet','Fleet'],['missions','Missions'],['sites','Sites'],['alerts','Alerts'],['admin','Administration']];
   document.getElementById('rail').innerHTML=nav.map(([k,t])=>`<button title="${t}" data-a="page" data-v="${k}" class="${S.page===k||(k==='fleet'&&S.page==='robot')?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${k==='alerts'?'<span class="badge">'+ALERTS.filter(a=>inDom(dom(byId(a.robot)))).length+'</span>':''}</button>`).join('');
   const cnt=d=>ROBOTS.filter(r=>d==='all'||dom(r)===d).length;
-  document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="all ${allOn()?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${S.dom===d}" class="${S.dom===d?'on':''}" style="--c:${col(d)}"><i></i>${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
+  document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="all ${allOn()?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${inDom(d)}" class="${inDom(d)?'on':''}" style="--c:${col(d)}"><i></i>${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
   <div class="clock">Simulation snapshot</div>`;
 }
 const scope=()=>allOn()?'All domains':DOMAINS[S.dom];
