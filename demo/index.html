@@ -2239,7 +2239,7 @@ $('dBalance').querySelector('tbody').innerHTML = BALANCE.map(([n, a, p, c, l]) =
 
 // --- notifications, clock, camera director (same UI and timing as resort-cad-3d)
 let simT = 0, speedMul = 1, playing = true;
-const MOTION = FLEETVIEW ? 0.5 : 2, MOTION_PEOPLE = 6;   // vehicles 2x, people 6x: a 2 km walk takes ~15 simulated minutes. Speeds are 4x real m/s, so 2 = 8x real time on screen (pod 44 m/s). Fleet frame: 0.5 = 2x real time (pod 11 m/s, delivery robot 4.7 m/s; founder 2026-12-02: 8x was too fast)
+const MOTION = FLEETVIEW ? 1 : 2, MOTION_PEOPLE = 6;   // vehicles 2x, people 6x: a 2 km walk takes ~15 simulated minutes. Speeds are 4x real m/s, so 2 = 8x real time on screen (pod 44 m/s). Fleet frame: 1 = 4x real time (pod 22 m/s, delivery robot 9.5 m/s; founder 2026-12-02: 8x was too fast, 2x too slow)
 const clockText = () => { const m = START_MIN + Math.floor(simT); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 function notify() {}                                                           // the operations log and the map notes are gone (founder 2026-10-19)
 const waiters = [];
