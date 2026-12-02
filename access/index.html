@@ -47,7 +47,7 @@ body.site.access .alt a { color: var(--accent); text-decoration: none; }
   var to = new URLSearchParams(location.search).get('to') || '/demo/';
   if (!/^\/(?!\/)/.test(to)) to = '/demo/';
   function go() { location.replace(to); }
-  try { if (localStorage.getItem(KEY) === H) { go(); return; } } catch (e) {}
+  go(); return;                                    // the access code is off (founder 2026-12-02): old links to /access/ go straight to the target
   async function sha256(s) {
     var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
     return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');

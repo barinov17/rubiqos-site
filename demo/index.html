@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex"><script>(function(){var H='b6e96f84258c1746306bd9e8f4cd9adbccfb35696c7cd4cc4212ff3eac574ff2';try{if(localStorage.getItem('rq.access')===H)return;}catch(e){}location.replace('/access/?to='+encodeURIComponent(location.pathname+location.search+location.hash));})();</script>
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="/site.css?v=20261101a">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,6 +21,10 @@
   html, body { margin: 0; }
   body { font-family: var(--body); color: var(--ink); background: #f3f5f8; }
   #stageRow { position: relative; display: flex; height: calc(100vh - var(--navh, 0px)); min-height: 520px; }   /* the map fills the visible screen; --navh comes from site.css */
+  html.fleet .sitenav, html.fleet #layersPanel, html.fleet #bottomBar, html.fleet #appPanel, html.fleet #dash, html.fleet #bApp, html.fleet #tip, html.fleet #vcard, html.fleet .gpin, html.fleet #gtBan { display: none !important; }   /* ?fleet=1: the scene only (Fleet management page) */
+  html.fleet body { overflow: hidden; } html.fleet #stageRow { height: 100vh; min-height: 0; }
+  #fleetOv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; font-family: Lexend, "DM Sans", system-ui, sans-serif; }
+  #fleetOv .u { pointer-events: auto; cursor: pointer; }
   #stage { position: relative; flex: 1 1 auto; min-width: 0; height: 100%; overflow: hidden; background: #e4e9f0; -webkit-user-select: none; user-select: none; }   /* founder 2026-10-20: dragging the map must not select the pin and label texts */
   #c { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; }
   .panel { position: absolute; background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -183,7 +187,7 @@
 </style>
 </head>
 <body>
-<div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/">Home</a><a href="/demo/" class="on">Live demo</a><a href="/proforma/">Proforma</a><a href="/simulation/">Simulation</a><a href="/market/">Resort Market Overview</a><a href="/robots/">Robots</a><a href="/fleet/">Fleet management</a><a href="/particles/">Particles</a></nav><span></span></div></div>
+<div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/">Home</a><a href="/demo/" class="on">Live demo</a><a href="/proforma/">Proforma</a><a href="/simulation/">Simulation</a><a href="/market/">Resort Market Overview</a><a href="/robots/">Robots</a><a href="/fleet/">Fleet management</a></nav><span></span></div></div>
 <div id="stageRow">
 <div id="stage">
 <canvas id="c"></canvas>
@@ -249,6 +253,8 @@ THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const $ = id => document.getElementById(id);
 const HEADLESS = new URLSearchParams(location.search).has('headless');        // the proforma's hidden frame: simulation only, nothing drawn
+const FLEETVIEW = new URLSearchParams(location.search).has('fleet');              // the Fleet management page's frame: the same scene, locked top-down, no demo UI (part 61)
+if (FLEETVIEW) document.documentElement.classList.add('fleet');
 const GLB = 'resort-masterplan.glb';
 const MANIFEST = 'resort-masterplan.manifest.json';
 const SKY = 0x9cc7e0;
@@ -664,11 +670,12 @@ function pick() {
   if (v && (!hit || v.distance <= hit.distance + 3)) { let g = v.object; while (g && !g.userData.vehicle) g = g.parent; return { vehicle: g.userData.vehicle }; }
   return hit ? { object: hit.object } : null;
 }
-canvas.addEventListener('pointermove', e => { pointer = stageXY(e); hoverDirty = true; });
+canvas.addEventListener('pointermove', e => { if (FLEETVIEW) return; pointer = stageXY(e); hoverDirty = true; });
 canvas.addEventListener('pointerleave', () => { if (!pinned) setHover(null); });
 let downAt = null;
 canvas.addEventListener('pointerdown', e => { const q = stageXY(e); downAt = [q.x, q.y]; });
 canvas.addEventListener('pointerup', e => {
+  if (FLEETVIEW) return;                                                           // the fleet frame has its own unit dots (part 61)
   const q = stageXY(e); if (!downAt || Math.hypot(q.x - downAt[0], q.y - downAt[1]) > 4) return;
   const p = pick();
   if (p && p.vehicle) { startFollow(p.vehicle, q); return; }                   // click on a vehicle: the camera locks on it (founder 2026-10-19)
@@ -2249,8 +2256,8 @@ canvas.addEventListener('wheel', e => {
   const off = camera.position.clone().sub(controls.target), dist = off.length();
   const px = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1, dx = e.deltaX * px, dy = e.deltaY * px;
   const wheelMouse = e.deltaX === 0 && Math.abs(dy) >= 50 && Number.isInteger(dy);
-  const swipeSideways = !e.altKey && !e.shiftKey && Math.abs(dx) > Math.abs(dy) * 2;
-  if (e.altKey || swipeSideways) {                                           // orbit
+  const swipeSideways = !FLEETVIEW && !e.altKey && !e.shiftKey && Math.abs(dx) > Math.abs(dy) * 2;   // the fleet frame is locked top-down: no orbit
+  if ((e.altKey && !FLEETVIEW) || swipeSideways) {                                          // orbit
     const sph = new THREE.Spherical().setFromVector3(off);
     sph.theta -= dx * 0.0045; sph.phi = THREE.MathUtils.clamp(sph.phi - dy * 0.0045, 0.06, controls.maxPolarAngle);
     off.setFromSpherical(sph); camera.position.copy(controls.target).add(off);
@@ -2259,7 +2266,7 @@ canvas.addEventListener('wheel', e => {
     const d = THREE.MathUtils.clamp(off.length(), controls.minDistance, controls.maxDistance); off.setLength(d);
     camera.position.copy(controls.target).add(off);
   } else {                                                                   // Shift: pan along the ground plane
-    const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+    const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd); fwd.y = 0; if (FLEETVIEW) fwd.set(0, 0, -1); fwd.normalize();
     const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
     const k = dist * 0.0014; const move = right.multiplyScalar(dx * k).add(fwd.multiplyScalar(-dy * k));
     controls.target.add(move); camera.position.add(move);
@@ -3871,6 +3878,71 @@ window.__advance = async sec => { for (let t = 0; t < sec; t += 0.05) { tick(0.0
 window.__follow = id => { const v = ambient.find(f => f.id === id) || yachtMovers.find(y => y.id === id) || actors[id]; if (v) startFollow(v); else stopFollow(); };   // console / QA: lock the camera on a vehicle by id (P4, T1, SH-1, HELI …)
 window.__look = (x, z, dist = 300, elev = 0.6) => { setAutoCam(false); flyTo(new THREE.Vector3(x, 0, z), new THREE.Vector3(x + dist * 0.5, dist * elev, z + dist * 0.6), 0.05); };
 Object.assign(window, { __scene: scene, __model: model, __OVER: OVER, __controls: controls, __islandBox: islandBox, __byName: byName, __A: A, __actors: actors, __fleet: ambient, __cam: camera, __flyToZone: flyToZone, __setZoneFilter: setZoneFilter, __roadR: roadR, __walkR: walkR, __manifest: manifest, __people: people, __hoverSel: hoverSel, __hoverHtml: hoverHtml, __seaR: seaR, __noRoute: noRoute, __heli: heli, __HELI: HELI, __applyMapStyle: applyMapStyle, __renderer: renderer, __composer: composer, __tick: tick, __berths: berths, __yachts: yachtMovers, __yachtDepart: yachtDepart, __yachtArrive: yachtArrive, __POI: POI, __ops: ops, __podJobs: podJobs });
+// ===== Fleet management frame (?fleet=1, founder 2026-12-02): the live scene replaces the 2D map of prototype/fleet-platform.
+// The view is locked top-down (north up): drag = pan, wheel = zoom, no orbit. The parent page sends what to draw over the scene
+// ({rq:'fleet', shapes, units}); this part projects it each frame: dashed zones (lawn, beach …), routes, and one dot per unit.
+// A unit that the simulation has (ambient fleet, yachts) takes its live position; the others stay at the point the page gave.
+if (FLEETVIEW) {
+  camera.fov = 24; camera.updateProjectionMatrix();                              // a long lens: buildings do not lean at the frame edges
+  scene.fog.near = 9000; scene.fog.far = 30000;
+  controls.minPolarAngle = controls.maxPolarAngle = 0.0005; controls.minAzimuthAngle = controls.maxAzimuthAngle = 0;
+  controls.enableRotate = false; controls.screenSpacePanning = false;
+  controls.mouseButtons.LEFT = THREE.MOUSE.PAN; controls.touches.ONE = THREE.TOUCH.PAN;
+  const topFrame = () => {
+    const c = islandBox.getCenter(new THREE.Vector3()), s = islandBox.getSize(new THREE.Vector3()), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const dist = Math.max(s.x / (2 * t * camera.aspect), s.z / (2 * t)) * 1.06; c.y = 0;
+    return { target: c, pos: c.clone().add(new THREE.Vector3(0, dist, dist * 0.0005)) };
+  };
+  let moved = false; controls.addEventListener('start', () => { moved = true; }); canvas.addEventListener('wheel', () => { moved = true; }, { passive: true });
+  const place = () => { OVER = topFrame(); if (!moved) { camera.position.copy(OVER.pos); controls.target.copy(OVER.target); controls.update(); } };
+  window.__reframe = place; place();
+  castOn(() => false);                                                           // the demo's own vehicle icons are off: the page's dots replace them
+
+  const NS = 'http://www.w3.org/2000/svg', el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const ov = el('svg', { id: 'fleetOv' }); stage.appendChild(ov);
+  const ground = []; model.traverse(o => { if (o.isMesh && /^(lawn|beach)/i.test(o.name)) ground.push(o); });
+  const down = new THREE.Raycaster(); down.firstHitOnly = true;
+  const groundY = (x, z) => { down.set(new THREE.Vector3(x, 400, z), new THREE.Vector3(0, -1, 0)); const h = down.intersectObjects(ground, false)[0]; return h ? h.point.y + 0.3 : 1; };
+  const live = id => { const f = ambient.find(a => a.id === id) || yachtMovers.find(y => y.id === id); return f && f.mesh ? f.mesh.position : null; };
+  let items = [];                                                                // { node, kind, pts: [Vector3], … }
+  const v = new THREE.Vector3();
+  const px = p => { v.copy(p).project(camera); return [(v.x + 1) / 2 * stage.clientWidth, (1 - v.y) / 2 * stage.clientHeight]; };
+  function build(m) {
+    ov.textContent = ''; items = [];
+    for (const s of m.shapes || []) {                                            // k: 'poly' | 'line' | 'dot'; p: [[x, z], …] or [x, z]; c: colour; fill, dash, w, label
+      const y = s.k === 'poly' && s.ground ? groundY(s.at ? s.at[0] : s.p[0][0], s.at ? s.at[1] : s.p[0][1]) : 2;
+      const raw = s.k === 'dot' ? [s.p] : s.p, pts = raw.map(q => new THREE.Vector3(q[0], y, q[1]));
+      const node = s.k === 'dot' ? el('circle', { r: s.r || 4, fill: '#fff', stroke: s.c, 'stroke-width': s.w || 2 })
+        : el(s.k === 'poly' ? 'polygon' : 'polyline', { fill: s.fill ? s.c : 'none', 'fill-opacity': s.fill || 0, stroke: s.c, 'stroke-width': s.w || 1.6, 'stroke-dasharray': s.dash || '', 'stroke-linejoin': 'round' });
+      ov.appendChild(node);
+      let text = null; if (s.label) { text = el('text', { 'font-size': 11, 'font-weight': 500, fill: s.lc || s.c, 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' }); text.textContent = s.label; ov.appendChild(text); }
+      items.push({ kind: s.k, node, pts, text, at: s.at ? new THREE.Vector3(s.at[0], y, s.at[1]) : pts[0] });
+    }
+    for (const u of m.units || []) {                                             // id, x, z, c, sel, label, dim
+      const g = el('g', { class: 'u' });
+      if (u.sel) g.appendChild(el('circle', { r: 17, fill: u.c, opacity: 0.25 }));
+      g.appendChild(el('circle', { r: u.sel ? 8 : 5.5, fill: u.c, stroke: '#fff', 'stroke-width': 1.8, opacity: u.dim ? 0.6 : 1 }));
+      if (u.label) { const t = el('text', { x: 9, y: -7, 'font-size': 10.5, 'font-weight': 500, fill: '#222', stroke: '#fff', 'stroke-width': 2.6, 'paint-order': 'stroke' }); t.textContent = u.id; g.appendChild(t); }
+      const tt = el('title', {}); tt.textContent = u.tip || u.id; g.appendChild(tt);
+      g.addEventListener('pointerdown', e => { e.stopPropagation(); parent.postMessage({ rq: 'fleet-pick', id: u.id }, '*'); });
+      ov.appendChild(g);
+      items.push({ kind: 'unit', node: g, id: u.id, fix: new THREE.Vector3(u.x, 3, u.z) });
+    }
+  }
+  function draw() {
+    requestAnimationFrame(draw);
+    for (const it of items) {
+      if (it.kind === 'unit') { const q = px(live(it.id) || it.fix); it.node.setAttribute('transform', `translate(${q[0].toFixed(1)},${q[1].toFixed(1)})`); continue; }
+      if (it.kind === 'dot') { const q = px(it.pts[0]); it.node.setAttribute('cx', q[0].toFixed(1)); it.node.setAttribute('cy', q[1].toFixed(1)); }
+      else it.node.setAttribute('points', it.pts.map(p => px(p).map(n => n.toFixed(1)).join(',')).join(' '));
+      if (it.text) { const q = px(it.at); it.text.setAttribute('x', q[0].toFixed(1)); it.text.setAttribute('y', (q[1] + (it.kind === 'dot' ? -9 : 4)).toFixed(1)); }
+    }
+  }
+  draw();
+  addEventListener('message', e => { const m = e.data; if (!m || m.rq !== 'fleet') return; build(m); });
+  window.__fleetLive = () => items.filter(i => i.kind === 'unit').map(i => [i.id, !!live(i.id)]);   // QA: which dots follow the simulation
+  if (parent !== window) parent.postMessage({ rq: 'fleet-ready' }, '*');
+}
 </script>
 </body>
 </html>
