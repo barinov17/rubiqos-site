@@ -3907,7 +3907,8 @@ if (FLEETVIEW) {
     const dist = Math.max(s.x / (2 * t * camera.aspect), s.z / (2 * t)) * 1.06; c.y = 0;
     return { target: c, pos: c.clone().add(new THREE.Vector3(0, dist, dist * 0.0005)) };
   };
-  const place = () => { OVER = topFrame(); camera.position.copy(OVER.pos); controls.target.copy(OVER.target); controls.update(); };
+  let foc = null; const FOCUS_H = 700, fT = new THREE.Vector3();                 // a robot page is open: the frame closes in on that unit (about 300 m of ground) and follows it
+  const place = () => { OVER = topFrame(); if (foc) return; camera.position.copy(OVER.pos); controls.target.copy(OVER.target); controls.update(); };
   window.__reframe = place; place();
   castOn(() => false);                                                           // the demo's own vehicle icons are off: the page's dots replace them
 
@@ -3944,6 +3945,10 @@ if (FLEETVIEW) {
   }
   function draw() {
     requestAnimationFrame(draw);
+    if (foc) {
+      const u = items.find(i => i.kind === 'unit' && i.id === foc);
+      if (u) { const p = live(foc) || u.fix; fT.set(p.x, 0, p.z); controls.target.lerp(fT, 0.12); camera.position.set(controls.target.x, camera.position.y + (FOCUS_H - camera.position.y) * 0.12, controls.target.z + FOCUS_H * 0.0005); controls.update(); }
+    }
     for (const it of items) {
       if (it.kind === 'unit') { const q = px(live(it.id) || it.fix); it.node.setAttribute('transform', `translate(${q[0].toFixed(1)},${q[1].toFixed(1)})`); continue; }
       if (it.kind === 'dot') { const q = px(it.pts[0]); it.node.setAttribute('cx', q[0].toFixed(1)); it.node.setAttribute('cy', q[1].toFixed(1)); }
@@ -3952,7 +3957,8 @@ if (FLEETVIEW) {
     }
   }
   draw();
-  addEventListener('message', e => { const m = e.data; if (!m || m.rq !== 'fleet') return; build(m); });
+  addEventListener('message', e => { const m = e.data; if (!m || m.rq !== 'fleet') return; build(m); const was = foc; foc = m.focus || null; if (foc) autoCam = false; if (was && !foc) place(); });   // the director's pull to the overview must not fight the focus
+  window.__fleetBerths = () => berths.map(b => [b.cls, b.berth_id, Math.round(b.pos.x), Math.round(b.pos.z), b.length]);   // QA: berth list for the hull-cleaner sizing
   window.__fleetLive = () => items.filter(i => i.kind === 'unit').map(i => [i.id, !!live(i.id)]);   // QA: which dots follow the simulation
   if (parent !== window) parent.postMessage({ rq: 'fleet-ready' }, '*');
 }
