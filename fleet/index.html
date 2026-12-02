@@ -27,12 +27,15 @@ main{flex:1;min-width:0}
 .top{background:#fff;border-bottom:1px solid var(--line);padding:10px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .top .site{font-weight:500;white-space:nowrap}
 .top .site small{display:block;color:var(--muted);font-weight:300;font-size:11px}
-.dom{display:flex;gap:6px;flex-wrap:wrap}
-.dom button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:7px;color:#444}
-.dom button i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.dom button b{font-weight:400;color:var(--muted);font-size:12px}
-.dom button.on{border-color:var(--text);background:var(--text);color:#fff}
-.dom button.on b{color:#c9ccd1}
+.dom{display:flex;gap:8px;flex-wrap:wrap}
+.dom button{--c:var(--text);border:1.5px solid var(--c);background:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;color:#8a9097;border-color:var(--line);transition:background .12s,color .12s,border-color .12s}
+.dom button i{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--c);opacity:.45}
+.dom button b{font-weight:500;font-size:12px;padding:1px 7px;border-radius:9px;background:#f0f1f3;color:#8a9097}
+.dom button:hover{border-color:var(--c);color:var(--text)}
+.dom button.on{border-color:var(--c);background:var(--c);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.dom button.on i{background:#fff;opacity:1}
+.dom button.on b{background:rgba(255,255,255,.26);color:#fff}
+.dom button.all i{display:none}
 .clock{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
 #view{padding:24px 28px 60px}
 h1{font-size:22px;font-weight:500;margin:0 0 4px}
@@ -251,10 +254,11 @@ const USERS=[
 ];
 
 /* ---------- helpers ---------- */
-const S={page:'fleet',domain:'all',robot:null,tab:'overview',admin:'models'};
+const S={page:'fleet',doms:new Set(Object.keys(DOMAINS)),robot:null,tab:'overview',admin:'models'};
 const model=r=>MODELS[r.m], dom=r=>model(r).d;
 const col=d=>`var(--${d})`;
-const inDom=d=>S.domain==='all'||S.domain===d;
+const inDom=d=>S.doms.has(d);
+const allOn=()=>S.doms.size===Object.keys(DOMAINS).length;
 const robots=()=>ROBOTS.filter(r=>inDom(dom(r)));
 const byId=id=>ROBOTS.find(r=>r.id===id);
 const cap=d=>ROBOTS.filter(r=>r.dock===d.n).length, occ=d=>ROBOTS.filter(r=>r.dock===d.n&&(r.st==='charging'||r.st==='waiting')).length;
@@ -297,9 +301,9 @@ function mapSvg(sel){
     if(s&&s.box){const b=boxPoly(s.box),x0=b[0][0],y0=b[0][1],w=b[1][0]-x0,h=b[2][1]-y0;
       o+=`<rect x="${x0}" y="${y0}" width="${w*(sel.prog||0)/100}" height="${h}" fill="url(#hatch)" style="color:${c};opacity:.45"/>`;}
   }
-  if((sel&&sel.id==='Drone1')||(!sel&&S.domain==='aerial')){const q=W(SHARK);
+  if((sel&&sel.id==='Drone1')||(!sel&&!allOn()&&S.doms.has('aerial'))){const q=W(SHARK);
     o+=`<circle cx="${q[0]}" cy="${q[1]}" r="16" fill="rgba(217,72,59,.18)" stroke="var(--red)" stroke-width="1.500"><animate attributeName="r" values="12;22;12" dur="1.800s" repeatCount="indefinite"/></circle><text x="${q[0]}" y="${q[1]-22}" font-size="11" fill="var(--red)" text-anchor="middle" font-weight="500">Object in the water</text>`;}
-  const names=sel||S.domain!=='all';
+  const names=sel||!allOn();
   for(const r of ROBOTS){ if(sel? r.id!==sel.id : !inDom(dom(r))) continue;
     const [x,y,off]=onMap(r.w),c=col(dom(r));
     o+=`<g data-a="robot" data-v="${r.id}" style="cursor:pointer"><title>${r.id} · ${model(r).n} · ${r.task}${off?' · off the map':''}</title>${sel?`<circle cx="${x}" cy="${y}" r="15" fill="${c}" opacity=".2"/>`:''}
@@ -327,11 +331,10 @@ function shell(){
   const nav=[['fleet','Fleet'],['missions','Missions'],['sites','Sites'],['alerts','Alerts'],['admin','Administration']];
   document.getElementById('rail').innerHTML=nav.map(([k,t])=>`<button title="${t}" data-a="page" data-v="${k}" class="${S.page===k||(k==='fleet'&&S.page==='robot')?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${k==='alerts'?'<span class="badge">'+ALERTS.filter(a=>inDom(dom(byId(a.robot)))).length+'</span>':''}</button>`).join('');
   const cnt=d=>ROBOTS.filter(r=>d==='all'||dom(r)===d).length;
-  document.getElementById('top').innerHTML=`<div class="site">Demo Resort<small>one site · ${Object.keys(DOMAINS).length} operational domains · fleet of the live demo</small></div>
-  <div class="dom"><button data-a="domain" data-v="all" class="${S.domain==='all'?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" class="${S.domain===d?'on':''}"><i style="background:${col(d)}"></i>${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
+  document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" class="all ${allOn()?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${S.doms.has(d)}" class="${S.doms.has(d)?'on':''}" style="--c:${col(d)}"><i></i>${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
   <div class="clock">Simulation snapshot</div>`;
 }
-const scope=()=>S.domain==='all'?'All domains':DOMAINS[S.domain];
+const scope=()=>allOn()?'All domains':S.doms.size?Object.keys(DOMAINS).filter(inDom).map(d=>DOMAINS[d]).join(' + '):'No domain selected';
 
 function robotTable(){
   return `<div class="card"><table><tr><th>ID</th><th>Domain</th><th>Model</th><th>Current task</th><th>Home dock station</th><th>Battery</th><th>Status</th></tr>
@@ -433,7 +436,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]'); if(!el) return;
   const {a,v}=el.dataset;
   if(a==='page') S.page=v;
-  else if(a==='domain'){S.domain=v; if(S.page==='robot'&&!inDom(dom(byId(S.robot)))) S.page='fleet';}
+  else if(a==='domain'){if(v==='all') S.doms=new Set(allOn()?[]:Object.keys(DOMAINS)); else S.doms.has(v)?S.doms.delete(v):S.doms.add(v); if(S.page==='robot'&&!inDom(dom(byId(S.robot)))) S.page='fleet';}
   else if(a==='robot'){S.robot=v;S.page='robot';S.tab='overview';window.scrollTo(0,0);}
   else if(a==='tab') S.tab=v;
   else if(a==='admin') S.admin=v;
