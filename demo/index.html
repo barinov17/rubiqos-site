@@ -2252,6 +2252,7 @@ controls.addEventListener('start', () => { if (autoCam) setAutoCam(false); });
 // Alt = orbit; a horizontal-only trackpad swipe also orbits. Drag with the mouse orbits as before (OrbitControls).
 controls.enableZoom = false;
 canvas.addEventListener('wheel', e => {
+  if (FLEETVIEW) return;                                                         // fleet frame: the zoom is locked, the wheel scrolls the page (founder 2026-12-02)
   e.preventDefault(); if (autoCam) setAutoCam(false); fly = null;
   const off = camera.position.clone().sub(controls.target), dist = off.length();
   const px = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1, dx = e.deltaX * px, dy = e.deltaY * px;
@@ -2300,6 +2301,19 @@ const SCHEMATIC = {
   sky: [0xeef3fb, 0xf6f8fc], fog: 0xf3f6fb, fogRange: [6000, 20000], exposure: 1.0, toneMapping: THREE.NoToneMapping,   // no tone curve: the palette shows as drawn
   hemi: [0xffffff, 0xd5ddee, 2.9], sun: [0xffffff, 1.5], aoBlend: 0.15, /* three r170: diffuse = albedo x light / pi, so (2.9 + 1.5 x 0.74) / pi = 1.28: white land stays white */ grade: { sat: 1.0, con: 1.0, lift: 0.0, tint: 0xffffff },
 };
+// Fleet frame (?fleet=1, founder 2026-12-02): the same schematic drawing in the Fleet management page's palette — grey land, roads and buildings,
+// a light green fill on the lawns (no dots), a light yellow fill on the beaches, a pale sea. The robots' dots are the only strong colour.
+if (FLEETVIEW) Object.assign(SCHEMATIC, {
+  sea: 0xdfe9ee, land: 0xf4f4f1, beach: 0xf6ecc4, rock: 0xe6e5e0, green: 0xdcebd3, greenDot: 0xdcebd3,
+  roadMain: 0x9aa0a8, walk: 0xd9dbde, plaza: 0xdfe1e4, infra: 0xd6d8dc, infraBld: 0xb4b8be, pier: 0xe9eaec, breakwater: 0xeeeff0,
+  tree: 0xcfe0c6, treeDark: 0xc0d5b6, palm: 0xd4e3cc, trunk: 0xe2e2dc, pool: 0xbcdbe7, sig: 0xa6abb3, plinth: 0xc4c7cc, yachtGlass: 0xd5dde2,
+  guestPad: 0xcfd3d8, hatchBase: 0xe4e5e7, hatchLine: 0x9aa0a8,
+  heli: { lawn: 0xdcebd3, 'grass pavers': 0xd3e2cc, hedge: 0xc9dcc0, pavers: 0xd9dbde, FATO: 0xb4b8be, TLOF: 0x8d9299, white: 0xffffff, yellow: 0xffffff },
+  fn: { hotel: 0xa3a8b0, 'apart hotel': 0xa9aeb6, residences: 0xb0b4bb, villas: 0xbcc0c6, 'food & retail': 0xc4c7cc, dining: 0xb0b4bb,
+        'events & culture': 0x989da6, 'spa & wellness': 0xbcc0c6, wellness: 0xbcc0c6, 'wellness & sport': 0xbcc0c6, sport: 0xd2ddd0, courts: 0xd2ddd0,
+        'arrival & mobility': 0xb0b4bb, operations: 0xc9ccd1, default: 0xb9bdc4 },
+  sky: [0xe6edf1, 0xeaf0f3], fog: 0xe6edf1, hemi: [0xffffff, 0xdcdfe2, 2.9],
+});
 const STD = { toneMapping: renderer.toneMapping, shadow: 1, sky: [skyMat.uniforms.top.value.getHex(), skyMat.uniforms.horizon.value.getHex()], fog: scene.fog.color.getHex(), fogRange: [scene.fog.near, scene.fog.far],
   exposure: renderer.toneMappingExposure, hemi: [hemi.color.getHex(), hemi.groundColor.getHex(), hemi.intensity], sun: [sun.color.getHex(), sun.intensity], aoBlend: gtao.blendIntensity,
   grade: { sat: grade.uniforms.sat.value, con: grade.uniforms.con.value, lift: grade.uniforms.lift.value, tint: grade.uniforms.tint.value.getHex() },
@@ -2474,10 +2488,10 @@ function applyMapStyle(style) {
     o.material = sch && k ? flatMat(SCHEMATIC.heli[k]) : name === 'functional' ? flatMat(k === 'lawn' || k === 'grass pavers' ? 0x93c49b : k === 'hedge' ? FUNC.green : k === 'white' || k === 'yellow' ? 0xffffff : k === 'FATO' ? FUNC.heliRing : FUNC.transport)   /* the round field around the pad: mid green, lighter than the old grey-blue (founder 2026-10-20) */ : o.userData.baseMat; });   // functional: the helipad is transport infrastructure
   for (const y of yachtMovers) y.mesh.traverse(o => { if (!o.isMesh) return; if (!o.userData.baseMat) o.userData.baseMat = o.material; const gl = /glass/i.test(o.userData.baseMat.name);
     o.material = sch ? (gl ? flatMat(SCHEMATIC.yachtGlass, 0.5) : flatMat(0xffffff)) : o.userData.baseMat; });   // moving yachts match the moored ones
-  { for (const im of crowdAll) im.visible = true; peopleDots.visible = true; peopleHalo.visible = name !== 'schematic'; refreshDotColours(name); } renderLegend(name); shadowDirty();   // pawns and the dots above their heads in every style   // pawns always; the dots above their heads (schematic, functional) are the click targets (founder 2026-10-19)   // schematic: dots (guests blue, staff navy); standard: pawns in the type colour
+  { for (const im of crowdAll) im.visible = true; peopleDots.visible = true; peopleHalo.visible = name !== 'schematic'; refreshDotColours(name); if (FLEETVIEW) { for (const im of crowdAll) im.visible = false; peopleDots.visible = false; peopleHalo.visible = false; } } renderLegend(name);   /* fleet frame: no people (founder 2026-12-02) */ shadowDirty();   // pawns and the dots above their heads in every style   // pawns always; the dots above their heads (schematic, functional) are the click targets (founder 2026-10-19)   // schematic: dots (guests blue, staff navy); standard: pawns in the type colour
   document.querySelectorAll('#styleSw button').forEach(b => b.classList.toggle('on', b.dataset.style === name)); stage.classList.toggle('mapSchem', sch); applyTags();
   document.querySelectorAll('#scenSw button').forEach(b => b.classList.toggle('on', b.dataset.scen === 'supply' ? stage.classList.contains('supply') : style === 'guest' && b.dataset.scen === 'guest'));   // Guest Journey is a scenario, not a style (founder 2026-10-21): it runs on Standard
-  try { localStorage.setItem('mapStyle3', name); } catch (e) {}
+  if (!FLEETVIEW) try { localStorage.setItem('mapStyle3', name); } catch (e) {}
 }
 // founder 2026-10-30: on the schematic map one checkbox hides the place pins (geotags) and the vehicle icons; the choice is remembered
 let tagsOn = true; try { tagsOn = localStorage.getItem('tagsOn') !== '0'; } catch (e) {}
@@ -2486,7 +2500,7 @@ function applyTags() { $('cbTags').checked = tagsOn; stage.classList.toggle('not
 function hideIconsIfOff() { if (!tagsHidden()) return; for (const f of [...ambient, ...yachtMovers]) if (f.marker) f.marker.visible = false; }   // after the steps, which set the markers every frame
 $('cbTags').onchange = e => { tagsOn = e.target.checked; try { localStorage.setItem('tagsOn', tagsOn ? '1' : '0'); } catch (err) {} applyTags(); };
 document.querySelectorAll('#styleSw button').forEach(b => { b.onclick = () => applyMapStyle(b.dataset.style); });
-{ let saved = 'schematic'; try { saved = localStorage.getItem('mapStyle3') || 'schematic'; } catch (e) {} applyMapStyle(saved === 'standard' || saved === 'functional' ? saved : 'schematic'); }   // schematic by default (founder 2026-10-19); the key changed so old choices do not stick
+{ let saved = 'schematic'; try { saved = localStorage.getItem('mapStyle3') || 'schematic'; } catch (e) {} applyMapStyle(!FLEETVIEW && (saved === 'standard' || saved === 'functional') ? saved : 'schematic'); }   // schematic by default (founder 2026-10-19); the key changed so old choices do not stick
 
 // ===== Guest app style (2026-10-21, v1.5): a scripted tour of one guest's stay, told by the guest app on the right (#appPanel, guest-app.html)
 // and by callouts on the map. Standard look; the island's base loop runs and is drawn (fleet, boats, marina), other people are not (founder: one guest, but a fleet he can call).
@@ -3879,22 +3893,21 @@ window.__follow = id => { const v = ambient.find(f => f.id === id) || yachtMover
 window.__look = (x, z, dist = 300, elev = 0.6) => { setAutoCam(false); flyTo(new THREE.Vector3(x, 0, z), new THREE.Vector3(x + dist * 0.5, dist * elev, z + dist * 0.6), 0.05); };
 Object.assign(window, { __scene: scene, __model: model, __OVER: OVER, __controls: controls, __islandBox: islandBox, __byName: byName, __A: A, __actors: actors, __fleet: ambient, __cam: camera, __flyToZone: flyToZone, __setZoneFilter: setZoneFilter, __roadR: roadR, __walkR: walkR, __manifest: manifest, __people: people, __hoverSel: hoverSel, __hoverHtml: hoverHtml, __seaR: seaR, __noRoute: noRoute, __heli: heli, __HELI: HELI, __applyMapStyle: applyMapStyle, __renderer: renderer, __composer: composer, __tick: tick, __berths: berths, __yachts: yachtMovers, __yachtDepart: yachtDepart, __yachtArrive: yachtArrive, __POI: POI, __ops: ops, __podJobs: podJobs });
 // ===== Fleet management frame (?fleet=1, founder 2026-12-02): the live scene replaces the 2D map of prototype/fleet-platform.
-// The view is locked top-down (north up): drag = pan, wheel = zoom, no orbit. The parent page sends what to draw over the scene
+// The view is locked top-down (north up) on the whole island: no orbit, no pan, no zoom; no people; grey palette (part 50). The parent page sends what to draw over the scene
 // ({rq:'fleet', shapes, units}); this part projects it each frame: dashed zones (lawn, beach …), routes, and one dot per unit.
 // A unit that the simulation has (ambient fleet, yachts) takes its live position; the others stay at the point the page gave.
 if (FLEETVIEW) {
   camera.fov = 24; camera.updateProjectionMatrix();                              // a long lens: buildings do not lean at the frame edges
   scene.fog.near = 9000; scene.fog.far = 30000;
   controls.minPolarAngle = controls.maxPolarAngle = 0.0005; controls.minAzimuthAngle = controls.maxAzimuthAngle = 0;
-  controls.enableRotate = false; controls.screenSpacePanning = false;
-  controls.mouseButtons.LEFT = THREE.MOUSE.PAN; controls.touches.ONE = THREE.TOUCH.PAN;
+  controls.enableRotate = false; controls.enablePan = false; controls.enableZoom = false;   // founder 2026-12-02: the frame is locked on the whole island, no zoom, no pan
+  canvas.style.touchAction = 'pan-y';                                            // a finger on the map scrolls the page
   const topFrame = () => {
     const c = islandBox.getCenter(new THREE.Vector3()), s = islandBox.getSize(new THREE.Vector3()), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const dist = Math.max(s.x / (2 * t * camera.aspect), s.z / (2 * t)) * 1.06; c.y = 0;
     return { target: c, pos: c.clone().add(new THREE.Vector3(0, dist, dist * 0.0005)) };
   };
-  let moved = false; controls.addEventListener('start', () => { moved = true; }); canvas.addEventListener('wheel', () => { moved = true; }, { passive: true });
-  const place = () => { OVER = topFrame(); if (!moved) { camera.position.copy(OVER.pos); controls.target.copy(OVER.target); controls.update(); } };
+  const place = () => { OVER = topFrame(); camera.position.copy(OVER.pos); controls.target.copy(OVER.target); controls.update(); };
   window.__reframe = place; place();
   castOn(() => false);                                                           // the demo's own vehicle icons are off: the page's dots replace them
 
