@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><script>(function(){var H='b6e96f84258c1746306bd9e8f4cd9adbccfb35696c7cd4cc4212ff3eac574ff2';try{if(localStorage.getItem('rq.access')===H)return;}catch(e){}location.replace('/access/?to='+encodeURIComponent(location.pathname+location.search+location.hash));})();</script>
+<link rel="stylesheet" href="/site.css?v=20261101a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RubiqOS · Fleet management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#5bb563; --green-d:#3f9a49; --green-bg:#e9f5ea;
+  --text:#1f2328; --muted:#8a8f98; --line:#e6e8eb; --bg:#f6f7f8; --card:#fff;
+  --orange:#e8913a; --blue:#4a78e0; --teal:#3f8f86; --red:#d9483b; --grey:#9aa0a8;
+  --delivery:#e8913a; --grounds:#4f9d58; --pools:#3b8fd0; --cleaning:#8a6fd1; --beach:#c29a1c; --aerial:#d0506a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,Segoe UI,sans-serif;font-weight:400;color:var(--text);background:var(--bg);font-size:14px}
+.app{display:flex;min-height:100vh}
+.rail{width:64px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:10px;flex:none}
+.rail button{width:40px;height:40px;border:0;background:none;border-radius:8px;cursor:pointer;color:#3a3f47;display:grid;place-items:center;position:relative}
+.rail button.on{background:var(--green-bg);color:var(--green-d)}
+.rail button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail .badge{position:absolute;top:2px;right:2px;background:var(--red);color:#fff;font-size:9px;border-radius:8px;padding:1px 4px}
+main{flex:1;min-width:0}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top .site{font-weight:500;white-space:nowrap}
+.top .site small{display:block;color:var(--muted);font-weight:300;font-size:11px}
+.dom{display:flex;gap:6px;flex-wrap:wrap}
+.dom button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:7px;color:#444}
+.dom button i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dom button b{font-weight:400;color:var(--muted);font-size:12px}
+.dom button.on{border-color:var(--text);background:var(--text);color:#fff}
+.dom button.on b{color:#c9ccd1}
+.clock{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+#view{padding:24px 28px 60px}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+.sub{color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.card h3{margin:0;padding:16px 20px;font-size:16px;font-weight:500;border-bottom:1px solid var(--line)}
+.card .body{padding:16px 20px}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;text-align:left;color:#555;font-weight:500;padding:12px 16px;background:#f3f4f5;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#fafbfb}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:8px;flex:none}
+.pill{display:inline-flex;align-items:center;border-radius:12px;padding:3px 10px;font-size:12px;background:#f0f1f2;white-space:nowrap}
+.pill .dot{width:7px;height:7px;margin-right:6px}
+.st{display:inline-flex;align-items:center;white-space:nowrap}
+.muted{color:var(--muted)}
+.bar{height:5px;border-radius:3px;background:#eceef0;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--green)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 20px;flex-wrap:wrap}
+.tabs button{border:0;background:none;font:inherit;font-size:15px;padding:10px 14px;cursor:pointer;color:#444;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--green-d);border-color:var(--green)}
+.tabs button.off{color:#c2c5ca;cursor:default}
+.back{border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;padding:0;margin-bottom:10px}
+.rh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rh h1{margin:0}
+.meta{color:var(--muted);margin:4px 0 14px}
+.strip{display:flex;gap:34px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 0 6px}
+.strip div label,.kv label{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#555;margin-bottom:5px}
+.strip div span,.kv span{font-size:17px;font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:18px}
+.stops{list-style:none;margin:0;padding:6px 0}
+.stops li{display:flex;align-items:center;padding:11px 12px;border-radius:6px;color:#9a9fa6}
+.stops li.now{background:#eeeafa;color:var(--text)}
+.stops li span:last-child{margin-left:auto;font-size:12px;padding-left:10px;white-space:nowrap}
+.ev{list-style:none;margin:0;padding:0}
+.ev li{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f1f2f3}
+.ev li:last-child{border:0}
+.ev li span:last-child{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap;padding-left:10px}
+.mapbox{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.cmd{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#f6f7f8;border-radius:6px;padding:11px 16px;font:inherit;font-size:13px;color:#555;cursor:pointer}
+.btn.pri{background:#fff;color:var(--text);font-weight:500;border-color:#cfd2d6}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:500}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff;font-weight:500}
+.lab{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#555;margin:18px 0 10px}
+.mods{display:flex;gap:12px;flex-wrap:wrap}
+.mod{background:#f2f8f2;border-radius:8px;padding:12px 14px;min-width:150px;flex:1}
+.mod label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.mod b{font-weight:500;font-size:16px}
+.mod .bar{margin-top:8px;background:#dfe9df}
+.kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.chart{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+.chart label{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#555}
+.chart svg{width:100%;height:auto;display:block}
+.feed{position:relative;border-radius:8px;height:210px;background:linear-gradient(160deg,#0f3d5c,#1b6a8a 55%,#2b8aa6);overflow:hidden;color:#fff;font-size:11px}
+.feed .hud{position:absolute;left:10px;top:8px;opacity:.85}
+.feed .rec{position:absolute;right:10px;top:8px}
+.feed .box{position:absolute;left:56%;top:48%;width:92px;height:44px;border:2px solid #ff6b5e;border-radius:3px}
+.feed .box span{position:absolute;left:-2px;top:-19px;background:#ff6b5e;padding:2px 6px;border-radius:3px 3px 0 0;white-space:nowrap}
+.feed .shape{position:absolute;left:calc(56% + 14px);top:calc(48% + 15px);width:64px;height:13px;background:#0b2c44;border-radius:60% 40% 40% 60%;opacity:.75}
+.alert{display:flex;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);cursor:pointer}
+.alert:last-child{border:0}
+.alert:hover{background:#fafbfb}
+.sev{width:4px;border-radius:2px;flex:none}
+.alert .t{font-weight:500;margin-bottom:4px}
+.alert .chain{font-size:12px;color:var(--muted);margin-top:6px}
+.alert .when{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.note{background:#fff8e6;border:1px solid #f1dfae;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+.toolbar{display:flex;justify-content:flex-end;gap:10px;margin-bottom:14px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}#view{padding:16px}.top{padding:10px 16px}}
+</style>
+<style>.app{min-height:calc(100vh - 48px)}</style>
+</head>
+<body><div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/">Home</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a><a href="/simulation/">Simulation</a><a href="/market/">Resort Market Overview</a><a href="/robots/">Robots</a><a href="/fleet/" class="on">Fleet management</a><a href="/particles/">Particles</a></nav><span></span></div></div>
+<div class="app">
+  <nav class="rail" id="rail"></nav>
+  <main>
+    <header class="top" id="top"></header>
+    <div id="view"></div>
+  </main>
+</div>
+<script>
+/* ---------- registers ---------- */
+const DOMAINS={delivery:'Delivery',grounds:'Grounds',pools:'Pools',cleaning:'Cleaning',beach:'Beach',aerial:'Aerial'};
+const TASKT={route:'Route',coverage:'Area coverage',asset:'Asset cycle',patrol:'Patrol flight'};
+const MODELS={
+  rs:{n:'Courier Rover S',d:'delivery',task:'route',module:'Compartments',verb:'On route',tele:[['Speed, km/h',0,8,'step'],['Mileage, km',880,888,'ramp'],['Temperatures, °C',15,75,'step'],['RSSI, dBm',-88,-56,'noise']]},
+  rm:{n:'Courier Rover Mini',d:'delivery',task:'route',module:'Compartments',verb:'On route',tele:[['Speed, km/h',0,8,'step'],['Mileage, km',410,418,'ramp'],['Temperatures, °C',15,75,'step'],['RSSI, dBm',-88,-56,'noise']]},
+  lm:{n:'Lawn Mower M',d:'grounds',task:'coverage',module:'Cutting deck',verb:'Mowing',tele:[['Blade speed, rpm',0,3200,'step'],['Blade motor current, A',0,12,'noise'],['Area covered, m²',0,3100,'ramp'],['RTK accuracy, cm',0,6,'noise']]},
+  ps:{n:'Path Sweeper',d:'grounds',task:'coverage',module:'Brushes + hopper',verb:'Sweeping',tele:[['Brush speed, rpm',0,400,'step'],['Hopper fill, %',0,100,'ramp'],['Distance swept, m',0,560,'ramp'],['GPS accuracy, m',0,3,'noise']]},
+  pc:{n:'Pool Cleaner P',d:'pools',task:'asset',module:'Filter + pump',verb:'Cleaning',tele:[['Depth, m',0,2.4,'step'],['Pump current, A',0,6,'noise'],['Filter load, %',0,100,'ramp'],['Water temperature, °C',24,32,'noise']]},
+  fs:{n:'Floor Scrubber F',d:'cleaning',task:'coverage',module:'Tanks + brush',verb:'Scrubbing',tele:[['Clean water, L',0,60,'drain'],['Dirty water, L',0,60,'ramp'],['Brush pressure, kg',0,40,'step'],['Area covered, m²',0,820,'ramp']]},
+  bc:{n:'Beach Cleaner B',d:'beach',task:'coverage',module:'Sieve + hopper',verb:'Sifting',tele:[['Sieve speed, rpm',0,300,'step'],['Hopper fill, %',0,100,'ramp'],['Sifting depth, cm',0,15,'step'],['Area covered, m²',0,5400,'ramp']]},
+  pd:{n:'Patrol Drone A',d:'aerial',task:'patrol',module:'Camera + AI detection',verb:'Patrolling',tele:[['Altitude, m',0,120,'step'],['Wind speed, m/s',0,14,'noise'],['Video link, Mbps',0,20,'noise'],['Detections per lap',0,4,'noise']]}
+};
+const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+const SITES={
+  store:{n:'Central Store',t:'Depot',d:'delivery',pt:[110,348]},
+  villa1:{n:'Villa 1',t:'Delivery point',d:'delivery',pt:[160,262]},
+  villa2:{n:'Villa 2',t:'Delivery point',d:'delivery',pt:[250,262]},
+  club:{n:'Beach Club',t:'Delivery point',d:'delivery',pt:[640,180]},
+  kiosk:{n:'Marina Kiosk',t:'Delivery point',d:'delivery',pt:[640,560]},
+  lawnA:{n:'Lawn A',t:'Zone',d:'grounds',poly:[[80,60],[300,50],[320,200],[90,215]],area:3100,rule:'Dry grass · wind < 8 m/s · no events'},
+  lawnB:{n:'Lawn B',t:'Zone',d:'grounds',poly:[[380,335],[600,328],[615,470],[400,490]],area:3300,rule:'Dry grass · wind < 8 m/s · no events'},
+  lawnC:{n:'Lawn C',t:'Zone',d:'grounds',poly:[[90,425],[280,415],[290,560],[100,570]],area:2700,rule:'Dry grass · wind < 8 m/s · no events'},
+  prom:{n:'Promenade',t:'Zone',d:'grounds',poly:rect(626,40,28,560),area:1570,rule:'06:00–08:00 · footfall < 5 / min'},
+  poolM:{n:'Main Pool',t:'Pool',d:'pools',poly:rect(400,90,200,110),area:620,rule:'Pool closed · no swimmers'},
+  poolF:{n:'Family Pool',t:'Pool',d:'pools',poly:rect(330,520,130,70),area:260,rule:'Pool closed · no swimmers'},
+  poolV1:{n:'Villa 1 Pool',t:'Pool',d:'pools',poly:rect(128,278,60,30),area:48,rule:'Guest consent window'},
+  poolV2:{n:'Villa 2 Pool',t:'Pool',d:'pools',poly:rect(222,278,60,30),area:48,rule:'Guest consent window'},
+  lobby:{n:'Hotel Lobby',t:'Zone',d:'cleaning',poly:rect(360,232,125,66),area:820,rule:'23:00–05:00 · or footfall < 3 / min'},
+  rest:{n:'Restaurant',t:'Zone',d:'cleaning',poly:rect(495,232,125,66),area:640,rule:'After service · 23:30–05:30'},
+  beachN:{n:'North Beach',t:'Zone',d:'beach',poly:[[694,30],[664,150],[700,300],[752,300],[742,150],[758,30]],area:5400,rule:'05:00–07:00 · no guests in zone'},
+  beachS:{n:'South Beach',t:'Zone',d:'beach',poly:[[700,310],[682,450],[676,520],[690,600],[758,600],[748,520],[750,450],[752,310]],area:5100,rule:'05:00–07:00 · no guests in zone'},
+  shore:{n:'Shoreline Loop',t:'Flight corridor',d:'aerial',path:'M800,70 C900,50 962,200 930,320 C902,460 944,540 842,575 C790,500 806,300 800,70 Z',rule:'Daylight · wind < 10 m/s · alt 60 m · over water only'},
+  nofly:{n:'Helipad',t:'No-fly zone',d:'aerial',circle:[560,575,34],rule:'Permanent · radius 60 m'}
+};
+const DOCKS=[
+  {n:'Service Dock 1',type:'Charging dock',d:'delivery',pt:[200,372],cap:4,occ:2},
+  {n:'Grounds Shed',type:'Charging dock',d:'grounds',pt:[70,400],cap:5,occ:1},
+  {n:'Pool Deck Base',type:'Pool base · caddy',d:'pools',pt:[385,145],cap:3,occ:1},
+  {n:'Housekeeping Dock',type:'Charging + water refill',d:'cleaning',pt:[372,222],cap:2,occ:1},
+  {n:'Beach Dock',type:'Charging dock',d:'beach',pt:[668,312],cap:2,occ:0},
+  {n:'Drone Nest',type:'Drone nest',d:'aerial',pt:[560,224],cap:2,occ:1}
+];
+const ROBOTS=[
+  {id:'R-001',m:'rs',dock:'Service Dock 1',st:'active',bat:72,pos:[430,312],site:'club',speed:'6 km/h',head:'→ 90°',
+    route:[[110,348],[110,312],[160,312],[160,262],[160,312],[640,312],[640,180]],
+    stops:[['Central Store · departure','14:02',1],['Villa 1','14:06 / 14:07',1],['Beach Club','14:15 / --:--',2],['Service Dock 1 · return','14:24 / --:--',0]]},
+  {id:'R-002',m:'rm',dock:'Service Dock 1',st:'charging',bat:41,pos:[196,366]},
+  {id:'R-003',m:'rs',dock:'Service Dock 1',st:'waiting',bat:100,pos:[206,378]},
+  {id:'M-001',m:'lm',dock:'Grounds Shed',st:'active',bat:64,pos:[212,128],site:'lawnA',prog:58,speed:'2.4 km/h',head:'↑ 4°'},
+  {id:'M-002',m:'lm',dock:'Grounds Shed',st:'active',bat:83,pos:[428,410],site:'lawnB',prog:21,speed:'2.4 km/h',head:'→ 88°'},
+  {id:'M-003',m:'lm',dock:'Grounds Shed',st:'charging',bat:35,pos:[70,400]},
+  {id:'S-001',m:'ps',dock:'Grounds Shed',st:'active',bat:57,pos:[640,270],site:'prom',prog:40,speed:'3 km/h',head:'↓ 180°'},
+  {id:'P-001',m:'pc',dock:'Pool Deck Base',st:'active',bat:61,pos:[520,150],site:'poolM',prog:73,speed:'0.2 m/s',head:'1.8 m'},
+  {id:'P-002',m:'pc',dock:'Pool Deck Base',st:'waiting',bat:100,pos:[385,145],site:'poolF',next:'21:00'},
+  {id:'P-003',m:'pc',dock:'Pool Deck Base',st:'active',bat:48,pos:[158,293],site:'poolV1',prog:30,speed:'0.2 m/s',head:'1.2 m'},
+  {id:'F-001',m:'fs',dock:'Housekeeping Dock',st:'active',bat:52,pos:[452,268],site:'lobby',prog:80,speed:'2 km/h',head:'← 270°'},
+  {id:'F-002',m:'fs',dock:'Housekeeping Dock',st:'waiting',bat:100,pos:[372,226],site:'rest',next:'23:30'},
+  {id:'B-001',m:'bc',dock:'Beach Dock',st:'paused',bat:66,pos:[716,400],site:'beachS',prog:35,speed:'0 km/h',head:'↓ 176°'},
+  {id:'B-002',m:'bc',dock:'Beach Dock',st:'returning',bat:22,pos:[690,250],site:'beachN',prog:100,speed:'4 km/h',head:'↓ 190°'},
+  {id:'D-001',m:'pd',dock:'Drone Nest',st:'active',bat:54,pos:[905,440],site:'shore',prog:60,speed:'32 km/h',head:'60 m'},
+  {id:'D-002',m:'pd',dock:'Drone Nest',st:'charging',bat:78,pos:[560,224]}
+];
+const ST={active:['var(--orange)'],charging:['var(--blue)','Charging'],waiting:['var(--green)','Waiting'],paused:['var(--grey)','Paused · rule'],returning:['var(--teal)','Returning to base']};
+const MISSIONS=[
+  {id:'T-2291',type:'route',site:'Villa 1 → Beach Club',robot:'R-001',sched:'On demand',rule:'—',st:'In progress',prog:60},
+  {id:'T-2288',type:'coverage',site:'Lawn A',robot:'M-001',sched:'Mon · Thu 13:00',rule:SITES.lawnA.rule,st:'In progress',prog:58},
+  {id:'T-2289',type:'coverage',site:'Lawn B',robot:'M-002',sched:'Mon · Thu 14:00',rule:SITES.lawnB.rule,st:'In progress',prog:21},
+  {id:'T-2284',type:'coverage',site:'Promenade',robot:'S-001',sched:'Daily 06:00 · 14:00',rule:SITES.prom.rule,st:'In progress',prog:40},
+  {id:'T-2286',type:'asset',site:'Main Pool',robot:'P-001',sched:'Daily 14:00',rule:SITES.poolM.rule,st:'In progress',prog:73},
+  {id:'T-2290',type:'asset',site:'Villa 1 Pool',robot:'P-003',sched:'On guest request',rule:SITES.poolV1.rule,st:'In progress',prog:30},
+  {id:'T-2295',type:'asset',site:'Family Pool',robot:'P-002',sched:'Daily 21:00',rule:SITES.poolF.rule,st:'Scheduled',prog:0},
+  {id:'T-2287',type:'coverage',site:'Hotel Lobby',robot:'F-001',sched:'Daily 23:00 + on request',rule:SITES.lobby.rule,st:'In progress',prog:80},
+  {id:'T-2296',type:'coverage',site:'Restaurant',robot:'F-002',sched:'Daily 23:30',rule:SITES.rest.rule,st:'Scheduled',prog:0},
+  {id:'T-2292',type:'coverage',site:'South Beach',robot:'B-001',sched:'Daily 05:00 + after storm',rule:SITES.beachS.rule,st:'Paused by rule',prog:35},
+  {id:'T-2280',type:'coverage',site:'North Beach',robot:'B-002',sched:'Daily 05:00 + after storm',rule:SITES.beachN.rule,st:'Completed',prog:100},
+  {id:'T-2293',type:'patrol',site:'Shoreline Loop',robot:'D-001',sched:'Every 30 min · daylight',rule:SITES.shore.rule,st:'In progress',prog:60}
+];
+const ALERTS=[
+  {sev:'var(--red)',robot:'D-001',when:'14:31',t:'Shark detected · confidence 87% · 140 m off South Beach',x:'Detection · camera AI',chain:'14:31 lifeguard tower notified → 14:31 beach flag set to red → 14:32 drone holds and tracks → 14:32 B-001 beach task paused'},
+  {sev:'var(--orange)',robot:'B-001',when:'14:32',t:'Task paused by rule: guests in zone South Beach',x:'Zone rule',chain:'Task resumes when the zone is clear for 10 min'},
+  {sev:'var(--orange)',robot:'F-001',when:'14:20',t:'Dirty water tank 85%',x:'Module',chain:'Robot goes to Housekeeping Dock after the current lane'},
+  {sev:'var(--orange)',robot:'M-002',when:'14:12',t:'Rain sensor wet · mowing holds if rain continues 10 min',x:'Weather rule',chain:''},
+  {sev:'var(--blue)',robot:'P-001',when:'13:58',t:'Filter basket 62% · empty after cycle',x:'Module',chain:''},
+  {sev:'var(--blue)',robot:'R-001',when:'14:07',t:'Arrival 1 min late at Villa 1',x:'Schedule',chain:''}
+];
+const USERS=[
+  {n:'Maria Santos',role:'Shift supervisor',dom:'All domains'},
+  {n:'Tom Becker',role:'Grounds lead',dom:'Grounds · Beach'},
+  {n:'Aisha Rahman',role:'Pool technician',dom:'Pools'},
+  {n:'Luca Moretti',role:'Housekeeping lead',dom:'Cleaning · Delivery'},
+  {n:'Kenji Ito',role:'Remote pilot · lifeguard liaison',dom:'Aerial'}
+];
+
+/* ---------- helpers ---------- */
+const S={page:'fleet',domain:'all',robot:null,tab:'overview',admin:'models'};
+const model=r=>MODELS[r.m], dom=r=>model(r).d;
+const col=d=>`var(--${d})`;
+const inDom=d=>S.domain==='all'||S.domain===d;
+const robots=()=>ROBOTS.filter(r=>inDom(dom(r)));
+const byId=id=>ROBOTS.find(r=>r.id===id);
+const stLabel=r=>r.st==='active'?model(r).verb:ST[r.st][1];
+const stHtml=r=>`<span class="st"><i class="dot" style="background:${ST[r.st][0]}"></i>${stLabel(r)}</span>`;
+const domPill=d=>`<span class="pill"><i class="dot" style="background:${col(d)}"></i>${DOMAINS[d]}</span>`;
+const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;${c?`background:${c}`:''}"></i></div>`;
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+const ICON={
+  fleet:'<rect x="4" y="9" width="16" height="10" rx="2"/><path d="M12 9V5M8 5h8M9 14h.01M15 14h.01"/>',
+  missions:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h6"/>',
+  sites:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+  alerts:'<path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"/><path d="M12 8v5M12 16h.01"/>',
+  admin:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.500-3.500 3.200-5.500 6.500-5.500s6 2 6.500 5.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14.800c2 .800 3.200 2.600 3.500 5.200"/>'
+};
+
+/* ---------- map ---------- */
+function mapSvg(sel){
+  const show=d=>sel?true:inDom(d);
+  let o=`<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,sans-serif">
+  <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.500" height="7" fill="currentColor"/></pattern></defs>
+  <rect width="1000" height="620" fill="#f2f1ed"/>
+  <path d="M760,0 C722,150 802,300 752,450 C732,520 772,580 760,620 L1000,620 L1000,0 Z" fill="#cfe4ee"/>
+  <path d="M690,0 C652,150 732,300 682,450 C662,520 702,580 690,620 L760,620 C772,580 732,520 752,450 C802,300 722,150 760,0 Z" fill="#f1e6c8"/>
+  <g stroke="#dcdad4" stroke-width="12" fill="none" stroke-linecap="round"><path d="M40,312 H640"/><path d="M340,40 V600"/><path d="M640,40 V600"/><path d="M110,312 V348M160,312 V262M250,312 V262"/></g>`;
+  for(const k of ['lawnA','lawnB','lawnC']) o+=`<polygon points="${pts(SITES[k].poly)}" fill="#dcebd8"/>`;
+  o+=`<rect x="360" y="232" width="260" height="66" rx="3" fill="#e2dfd8"/><rect x="60" y="330" width="160" height="56" rx="3" fill="#e2dfd8"/>
+  <rect x="120" y="240" width="80" height="34" rx="3" fill="#e2dfd8"/><rect x="214" y="240" width="80" height="34" rx="3" fill="#e2dfd8"/>
+  <rect x="612" y="160" width="20" height="40" rx="3" fill="#e2dfd8"/>`;
+  for(const k of ['poolM','poolF','poolV1','poolV2']){const p=SITES[k].poly;o+=`<rect x="${p[0][0]}" y="${p[0][1]}" width="${p[1][0]-p[0][0]}" height="${p[2][1]-p[0][1]}" rx="8" fill="#bfe0f2"/>`;}
+  const lab=(x,y,t,a)=>`<text x="${x}" y="${y}" font-size="11" fill="#7d838b" text-anchor="${a||'middle'}">${t}</text>`;
+  o+=lab(195,135,'Lawn A')+lab(500,415,'Lawn B')+lab(190,500,'Lawn C')+lab(500,150,'Main Pool')+lab(395,560,'Family Pool')+lab(422,270,'Lobby')+lab(557,270,'Restaurant')+lab(140,362,'Service yard')+lab(160,236,'Villa 1')+lab(254,236,'Villa 2')+lab(724,170,'North Beach')+lab(718,470,'South Beach')+lab(606,154,'Beach Club','end');
+  if(show('aerial')){
+    o+=`<path d="${SITES.shore.path}" fill="none" stroke="${col('aerial')}" stroke-width="${sel&&sel.site==='shore'?2.500:1.300}" stroke-dasharray="7 6" opacity=".8"/>`+lab(880,150,'Shoreline Loop');
+    const c=SITES.nofly.circle;o+=`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="url(#hatch)" style="color:rgba(217,72,59,.25)" stroke="var(--red)" stroke-width="1"/>`+lab(c[0],c[1]+4,'No-fly');
+  }
+  if(!sel) for(const k in SITES){const s=SITES[k]; if(s.poly&&s.t!=='Pool'&&inDom(s.d)&&S.domain!=='all') o+=`<polygon points="${pts(s.poly)}" fill="none" stroke="${col(s.d)}" stroke-width="1.500" stroke-dasharray="5 4"/>`;}
+  for(const k in SITES){const s=SITES[k]; if(s.pt&&show(s.d)) o+=`<circle cx="${s.pt[0]}" cy="${s.pt[1]}" r="5" fill="#fff" stroke="${col(s.d)}" stroke-width="2"/>`;}
+  for(const d of DOCKS) if(show(d.d)) o+=`<rect x="${d.pt[0]-6}" y="${d.pt[1]-6}" width="12" height="12" rx="2.500" fill="#fff" stroke="#555" stroke-width="1.500"/><path d="M${d.pt[0]-1},${d.pt[1]-4} l-2.500,4.500 h4 l-2.500,4.500" fill="none" stroke="#555" stroke-width="1.200"/>`;
+  if(sel){
+    const c=col(dom(sel)), s=SITES[sel.site];
+    if(sel.route){o+=`<polyline points="${pts(sel.route)}" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="6 5"/>`;
+      o+=`<circle cx="160" cy="262" r="6" fill="var(--green)" stroke="#fff" stroke-width="2"/><circle cx="640" cy="180" r="7" fill="#7a5fd0" stroke="#fff" stroke-width="2"/>`;}
+    else if(s&&s.poly){const xs=s.poly.map(p=>p[0]),ys=s.poly.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),v=(y1-y0)>(x1-x0)*2;
+      o+=`<clipPath id="cz"><polygon points="${pts(s.poly)}"/></clipPath>
+      <rect clip-path="url(#cz)" x="${x0}" y="${y0}" width="${v?x1-x0:(x1-x0)*(sel.prog||0)/100}" height="${v?(y1-y0)*(sel.prog||0)/100:y1-y0}" fill="url(#hatch)" style="color:${c};opacity:.45"/>
+      <polygon points="${pts(s.poly)}" fill="none" stroke="${c}" stroke-width="2"/>`;}
+    if(sel.id==='D-001') o+=`<circle cx="840" cy="470" r="16" fill="rgba(217,72,59,.18)" stroke="var(--red)" stroke-width="1.500"><animate attributeName="r" values="12;22;12" dur="1.800s" repeatCount="indefinite"/></circle><circle cx="840" cy="470" r="4" fill="var(--red)"/>`+`<text x="840" y="500" font-size="11" fill="var(--red)" text-anchor="middle" font-weight="500">Shark · 87%</text>`;
+  }
+  for(const r of ROBOTS){ if(sel? r.id!==sel.id : !inDom(dom(r))) continue;
+    const [x,y]=r.pos,c=col(dom(r));
+    o+=`<g data-a="robot" data-v="${r.id}" style="cursor:pointer">${sel?`<circle cx="${x}" cy="${y}" r="15" fill="${c}" opacity=".2"/>`:''}
+    <circle cx="${x}" cy="${y}" r="${sel?8:7}" fill="${c}" stroke="#fff" stroke-width="2" opacity="${r.st==='active'||sel?1:.55}"/>
+    <text x="${x+11}" y="${y-8}" font-size="10" fill="#333" font-weight="500">${r.id}</text></g>`;}
+  return o+'</svg>';
+}
+
+/* ---------- charts ---------- */
+function chart(t,min,max,kind,c,seed){
+  let s=seed*7919+13; const rnd=()=>(s=(s*9301+49297)%233280)/233280; const n=70,p=[];
+  for(let i=0;i<n;i++){const f=i/(n-1);let v;
+    if(kind==='drain') v=f<.7?.85-.65*(f/.7):f<.78?.2+.7*((f-.7)/.08):.9-.2*((f-.78)/.22);
+    else if(kind==='ramp') v=.08+.8*f+rnd()*.02;
+    else if(kind==='step') v=(Math.sin(f*17+seed)>.82?.08:.78)+rnd()*.05;
+    else v=.2+rnd()*.65;
+    p.push([(44+f*246).toFixed(1),(98-v*84).toFixed(1)]);}
+  return `<div class="chart"><label>${t}</label><svg viewBox="0 0 300 124"><g stroke="#eceef0" stroke-dasharray="3 3"><path d="M44,14H290M44,56H290M44,98H290"/></g>
+  <g font-size="9" fill="#666" font-family="monospace"><text x="38" y="17" text-anchor="end">${max}</text><text x="38" y="101" text-anchor="end">${min}</text><text x="44" y="116">13:32</text><text x="290" y="116" text-anchor="end">14:32</text></g>
+  <polyline points="${pts(p)}" fill="none" stroke="${c}" stroke-width="1.600"/></svg></div>`;
+}
+
+/* ---------- views ---------- */
+function shell(){
+  const nav=[['fleet','Fleet'],['missions','Missions'],['sites','Sites'],['alerts','Alerts'],['admin','Administration']];
+  document.getElementById('rail').innerHTML=nav.map(([k,t])=>`<button title="${t}" data-a="page" data-v="${k}" class="${S.page===k||(k==='fleet'&&S.page==='robot')?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${k==='alerts'?'<span class="badge">'+ALERTS.filter(a=>inDom(dom(byId(a.robot)))).length+'</span>':''}</button>`).join('');
+  const cnt=d=>ROBOTS.filter(r=>d==='all'||dom(r)===d).length;
+  document.getElementById('top').innerHTML=`<div class="site">Demo Resort<small>one site · six operational domains</small></div>
+  <div class="dom"><button data-a="domain" data-v="all" class="${S.domain==='all'?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" class="${S.domain===d?'on':''}"><i style="background:${col(d)}"></i>${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
+  <div class="clock">Today · 14:32</div>`;
+}
+const scope=()=>S.domain==='all'?'All domains':DOMAINS[S.domain];
+
+function robotTable(){
+  return `<div class="card"><table><tr><th>ID</th><th>Domain</th><th>Model</th><th>Current task</th><th>Home dock station</th><th>Battery</th><th>Status</th></tr>
+  ${robots().map(r=>{const s=SITES[r.site];return `<tr class="click" data-a="robot" data-v="${r.id}"><td>${r.id}</td><td>${domPill(dom(r))}</td><td>${model(r).n}</td>
+  <td>${r.st==='active'||r.st==='paused'?`${s.n} <span class="muted">· ${r.route?'stop 3 of 4':r.prog+'%'}</span>`:r.next?`<span class="muted">${s.n} · next ${r.next}</span>`:'<span class="muted">—</span>'}</td>
+  <td>${r.dock}</td><td>${r.bat}%</td><td>${stHtml(r)}</td></tr>`}).join('')}</table></div>`;
+}
+function vFleet(){
+  const rs=robots(),n=k=>rs.filter(r=>r.st===k).length;
+  return `<h1>Fleet</h1><div class="sub">${scope()} · ${rs.length} robots · ${n('active')} working · ${n('charging')} charging · ${n('waiting')} waiting · ${n('paused')} paused by rule</div>
+  <div class="mapbox" style="margin-bottom:18px">${mapSvg()}</div>${robotTable()}`;
+}
+function taskPanel(r){
+  const m=model(r),s=SITES[r.site];
+  if(!r.site||(r.st!=='active'&&r.st!=='paused'&&!r.next&&r.st!=='returning')) return `<div class="card"><h3>Task</h3><div class="body muted">No task assigned. Robot is at ${r.dock}.</div></div>`;
+  if(m.task==='route') return `<div class="card"><h3>Route</h3><div class="body"><ul class="stops">${r.stops.map(x=>`<li class="${x[2]===2?'now':''}"><i class="dot" style="background:${x[2]===2?'#7a5fd0':x[2]?'var(--green)':'#cfd2d6'}"></i><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul></div></div>`;
+  if(r.next) return `<div class="card"><h3>${TASKT[m.task]} · ${s.n}</h3><div class="body"><div class="kvs"><div class="kv"><label>Next start</label><span>${r.next}</span></div><div class="kv"><label>Area</label><span>${s.area} m²</span></div></div><div class="lab">Start rule</div>${s.rule}</div></div>`;
+  const p=r.prog;
+  if(m.task==='coverage') return `<div class="card"><h3>Area coverage · ${s.n}</h3><div class="body">
+    <div class="kvs"><div class="kv"><label>Covered</label><span>${Math.round(s.area*p/100)} / ${s.area} m²</span></div><div class="kv"><label>Progress</label><span>${p}%</span></div><div class="kv"><label>Pattern</label><span>Parallel lanes</span></div><div class="kv"><label>ETA</label><span>${r.st==='paused'?'on hold':p>=100?'done':'~'+Math.round((100-p)*.6)+' min'}</span></div></div>
+    <div style="margin:16px 0 4px">${bar(p,col(dom(r)))}</div><div class="lab">Zone rule</div>${s.rule}${r.st==='paused'?'<div class="note" style="margin:12px 0 0">Paused by rule: guests in zone. Task resumes when the zone is clear for 10 min.</div>':''}</div></div>`;
+  if(m.task==='asset'){const ph=[['Floor',p>=45?1:2],['Walls',p>=85?1:p>=45?2:0],['Waterline',p>=85?2:0]];
+    return `<div class="card"><h3>Cleaning cycle · ${s.n}</h3><div class="body"><ul class="stops">${ph.map(x=>`<li class="${x[1]===2?'now':''}"><i class="dot" style="background:${x[1]===2?'#7a5fd0':x[1]?'var(--green)':'#cfd2d6'}"></i><span>${x[0]}</span><span>${x[1]===1?'done':x[1]===2?'in progress':'pending'}</span></li>`).join('')}</ul>
+    <div style="margin:8px 0 4px">${bar(p,col('pools'))}</div><div class="lab">Start rule</div>${s.rule}</div></div>`;}
+  return `<div class="card"><h3>Patrol flight · ${s.n}</h3><div class="body">
+    <div class="kvs"><div class="kv"><label>Lap</label><span>9 of 22 today</span></div><div class="kv"><label>Lap progress</label><span>${p}%</span></div><div class="kv"><label>Altitude</label><span>60 m AGL</span></div><div class="kv"><label>Wind</label><span>5 m/s NE</span></div></div>
+    <div style="margin:16px 0 4px">${bar(p,col('aerial'))}</div><div class="lab">Flight rule</div>${s.rule}<div class="note" style="margin:12px 0 0;background:#fdecea;border-color:#f3c3bd">Lap interrupted 14:31: drone holds and tracks a detection.</div></div></div>`;
+}
+function modulePanel(r){
+  const m=model(r),mod=(l,v,p,c)=>`<div class="mod"><label>${l}</label><b>${v}</b>${p!=null?bar(p,c):''}</div>`;
+  let h='';
+  if(m.module==='Compartments') h=mod('Lid A · locked','1 parcel')+mod('Lid B · locked','0 parcels');
+  else if(m.module==='Cutting deck') h=mod('Cut height','35 mm')+mod('Blade speed',r.st==='active'?'2 900 rpm':'0 rpm')+mod('Blade life','112 / 200 h',56)+mod('Rain sensor',r.id==='M-002'?'Wet':'Dry');
+  else if(m.module==='Brushes + hopper') h=mod('Hopper fill','46%',46)+mod('Brush wear','31%',31)+mod('Dust suppression','On');
+  else if(m.module==='Filter + pump') h=mod('Filter basket','62%',62,'var(--orange)')+mod('Pump',r.st==='active'?'Running':'Off')+mod('Water temperature','28.4 °C')+mod('Cable / tether','Cordless');
+  else if(m.module==='Tanks + brush') h=mod('Clean water','22 / 60 L',37)+mod('Dirty water','51 / 60 L',85,'var(--orange)')+mod('Brush pressure','28 kg')+mod('Detergent','0.5%');
+  else if(m.module==='Sieve + hopper') h=mod('Hopper fill','58%',58)+mod('Sifting depth','8 cm')+mod('Sieve',r.st==='active'?'Running':'Stopped');
+  else h=`<div style="flex:2;min-width:280px"><div class="feed"><div class="hud">${r.id} · CAM 1 · 14:32:07 · ALT 60 m · 4K / 30</div><div class="rec">● LIVE</div>${r.st==='active'?'<div class="shape"></div><div class="box"><span>Shark · 87%</span></div>':''}</div></div>
+    <div style="flex:1;min-width:200px"><ul class="ev">${r.st==='active'?'<li><i class="dot" style="background:var(--red)"></i>Shark · 87%<span>14:31</span></li><li><i class="dot" style="background:var(--orange)"></i>Swimmer outside zone<span>13:04</span></li><li><i class="dot" style="background:var(--blue)"></i>Debris slick<span>11:40</span></li><li><i class="dot" style="background:var(--blue)"></i>Jet ski in swim zone<span>10:12</span></li>':'<li class="muted">No detections · drone in nest</li>'}</ul></div>`;
+  return `<div class="lab">${m.module}</div><div class="mods">${h}</div>`;
+}
+function commands(r){
+  const first={route:['Go to the next route point'],coverage:['Skip to next zone','Resume now'],asset:['Surface and lift out'],patrol:['Hold position','Track detection']}[model(r).task];
+  return `<div class="cmd">${first.map(t=>`<button class="btn">${t}</button>`).join('')}<button class="btn">Return to base</button><button class="btn pri">Pause</button><button class="btn">Send to maintenance</button><button class="btn red">Take control</button></div>`;
+}
+function events(r){
+  const E={route:['Arrived at Villa 1','Compartment lock authorization','Compartment closed','Delivery completed','Departed to Beach Club'],
+    coverage:r.st==='paused'?['Task paused by zone rule','Guests detected in zone','Lane 14 completed','Lane 13 completed','Task started']:['Lane completed','Obstacle avoided','Lane completed','Zone entered','Task started'],
+    asset:['Phase → Walls','Floor phase completed','Submerged','Lowered from caddy','Pool closed confirmed'],
+    patrol:['Status → Tracking detection','Detection: shark · 87%','Lifeguard tower notified','Lap 9 started','Lap 8 completed · no detections']}[model(r).task];
+  const c=['var(--teal)','var(--green)','var(--blue)','var(--grey)','var(--blue)'];
+  return `<ul class="ev">${E.map((e,i)=>`<li><i class="dot" style="background:${c[i]}"></i>${e}<span>${i<2?'just now':i*3+' min ago'}</span></li>`).join('')}</ul>`;
+}
+function missionTable(list){
+  return `<div class="card"><table><tr><th>ID</th><th>Task type</th><th>Domain</th><th>Target site</th><th>Robot</th><th>Schedule</th><th>Start / hold rule</th><th>Progress</th><th>Status</th></tr>
+  ${list.map(m=>{const r=byId(m.robot);return `<tr class="click" data-a="robot" data-v="${m.robot}"><td>${m.id}</td><td>${TASKT[m.type]}</td><td>${domPill(dom(r))}</td><td>${m.site}</td><td>${m.robot}</td><td>${m.sched}</td><td class="muted" style="font-size:12px">${m.rule}</td><td>${bar(m.prog,col(dom(r)))}</td><td>${m.st}</td></tr>`}).join('')}</table></div>`;
+}
+function alertList(list){
+  return list.length?`<div class="card">${list.map(a=>{const r=byId(a.robot);return `<div class="alert" data-a="robot" data-v="${a.robot}"><div class="sev" style="background:${a.sev}"></div><div><div class="t">${a.t}</div><div>${domPill(dom(r))} <span class="muted">&nbsp;${a.robot} · ${model(r).n} · ${a.x}</span></div>${a.chain?`<div class="chain">${a.chain}</div>`:''}</div><div class="when">${a.when}</div></div>`}).join('')}</div>`:'<div class="card"><div class="body muted">No alerts.</div></div>';
+}
+function vRobot(){
+  const r=byId(S.robot),m=model(r),d=dom(r),s=SITES[r.site];
+  const k3=m.task==='patrol'?'Altitude':m.task==='asset'?'Depth':'Heading';
+  let body='';
+  if(S.tab==='overview') body=`<div class="grid2"><div class="col">${taskPanel(r)}<div class="card"><h3>Recent events</h3><div class="body">${events(r)}</div></div></div>
+    <div class="col"><div class="mapbox">${mapSvg(r)}</div><div class="card"><div class="body">${commands(r)}${modulePanel(r)}</div></div></div></div>`;
+  else if(S.tab==='missions') body=missionTable(MISSIONS.filter(x=>x.robot===r.id));
+  else if(S.tab==='events') body=`<div class="card"><div class="body">${events(r)}</div></div>`;
+  else if(S.tab==='alerts') body=alertList(ALERTS.filter(a=>a.robot===r.id));
+  else body=`<div class="card" style="margin-bottom:18px"><div class="body"><div class="kvs"><div class="kv"><label>Charge</label><span>${r.bat}%</span></div><div class="kv"><label>Voltage</label><span>50.5 V</span></div><div class="kv"><label>Battery temperature</label><span>36.5 °C</span></div><div class="kv"><label>Charge status</label><span>${r.st==='charging'?'Charging':'Discharging'}</span></div><div class="kv"><label>Speed</label><span>${r.speed||'0'}</span></div><div class="kv"><label>Updated</label><span>1 s ago</span></div></div></div></div>
+    <div class="lab">Common to all models</div><div class="charts">${chart('Charge, %',0,100,'drain','var(--green-d)',1)}${chart('Voltage, V',42,54,'drain','var(--blue)',2)}${chart('Current, A',-6,6,'step','#b5651d',3)}${chart('Battery temperature, °C',15,75,'step','#b03a3a',4)}</div>
+    <div class="lab">${m.n} · model telemetry profile</div><div class="charts">${m.tele.map((t,i)=>chart(t[0],t[1],t[2],t[3],col(d),i+5+r.bat)).join('')}</div>`;
+  return `<button class="back" data-a="page" data-v="fleet">← Fleet</button>
+  <div class="rh"><h1>${m.n}</h1>${stHtml(r)}${domPill(d)}<span class="pill" style="background:var(--green-bg)"><i class="dot" style="background:var(--green)"></i>Autonomous</span></div>
+  <div class="meta">${r.id} &nbsp;·&nbsp; ${r.dock} &nbsp;·&nbsp; ${TASKT[m.task]}${s?' &nbsp;·&nbsp; '+s.n:''}</div>
+  <div class="strip"><div><label>Battery charge</label><span style="color:${r.bat<30?'var(--red)':r.bat<75?'var(--orange)':'var(--green-d)'}">${r.bat}%</span></div><div><label>Speed</label><span>${r.speed||'0'}</span></div><div><label>${k3}</label><span>${r.head||'—'}</span></div><div><label>Phase</label><span>${stLabel(r)}</span></div><div><label>Link</label><span style="color:var(--green-d)">● Online</span></div><div><label>Module</label><span>${m.module}</span></div></div>
+  <div class="tabs">${['overview','missions','events','alerts','telemetry'].map(t=>`<button data-a="tab" data-v="${t}" class="${S.tab===t?'on':''}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>${body}`;
+}
+function vMissions(){
+  const l=MISSIONS.filter(m=>inDom(dom(byId(m.robot))));
+  return `<h1>Missions</h1><div class="sub">${scope()} · ${l.length} tasks · four task types: route, area coverage, asset cycle, patrol flight</div>${missionTable(l)}`;
+}
+function vSites(){
+  const rows=Object.values(SITES).filter(s=>inDom(s.d));
+  return `<h1>Sites</h1><div class="sub">${scope()} · points, zones, pools, flight corridors and no-fly zones in one register</div>
+  <div class="mapbox" style="margin-bottom:18px">${mapSvg()}</div>
+  <div class="card"><table><tr><th>Name</th><th>Type</th><th>Domain</th><th>Area</th><th>Rule</th></tr>${rows.map(s=>`<tr><td>${s.n}</td><td>${s.t}</td><td>${domPill(s.d)}</td><td>${s.area?s.area+' m²':'—'}</td><td class="muted">${s.rule||'—'}</td></tr>`).join('')}</table></div>`;
+}
+function vAlerts(){
+  const l=ALERTS.filter(a=>inDom(dom(byId(a.robot))));
+  return `<h1>Alerts</h1><div class="sub">${scope()} · ${l.length} open · robot faults, module levels, rule holds and camera detections in one queue</div>${alertList(l)}`;
+}
+function vAdmin(){
+  const tabs=[['robots','Robots'],['models','Robot Models'],['docks','Dock Stations'],['users','Users'],['x1','System Parameters'],['x2','API Keys'],['x3','Audit Log']];
+  let b='';
+  if(S.admin==='robots') b=`<div class="toolbar"><button class="btn green">+ Add robot</button></div>`+robotTable();
+  else if(S.admin==='models') b=`<div class="note">The model sets the domain, the task type, the module block and the telemetry profile. A new domain is a new row here; the robot card and the lists need no new code.</div><div class="toolbar"><button class="btn green">+ Add model</button></div>
+    <div class="card"><table><tr><th>Model</th><th>Domain</th><th>Task type</th><th>Module block</th><th>Telemetry profile</th><th>Robots</th></tr>${Object.entries(MODELS).filter(([k,m])=>inDom(m.d)).map(([k,m])=>`<tr><td>${m.n}</td><td>${domPill(m.d)}</td><td>${TASKT[m.task]}</td><td>${m.module}</td><td class="muted" style="font-size:12px">${m.tele.map(t=>t[0].split(',')[0]).join(' · ')}</td><td>${ROBOTS.filter(r=>r.m===k).length}</td></tr>`).join('')}</table></div>`;
+  else if(S.admin==='docks') b=`<div class="toolbar"><button class="btn green">+ Add dock station</button></div><div class="card"><table><tr><th>Name</th><th>Type</th><th>Domain</th><th>Occupancy</th><th>Status</th></tr>${DOCKS.filter(d=>inDom(d.d)).map(d=>`<tr><td>${d.n}</td><td>${d.type}</td><td>${domPill(d.d)}</td><td><div style="display:flex;align-items:center;gap:12px"><div style="flex:1;max-width:260px">${bar(d.occ/d.cap*100)}</div>${d.occ}/${d.cap}</div></td><td><span class="st"><i class="dot" style="background:var(--green)"></i>Active</span></td></tr>`).join('')}</table></div>`;
+  else b=`<div class="toolbar"><button class="btn green">+ Add user</button></div><div class="card"><table><tr><th>Name</th><th>Role</th><th>Domain access</th></tr>${USERS.map(u=>`<tr><td>${u.n}</td><td>${u.role}</td><td>${u.dom}</td></tr>`).join('')}</table></div>`;
+  return `<h1>Administration</h1><div class="sub">${scope()}</div><div class="tabs">${tabs.map(([k,t])=>k[0]==='x'?`<button class="off">${t}</button>`:`<button data-a="admin" data-v="${k}" class="${S.admin===k?'on':''}">${t}</button>`).join('')}</div>${b}`;
+}
+function render(){
+  shell();
+  document.getElementById('view').innerHTML={fleet:vFleet,robot:vRobot,missions:vMissions,sites:vSites,alerts:vAlerts,admin:vAdmin}[S.page]();
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]'); if(!el) return;
+  const {a,v}=el.dataset;
+  if(a==='page') S.page=v;
+  else if(a==='domain'){S.domain=v; if(S.page==='robot'&&!inDom(dom(byId(S.robot)))) S.page='fleet';}
+  else if(a==='robot'){S.robot=v;S.page='robot';S.tab='overview';window.scrollTo(0,0);}
+  else if(a==='tab') S.tab=v;
+  else if(a==='admin') S.admin=v;
+  render();
+});
+render();
+</script>
+</body>
+</html>
