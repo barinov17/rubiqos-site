@@ -134,6 +134,7 @@ tr.click:hover td{background:#fafbfb}
    its fleet (window.__fleet). Lawn and beach zones = outlines of the demo's 3D model, drawn dashed over the map. NOT in the simulation (list only, static dots): mowers, patrol drones, beach cleaners (3 units, about 3,000 m² per hour each, assumption)
    and path sweepers (4 units = placeholder count, not sized yet). */
 const DOMAINS={mobility:'Guest mobility',logistics:'Logistics & maintenance',marine:'Marine',grounds:'Grounds & beach',aerial:'Aerial'};
+const DOM1={mobility:'Mobility',logistics:'Logistics',marine:'Marine',grounds:'Grounds',aerial:'Aerial'};   // one-word labels for the domain buttons (founder 2026-12-03)
 const HEX={mobility:'#3b8fd0',logistics:'#e8913a',marine:'#1f9a9a',grounds:'#4f9d58',aerial:'#d0506a'}, SAND='#9a6b4f';
 const COV={mower:['Stripes · 6 m apart','0.6 m/s'],bclean:['Strips along the shore','0.8 m/s'],sweep:['Along the footpaths, both edges','1.0 m/s'],hullbot:['Passes along the hull, waterline to keel','about 100 m² per hour']};
 const TASKT={route:'Route',job:'Work order',coverage:'Area coverage',patrol:'Patrol flight'};
@@ -418,7 +419,7 @@ function shell(){
   const nav=[['fleet','Fleet'],['missions','Missions'],['sites','Sites'],['alerts','Alerts'],['admin','Administration']];
   document.getElementById('rail').innerHTML=nav.map(([k,t])=>`<button title="${t}" data-a="page" data-v="${k}" class="${S.page===k||(k==='fleet'&&S.page==='robot')?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${k==='alerts'?'<span class="badge">'+ALERTS.filter(a=>inDom(dom(byId(a.robot)))).length+'</span>':''}</button>`).join('');
   const cnt=d=>ROBOTS.filter(r=>d==='all'||dom(r)===d).length;
-  document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="all ${allOn()?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${inDom(d)}" class="${inDom(d)?'on':''}" style="--c:${col(d)}"><i></i>${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
+  document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="all ${allOn()?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${inDom(d)}" class="${inDom(d)?'on':''}" style="--c:${col(d)}"><i></i>${DOM1[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
   <div class="clock">Simulation snapshot</div>`;
 }
 const scope=()=>allOn()?'All domains':DOMAINS[S.dom];
