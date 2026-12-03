@@ -293,10 +293,10 @@ const ALERTS=[
 ];
 const USERS=[
   {n:'Maria Santos',role:'Shift supervisor',dom:'All domains'},
-  {n:'Tom Becker',role:'Mobility dispatcher',dom:'Guest mobility'},
-  {n:'Luca Moretti',role:'Logistics lead',dom:'Logistics & maintenance'},
+  {n:'Tom Becker',role:'Mobility dispatcher',dom:'Mobility'},
+  {n:'Luca Moretti',role:'Logistics lead',dom:'Logistics'},
   {n:'Aisha Rahman',role:'Harbour master',dom:'Marine'},
-  {n:'Pedro Alves',role:'Engineering lead',dom:'Logistics & maintenance · Grounds & beach'},
+  {n:'Pedro Alves',role:'Engineering lead',dom:'Logistics · Grounds'},
   {n:'Kenji Ito',role:'Remote pilot · lifeguard liaison',dom:'Aerial'}
 ];
 
@@ -311,7 +311,7 @@ const byId=id=>ROBOTS.find(r=>r.id===id);
 const cap=d=>ROBOTS.filter(r=>r.dock===d.n).length, occ=d=>ROBOTS.filter(r=>r.dock===d.n&&(r.st==='charging'||r.st==='waiting')).length;
 const stLabel=r=>r.st==='active'?model(r).verb:ST[r.st][1];
 const stHtml=r=>`<span class="st"><i class="dot" style="background:${ST[r.st][0]}"></i>${stLabel(r)}</span>`;
-const domPill=d=>`<span class="pill"><i class="dot" style="background:${col(d)}"></i>${DOMAINS[d]}</span>`;
+const domPill=d=>`<span class="pill"><i class="dot" style="background:${col(d)}"></i>${DOM1[d]}</span>`;
 const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;${c?`background:${c}`:''}"></i></div>`;
 const pts=a=>a.map(p=>p.join(',')).join(' ');
 const ICON={
@@ -422,7 +422,7 @@ function shell(){
   document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="all ${allOn()?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${inDom(d)}" class="${inDom(d)?'on':''}" style="--c:${col(d)}"><i></i>${DOM1[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
   <div class="clock">Simulation snapshot</div>`;
 }
-const scope=()=>allOn()?'All domains':DOMAINS[S.dom];
+const scope=()=>allOn()?'All domains':DOM1[S.dom];
 
 function robotTable(){
   return `<div class="card"><table><tr><th>ID</th><th>Domain</th><th>Model</th><th>Current task</th><th>Home dock station</th><th>Battery</th><th>Status</th></tr>
