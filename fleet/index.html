@@ -133,8 +133,7 @@ tr.click:hover td{background:#fafbfb}
    every 0.5 sim-min for 600 sim-min and played back in a loop at 1 sim-min per second (= the frame's speed). Tasks, batteries and the table = one snapshot of
    its fleet (window.__fleet). Lawn and beach zones = outlines of the demo's 3D model, drawn dashed over the map. NOT in the simulation (list only, static dots): mowers, patrol drones, beach cleaners (3 units, about 3,000 m² per hour each, assumption)
    and path sweepers (4 units = placeholder count, not sized yet). */
-const DOMAINS={mobility:'Guest mobility',logistics:'Logistics & maintenance',marine:'Marine',grounds:'Grounds & beach',aerial:'Aerial'};
-const DOM1={mobility:'Mobility',logistics:'Logistics',marine:'Marine',grounds:'Grounds',aerial:'Aerial'};   // one-word labels for the domain buttons (founder 2026-12-03)
+const DOMAINS={mobility:'Mobility',logistics:'Logistics',marine:'Marine',grounds:'Grounds',aerial:'Aerial'};   // the ONE table of domain names: buttons, tags, scope line (founder 2026-12-03: one word)
 const HEX={mobility:'#3b8fd0',logistics:'#e8913a',marine:'#1f9a9a',grounds:'#4f9d58',aerial:'#d0506a'}, SAND='#9a6b4f';
 const COV={mower:['Stripes · 6 m apart','0.6 m/s'],bclean:['Strips along the shore','0.8 m/s'],sweep:['Along the footpaths, both edges','1.0 m/s'],hullbot:['Passes along the hull, waterline to keel','about 100 m² per hour']};
 const TASKT={route:'Route',job:'Work order',coverage:'Area coverage',patrol:'Patrol flight'};
@@ -311,7 +310,7 @@ const byId=id=>ROBOTS.find(r=>r.id===id);
 const cap=d=>ROBOTS.filter(r=>r.dock===d.n).length, occ=d=>ROBOTS.filter(r=>r.dock===d.n&&(r.st==='charging'||r.st==='waiting')).length;
 const stLabel=r=>r.st==='active'?model(r).verb:ST[r.st][1];
 const stHtml=r=>`<span class="st"><i class="dot" style="background:${ST[r.st][0]}"></i>${stLabel(r)}</span>`;
-const domPill=d=>`<span class="pill"><i class="dot" style="background:${col(d)}"></i>${DOM1[d]}</span>`;
+const domPill=d=>`<span class="pill"><i class="dot" style="background:${col(d)}"></i>${DOMAINS[d]}</span>`;
 const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;${c?`background:${c}`:''}"></i></div>`;
 const pts=a=>a.map(p=>p.join(',')).join(' ');
 const ICON={
@@ -419,10 +418,10 @@ function shell(){
   const nav=[['fleet','Fleet'],['missions','Missions'],['sites','Sites'],['alerts','Alerts'],['admin','Administration']];
   document.getElementById('rail').innerHTML=nav.map(([k,t])=>`<button title="${t}" data-a="page" data-v="${k}" class="${S.page===k||(k==='fleet'&&S.page==='robot')?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${k==='alerts'?'<span class="badge">'+ALERTS.filter(a=>inDom(dom(byId(a.robot)))).length+'</span>':''}</button>`).join('');
   const cnt=d=>ROBOTS.filter(r=>d==='all'||dom(r)===d).length;
-  document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="all ${allOn()?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${inDom(d)}" class="${inDom(d)?'on':''}" style="--c:${col(d)}"><i></i>${DOM1[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
+  document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="all ${allOn()?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${inDom(d)}" class="${inDom(d)?'on':''}" style="--c:${col(d)}"><i></i>${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
   <div class="clock">Simulation snapshot</div>`;
 }
-const scope=()=>allOn()?'All domains':DOM1[S.dom];
+const scope=()=>allOn()?'All domains':DOMAINS[S.dom];
 
 function robotTable(){
   return `<div class="card"><table><tr><th>ID</th><th>Domain</th><th>Model</th><th>Current task</th><th>Home dock station</th><th>Battery</th><th>Status</th></tr>
