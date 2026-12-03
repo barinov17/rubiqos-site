@@ -148,10 +148,7 @@ const MODELS={
   truck:{n:'Truck',d:'logistics',task:'route',module:'Cargo body',verb:'On route',dock:'Fleet Hub',sched:'Supply rounds',tele:T_DRIVE,mods:r=>[['Load',part(r,0)],['Detail',part(r,1)]]},
   cart:{n:'Service cart',d:'logistics',task:'job',module:'Tool bay',verb:'On a work order',dock:'Fleet Hub',sched:'Work orders · predicted by sensors',tele:T_DRIVE,mods:r=>[['Job',part(r,0)],['Detail',part(r,1)]]},
   sboat:{n:'Shuttle boat',d:'marine',task:'route',module:'Hull + propulsion',verb:'Under way',dock:'Guest dock',sched:'Line timetable',tele:T_BOAT,mods:r=>[['Line',part(r,0)],['On board',aboard(r)]]},
-  supply:{n:'Supply vessel',crew:1,d:'marine',task:'route',module:'Hull + propulsion',verb:'Under way',dock:'Cargo berth',sched:'Weekly call',tele:T_BOAT,mods:r=>[['Status',part(r,0)],['Next call',part(r,1)]]},
-  exc:{n:'Excursion boat',crew:1,d:'marine',task:'route',module:'Hull + propulsion',verb:'Under way',dock:'Excursion dock',sched:'Excursion timetable',tele:T_BOAT,mods:r=>[['Excursion',part(r,0)],['Status',part(r,1)]]},
   hullbot:{n:'Hull-cleaning robot',d:'marine',task:'coverage',module:'Brush head + debris filter',verb:'Cleaning a hull',dock:'Marina service pontoon',sched:'Each moored yacht once a week · at the berth',tele:[['Brush speed, rpm',0,600,'step'],['Depth, m',0,4,'noise'],['Hull area cleaned, m²',0,250,'ramp'],['Filter load, %',0,100,'ramp']],mods:r=>[['Berth',part(r,1)],['Debris','Held in the filter · none left in the water']]},
-  heli:{n:'Helicopter',d:'aerial',task:'route',module:'Aircraft',verb:'In flight',dock:'Mainland heliport',sched:'On booking',tele:[['Altitude, m',0,400,'step'],['Speed, km/h',0,220,'step'],['Wind speed, m/s',0,14,'noise'],['Link, Mbps',0,20,'noise']],mods:r=>[['Flight',part(r,0)],['On board',aboard(r)]]},
   mower:{n:'Robot mower',d:'grounds',task:'coverage',module:'Cutting deck',verb:'Mowing',dock:'Fleet Hub',sched:'Night run',tele:[['Blade speed, rpm',0,3200,'step'],['Blade motor current, A',0,12,'noise'],['Stripe length, m',0,900,'ramp'],['RTK accuracy, cm',0,6,'noise']],mods:r=>[['Stripe spacing','6 m'],['Mowing speed','0.6 m/s']]},
   bclean:{n:'Beach cleaner',d:'grounds',zc:SAND,task:'coverage',module:'Sand sifter',verb:'Cleaning',dock:'Fleet Hub',sched:'Daily run · closed section first',tele:[['Sifter speed, rpm',0,900,'step'],['Collected litter, kg',0,40,'ramp'],['Strip length, m',0,900,'ramp'],['RTK accuracy, cm',0,6,'noise']],mods:r=>[['Rate','about 3,000 m² per hour'],['Sifting depth','10 cm']]},
   sweep:{n:'Path sweeper',d:'grounds',task:'coverage',module:'Sweeper + litter bin',verb:'Sweeping',dock:'Fleet Hub',sched:'Early run before guests · repeat on demand',tele:[['Brush speed, rpm',0,400,'step'],['Bin fill, %',0,100,'ramp'],['Path length, m',0,2400,'ramp'],['RTK accuracy, cm',0,6,'noise']],mods:r=>[['Bin fill',Math.round((r.prog||0)*.7)+'%'],['Collects','Litter · leaves · sand']]},
@@ -165,8 +162,6 @@ const SITES={
   wh:{n:'Warehouse',t:'Depot',d:'logistics',w:[-812,-116]},
   dark:{n:'Dark Store',t:'Depot · robot dock',d:'logistics',w:[-524,154]},
   gdock:{n:'Guest dock',t:'Pier',d:'marine',w:[-1084,309]},
-  cargo:{n:'Cargo berth',t:'Pier',d:'marine',w:[-1131,-167]},
-  excd:{n:'Excursion dock',t:'Pier',d:'marine',w:[-489,346]},
   berthS:{n:'Marina · S berths',t:'Berth row · 80 berths, 15 m',d:'marine',area:5200,w:[-646,270],rule:'Soft brushes on the antifouling coat · one yacht a week · debris stays in the filter · stops when a yacht moves in the fairway'},
   berthM:{n:'Marina · M berths',t:'Berth row · 36 berths, 35 m',d:'marine',area:9000,w:[-790,290],rule:'Soft brushes on the antifouling coat · one yacht a week · debris stays in the filter · stops when a yacht moves in the fairway'},
   berthL:{n:'Marina · L berths',t:'Berth row · 10 berths, 68 m',d:'marine',area:7780,w:[-908,310],rule:'Soft brushes on the antifouling coat · one yacht a week · debris stays in the filter · stops when a yacht moves in the fairway'},
@@ -202,12 +197,9 @@ const DOCKS=[
   {n:'Fleet Hub',type:'Charging bays',d:'mobility',w:[-857,-56]},
   {n:'Dark Store robot dock',type:'Charging dock',d:'logistics',w:[-468,99]},
   {n:'Guest dock',type:'Berth',d:'marine',w:[-1067,307]},
-  {n:'Cargo berth',type:'Berth',d:'marine',w:[-1131,-167]},
-  {n:'Excursion dock',type:'Berth',d:'marine',w:[-542,332]},
   {n:'Marina service pontoon',type:'Launch cradle · charging',d:'marine',w:[-730,188]},
   {n:'Members Club drone dock',type:'Drone dock',d:'aerial',w:[-17,-216]},
-  {n:'Beach Club drone dock',type:'Drone dock',d:'aerial',w:[173,309]},
-  {n:'Mainland heliport',type:'Heliport · off the island',d:'aerial',w:null}
+  {n:'Beach Club drone dock',type:'Drone dock',d:'aerial',w:[173,309]}
 ];
 const RAW=`P4|L1|178|-189|74|22.0|Pod · 4 guests · Drop-off guest 5 → Drop-off guest 3|179,-190 180,-192 182,-193 183,-195 184,-196 186,-198
 P5|L1|128|-64|33|22.0|Pod · 3 guests · Drop-off guest 13 → Drop-off guest 3|129,-65 134,-82 139,-100 144,-117 151,-134 162,-147 171,-163 177,-180 184,-196 186,-198
@@ -254,12 +246,8 @@ C5|L3|1045|-215|43|16.0|Landscape round · pruning and litter near Villa 004|104
 C6|L3|-879|-83|44|0|Charging at the Fleet Hub · bay 2 · 44 %|
 SH-1|W1|-1284|646|40|20.0|Mainland line · 10 departing guests · guest dock → mainland|-1723,1066
 SH-2|W1|-1428|784|40|20.0|Mainland line · 34 arriving guests · mainland → guest dock|-1066,437 -1080,338 -1067,307
-SH-3|W1|120|-494|91|18.0|Island line · 10 guests · guest dock → Beach Club pier|121,-493 128,-485 134,-478 140,-470 147,-462 154,-455 160,-447 167,-440 174,-433 181,-428
-SV-1|W2|-1566|-951|60|0|At the mainland port · next call Thursday 08:00|
-SV-2|W2|-1566|-951|93|0|At the mainland port · next call Tuesday 08:00|
-EX-1|W3|-1440|1677|93|0|Snorkelling excursion · at sea · back 12:00|
-HELI|A1|-2876|-1678|92|30.0|VIP departure · no guests · climbing out to the NW|-3051,-1853`;
-const TYPE={L1:'pod',L2:'shuttle',L3:'cart',L4:'truck',L5:'drobot',W1:'sboat',W2:'supply',W3:'exc',A1:'heli'};
+SH-3|W1|120|-494|91|18.0|Island line · 10 guests · guest dock → Beach Club pier|121,-493 128,-485 134,-478 140,-470 147,-462 154,-455 160,-447 167,-440 174,-433 181,-428`;
+const TYPE={L1:'pod',L2:'shuttle',L3:'cart',L4:'truck',L5:'drobot',W1:'sboat'};   // robots only: crewed units (supply vessel, excursion boat, helicopter) are not in the fleet manager (founder 2026-12-03)
 const ROBOTS=RAW.split('\n').map(l=>{const [id,t,x,z,bat,sp,task,path]=l.split('|'),m=TYPE[t];
   const st=/^Charging/.test(task)?'charging':/to charge|back to/.test(task)?'returning':/[Ww]aiting|next call|at the yard/.test(task)?'waiting':'active';
   return {id,m,w:[+x,+z],bat:+bat,task,st,speed:+sp?(+sp)+' km/h':'0',path:path?path.split(' ').map(p=>p.split(',').map(Number)):null,dock:MODELS[m].dock};});
@@ -431,8 +419,7 @@ function robotTable(){
 }
 function vFleet(){
   const rs=robots(),n=k=>rs.filter(r=>r.st===k).length;
-  const nv=rs.filter(r=>model(r).crew).length;
-  return `<h1>Fleet</h1><div class="sub">${scope()} · ${rs.length-nv} robots${nv?` · ${nv} crewed vessels`:''} · ${n('active')} working · ${n('returning')} returning · ${n('charging')} charging · ${n('waiting')} waiting</div>
+  return `<h1>Fleet</h1><div class="sub">${scope()} · ${rs.length} robots ·${n('active')} working · ${n('returning')} returning · ${n('charging')} charging · ${n('waiting')} waiting</div>
   <div class="mapbox" style="margin-bottom:18px"></div>${robotTable()}`;
 }
 function taskPanel(r){
@@ -487,7 +474,7 @@ function vRobot(){
     <div class="lab">Common to all models</div><div class="charts">${chart('Charge, %',0,100,'drain','var(--green-d)',1)}${chart('Voltage, V',42,54,'drain','var(--blue)',2)}${chart('Current, A',-6,6,'step','#b5651d',3)}${chart('Battery temperature, °C',15,75,'step','#b03a3a',4)}</div>
     <div class="lab">${m.n} · model telemetry profile</div><div class="charts">${m.tele.map((t,i)=>chart(t[0],t[1],t[2],t[3],col(d),i+5+r.bat)).join('')}</div>`;
   return `<button class="back" data-a="page" data-v="fleet">← Fleet</button>
-  <div class="rh"><h1>${m.n}</h1>${stHtml(r)}${domPill(d)}${m.crew?'<span class="pill"><i class="dot" style="background:var(--grey)"></i>Crewed vessel · fleet, not a robot</span>':'<span class="pill" style="background:var(--green-bg)"><i class="dot" style="background:var(--green)"></i>Autonomous</span>'}</div>
+  <div class="rh"><h1>${m.n}</h1>${stHtml(r)}${domPill(d)}<span class="pill" style="background:var(--green-bg)"><i class="dot" style="background:var(--green)"></i>Autonomous</span></div>
   <div class="meta">${r.id} &nbsp;·&nbsp; ${r.dock} &nbsp;·&nbsp; ${TASKT[m.task]}${s?' &nbsp;·&nbsp; '+s.n:''}</div>
   <div class="strip"><div><label>Battery charge</label><span style="color:${r.bat<30?'var(--red)':r.bat<75?'var(--orange)':'var(--green-d)'}">${r.bat}%</span></div><div><label>Speed</label><span>${r.speed||'0'}</span></div><div><label>${k3}</label><span>${r.head||'—'}</span></div><div><label>Phase</label><span>${stLabel(r)}</span></div><div><label>Link</label><span style="color:var(--green-d)">● Online</span></div><div><label>Module</label><span>${m.module}</span></div></div>
   <div class="tabs">${['overview','missions','events','alerts','telemetry'].map(t=>`<button data-a="tab" data-v="${t}" class="${S.tab===t?'on':''}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>${body}`;
@@ -511,7 +498,7 @@ function vAdmin(){
   let b='';
   if(S.admin==='robots') b=`<div class="toolbar"><button class="btn green">+ Add robot</button></div>`+robotTable();
   else if(S.admin==='models') b=`<div class="note">The model sets the domain, the task type, the module block and the telemetry profile. A new domain is a new row here; the robot card and the lists need no new code.</div><div class="toolbar"><button class="btn green">+ Add model</button></div>
-    <div class="card"><table><tr><th>Model</th><th>Domain</th><th>Task type</th><th>Module block</th><th>Telemetry profile</th><th>Robots</th></tr>${Object.entries(MODELS).filter(([k,m])=>inDom(m.d)).map(([k,m])=>`<tr><td>${m.n}${m.crew?' <span class="muted">· crewed vessel</span>':''}</td><td>${domPill(m.d)}</td><td>${TASKT[m.task]}</td><td>${m.module}</td><td class="muted" style="font-size:12px">${m.tele.map(t=>t[0].split(',')[0]).join(' · ')}</td><td>${ROBOTS.filter(r=>r.m===k).length}</td></tr>`).join('')}</table></div>`;
+    <div class="card"><table><tr><th>Model</th><th>Domain</th><th>Task type</th><th>Module block</th><th>Telemetry profile</th><th>Robots</th></tr>${Object.entries(MODELS).filter(([k,m])=>inDom(m.d)).map(([k,m])=>`<tr><td>${m.n}</td><td>${domPill(m.d)}</td><td>${TASKT[m.task]}</td><td>${m.module}</td><td class="muted" style="font-size:12px">${m.tele.map(t=>t[0].split(',')[0]).join(' · ')}</td><td>${ROBOTS.filter(r=>r.m===k).length}</td></tr>`).join('')}</table></div>`;
   else if(S.admin==='docks') b=`<div class="toolbar"><button class="btn green">+ Add dock station</button></div><div class="card"><table><tr><th>Name</th><th>Type</th><th>Domain</th><th>Occupancy</th><th>Status</th></tr>${DOCKS.filter(d=>inDom(d.d)).map(d=>`<tr><td>${d.n}</td><td>${d.type}</td><td>${domPill(d.d)}</td><td><div style="display:flex;align-items:center;gap:12px"><div style="flex:1;max-width:260px">${bar(occ(d)/(cap(d)||1)*100)}</div>${occ(d)}/${cap(d)}</div></td><td><span class="st"><i class="dot" style="background:var(--green)"></i>Active</span></td></tr>`).join('')}</table></div>`;
   else b=`<div class="toolbar"><button class="btn green">+ Add user</button></div><div class="card"><table><tr><th>Name</th><th>Role</th><th>Domain access</th></tr>${USERS.map(u=>`<tr><td>${u.n}</td><td>${u.role}</td><td>${u.dom}</td></tr>`).join('')}</table></div>`;
   return `<h1>Administration</h1><div class="sub">${scope()}</div><div class="tabs">${tabs.map(([k,t])=>k[0]==='x'?`<button class="off">${t}</button>`:`<button data-a="admin" data-v="${k}" class="${S.admin===k?'on':''}">${t}</button>`).join('')}</div>${b}`;
