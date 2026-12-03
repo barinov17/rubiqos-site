@@ -79,7 +79,10 @@ tr.click:hover td{background:#fafbfb}
 .ev li span:last-child{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap;padding-left:10px}
 .mapbox{background:#dfe9ee;border:1px solid var(--line);border-radius:10px;height:clamp(420px,68vh,770px)}
 .grid2 .mapbox{height:484px}
-#live{position:absolute;left:-10000px;top:0;width:900px;height:500px;border:0;border-radius:10px;z-index:2;background:#dfe9ee}
+#map2d{position:relative;width:100%;height:100%;overflow:hidden;border-radius:10px;touch-action:pan-y}
+#map2d img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;pointer-events:none}
+#map2d svg{position:absolute;inset:0;width:100%;height:100%}
+#map2d .u{cursor:pointer}
 .cmd{display:flex;gap:10px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:#f6f7f8;border-radius:6px;padding:11px 16px;font:inherit;font-size:13px;color:#555;cursor:pointer}
 .btn.pri{background:#fff;color:var(--text);font-weight:500;border-color:#cfd2d6}
@@ -123,12 +126,12 @@ tr.click:hover td{background:#fafbfb}
     <div id="view"></div>
   </main>
 </div>
-<iframe id="live" src="/demo/?fleet=1" title="Live resort scene, top view"></iframe>
 <script>
 /* ---------- registers ---------- */
-/* Source: the live demo (prototype/resort-glb). The map is that demo itself in a frame (?fleet=1, locked top-down): units that the simulation has
-   follow their live position; tasks, batteries and the table = one snapshot of its fleet (window.__fleet). Lawn and beach zones = outlines of the demo's 3D model,
-   drawn dashed over the scene. NOT in the simulation (list only, static dots): mowers, patrol drones, beach cleaners (3 units, about 3,000 m² per hour each, assumption)
+/* Source: the live demo (prototype/resort-glb). The map is 2D (2026-12-03; it was the 3D demo in a frame, ~11 MB): fleet-map.webp = one top-down render of the demo
+   (?fleet=1 palette, orthographic, x −1402..1409, z −738..544, 2 px/m, north up); fleet-tracks.json = the positions of the demo's 50 simulated units, recorded
+   every 0.5 sim-min for 600 sim-min and played back in a loop at 1 sim-min per second (= the frame's speed). Tasks, batteries and the table = one snapshot of
+   its fleet (window.__fleet). Lawn and beach zones = outlines of the demo's 3D model, drawn dashed over the map. NOT in the simulation (list only, static dots): mowers, patrol drones, beach cleaners (3 units, about 3,000 m² per hour each, assumption)
    and path sweepers (4 units = placeholder count, not sized yet). */
 const DOMAINS={mobility:'Guest mobility',logistics:'Logistics & maintenance',marine:'Marine',grounds:'Grounds & beach',aerial:'Aerial'};
 const HEX={mobility:'#3b8fd0',logistics:'#e8913a',marine:'#1f9a9a',grounds:'#4f9d58',aerial:'#d0506a'}, SAND='#9a6b4f';
@@ -318,9 +321,66 @@ const ICON={
   admin:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.500-3.500 3.200-5.500 6.500-5.500s6 2 6.500 5.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14.800c2 .800 3.200 2.600 3.500 5.200"/>'
 };
 
-/* ---------- live scene (the demo in a frame) ---------- */
-// One frame for the whole page: it is never re-created (the 3D scene would load again), only moved over the current .mapbox placeholder.
-const live=document.getElementById('live'); let liveReady=false;
+/* ---------- 2D map: baked top view + recorded tracks + SVG overlay ---------- */
+// One map element for the whole page, moved into the current .mapbox placeholder. View = {cx, cz, s px/m}; screen up = −z (north).
+const MAP={x0:-1402,z0:-738,ppm:2,w:5622,h:2564}, ISLAND={x0:-1342,x1:1349,z0:-678,z1:484}, FOCUS_M=297;   // FOCUS_M: ground height shown on a robot page (the frame's 700 m camera)
+const NS='http://www.w3.org/2000/svg', sv=(n,a)=>{const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); return e;};
+const mapEl=document.createElement('div'); mapEl.id='map2d';
+const mapImg=new Image(); mapImg.src='fleet-map.webp'; mapImg.alt='Resort top view'; mapImg.width=MAP.w; mapImg.height=MAP.h; mapEl.appendChild(mapImg);
+const ov=sv('svg',{}); mapEl.appendChild(ov);
+let TR=null;                                                                   // id -> Int16Array [x0,z0,x1,z1,…]
+fetch('fleet-tracks.json').then(r=>r.json()).then(j=>{TR={step:j.step,n:j.n,p:{}}; j.ids.forEach((id,i)=>{const d=j.d[i],a=new Int16Array(d.length); a[0]=d[0];a[1]=d[1]; for(let k=2;k<d.length;k++) a[k]=a[k-2]+d[k]; TR.p[id]=a;});}).catch(()=>{});
+const t0=performance.now();
+function livePos(id){                                                          // [x, z, opacity] from the recorded loop, or null
+  const a=TR&&TR.p[id]; if(!a) return null;
+  const f=((performance.now()-t0)/1000/TR.step)%TR.n, i=Math.floor(f), j=(i+1)%TR.n, u=f-i;
+  const x0=a[2*i],z0=a[2*i+1],x1=a[2*j],z1=a[2*j+1];
+  if(Math.hypot(x1-x0,z1-z0)>60) return [u<.5?x0:x1,u<.5?z0:z1,Math.abs(u-.5)*2];   // the loop seam (or a jump): fade out and in, no slide
+  return [x0+(x1-x0)*u,z0+(z1-z0)*u,1];
+}
+const V={cx:0,cz:0,s:0}; let items=[], foc=null, gShapes=null;
+const boxW=()=>mapEl.clientWidth||1, boxH=()=>mapEl.clientHeight||1;
+const overView=()=>({cx:(ISLAND.x0+ISLAND.x1)/2,cz:(ISLAND.z0+ISLAND.z1)/2,s:Math.min(boxW()/(ISLAND.x1-ISLAND.x0),boxH()/(ISLAND.z1-ISLAND.z0))/1.06});
+const px=(x,z)=>[(x-V.cx)*V.s+boxW()/2,(z-V.cz)*V.s+boxH()/2];
+function buildMap(m){
+  ov.textContent=''; items=[];
+  gShapes=sv('g',{}); ov.appendChild(gShapes);                                 // zones and routes in world metres; strokes stay in screen px
+  for(const s of m.shapes){
+    if(s.k==='dot'){const n=sv('circle',{r:s.r||4,fill:'#fff',stroke:s.c,'stroke-width':s.w||2}); ov.appendChild(n); items.push({k:'dot',n,p:s.p,label:s.label,c:s.c}); continue;}
+    gShapes.appendChild(sv(s.k==='poly'?'polygon':'polyline',{points:s.p.map(q=>q.join(',')).join(' '),fill:s.fill?s.c:'none','fill-opacity':s.fill||0,stroke:s.c,'stroke-width':s.w||1.6,'stroke-dasharray':s.dash||'','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'}));
+    if(s.label) items.push({k:'plabel',p:s.at||s.p[0],label:s.label,c:s.c});
+  }
+  for(const it of items) if(it.label){const t=sv('text',{'font-size':11,'font-weight':500,fill:it.c,'text-anchor':'middle',stroke:'#fff','stroke-width':3,'paint-order':'stroke'}); t.textContent=it.label; ov.appendChild(t); it.t=t;}
+  for(const u of m.units){
+    const g=sv('g',{class:'u'});
+    if(u.sel) g.appendChild(sv('circle',{r:17,fill:u.c,opacity:.25}));
+    g.appendChild(sv('circle',{r:u.sel?8:5.5,fill:u.c,stroke:'#fff','stroke-width':1.8,opacity:u.dim?.6:1}));
+    if(u.label){const t=sv('text',{x:9,y:-7,'font-size':10.5,'font-weight':500,fill:'#222',stroke:'#fff','stroke-width':2.6,'paint-order':'stroke'}); t.textContent=u.id; g.appendChild(t);}
+    const tt=sv('title',{}); tt.textContent=u.tip||u.id; g.appendChild(tt);
+    g.addEventListener('pointerdown',e=>{e.stopPropagation(); if(byId(u.id)){S.robot=u.id;S.page='robot';S.tab='overview';window.scrollTo(0,0);render();}});
+    ov.appendChild(g); items.push({k:'unit',n:g,id:u.id,fix:[u.x,u.z]});
+  }
+}
+let lastT=performance.now();
+function drawMap(){
+  requestAnimationFrame(drawMap);
+  const now=performance.now(), dt=Math.min(1,(now-lastT)/1000); lastT=now;
+  if(!mapEl.isConnected) return;
+  const ovw=overView();
+  if(!V.s) Object.assign(V,ovw);
+  const fu=foc&&items.find(i=>i.k==='unit'&&i.id===foc), want=fu?(()=>{const p=livePos(fu.id)||fu.fix; return {cx:p[0],cz:p[1],s:boxH()/FOCUS_M};})():ovw;
+  const k=foc?1-Math.exp(-7.7*dt):1; V.cx+=(want.cx-V.cx)*k; V.cz+=(want.cz-V.cz)*k; V.s+=(want.s-V.s)*k;   // the overview snaps back, the focus closes in and follows
+  const [ix,iy]=px(MAP.x0,MAP.z0), sc=V.s/MAP.ppm;
+  mapImg.style.transform=`translate(${ix.toFixed(1)}px,${iy.toFixed(1)}px) scale(${sc.toFixed(5)})`;
+  if(gShapes) gShapes.setAttribute('transform',`translate(${(boxW()/2-V.cx*V.s).toFixed(1)},${(boxH()/2-V.cz*V.s).toFixed(1)}) scale(${V.s.toFixed(5)})`);
+  for(const it of items){
+    if(it.k==='unit'){const p=livePos(it.id), q=px(...(p||it.fix)); it.n.setAttribute('transform',`translate(${q[0].toFixed(1)},${q[1].toFixed(1)})`); it.n.style.opacity=p?p[2]:1; continue;}
+    const q=px(it.p[0],it.p[1]);
+    if(it.k==='dot'){it.n.setAttribute('cx',q[0].toFixed(1)); it.n.setAttribute('cy',q[1].toFixed(1));}
+    if(it.t){it.t.setAttribute('x',q[0].toFixed(1)); it.t.setAttribute('y',(q[1]+(it.k==='dot'?-9:4)).toFixed(1));}
+  }
+}
+requestAnimationFrame(drawMap);
 function overlay(){
   const sel=S.page==='robot'?byId(S.robot):null, all=allOn(), show=d=>sel?true:inDom(d), shapes=[], units=[];
   for(const k in SITES){const s=SITES[k]; if(!show(s.d)) continue; const c=s.zc||HEX[s.d], on=sel&&sel.site===k;
@@ -332,19 +392,12 @@ function overlay(){
   if((sel&&sel.id==='Drone1')||(!sel&&S.dom==='aerial')) shapes.push({k:'dot',p:SHARK,c:'#d9483b',r:15,w:2,label:'Object in the water'});
   for(const r of ROBOTS){ if(sel? r.id!==sel.id : !inDom(dom(r))) continue;
     units.push({id:r.id,x:r.w[0],z:r.w[1],c:HEX[dom(r)],sel:!!sel,label:!!sel||!all,dim:!sel&&r.st!=='active',tip:`${r.id} · ${model(r).n} · ${r.task}`});}
-  return {rq:'fleet',shapes,units,focus:sel?sel.id:null};
+  return {shapes,units,focus:sel?sel.id:null};
 }
-function placeLive(){
-  const box=document.querySelector('#view .mapbox');
-  if(!box){live.style.left='-10000px';return;}
-  const r=box.getBoundingClientRect();
-  Object.assign(live.style,{left:r.left+scrollX+'px',top:r.top+scrollY+'px',width:r.width+'px',height:r.height+'px'});
+function mountMap(){
+  const box=document.querySelector('#view .mapbox'); if(!box) return;
+  box.appendChild(mapEl); const m=overlay(); buildMap(m); foc=m.focus;
 }
-const sendLive=()=>{ if(liveReady) live.contentWindow.postMessage(overlay(),'*'); };
-addEventListener('message',e=>{const m=e.data; if(e.source!==live.contentWindow||!m) return;
-  if(m.rq==='fleet-ready'){liveReady=true;sendLive();}
-  else if(m.rq==='fleet-pick'&&byId(m.id)){S.robot=m.id;S.page='robot';S.tab='overview';window.scrollTo(0,0);render();}});
-addEventListener('resize',placeLive); new ResizeObserver(placeLive).observe(document.getElementById('view'));
 
 /* ---------- charts ---------- */
 function chart(t,min,max,kind,c,seed){
@@ -466,7 +519,7 @@ function vAdmin(){
 function render(){
   shell();
   document.getElementById('view').innerHTML={fleet:vFleet,robot:vRobot,missions:vMissions,sites:vSites,alerts:vAlerts,admin:vAdmin}[S.page]();
-  placeLive(); sendLive();
+  mountMap();
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]'); if(!el) return;
