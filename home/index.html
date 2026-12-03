@@ -1,1 +1,470 @@
-<!doctype html><meta charset="utf-8"><title>RubiqOS</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="/"><a href="/">RubiqOS</a>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RubiqOS · The physical AI platform for resort operations</title>
+<meta name="description" content="RubiqOS runs robots and staff on one system across every operator on a resort. Lower operating costs, the same guest experience.">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css?v=20261203a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&display=swap">
+<style>
+/* Landing page (home.html → /), v6.89 2026-11-12: hero (founder render 12), problem (first section since v6.48; market opportunity removed),
+   how it works moved after solution with the founder's platform render (v6.6: cropped, RubiqOS blue, no button) + three small cards with Lucide icons,
+   v6.89: founder «Physical AI platform for resort operations заголовок обнови» — hero h1 «Physical AI platform / for resort operations.» (was «Physical AI for / resort operations.»); «Physical AI» stays blue.
+   v6.88: founder «Request the full solutions catalogue размести слева» — #solution .more text-align right → left (the link sits at the bottom left of the Solution block, under the domains; bottom right since v6.53).
+   v6.87: founder «мы можем проанализировать ваш operational plan, сделать cost-benefit анализ использования физического ИИ; также можем разработать physical AI-first operational plan» — Partners / resort developers paragraph: «We analyse your operational plan and build the cost-benefit case for physical AI in your resort. We can also develop a physical-AI-first operational plan, for a new destination or an existing one.» (35 words, same length as the robot makers paragraph)
+   v6.87: founder «сделай текст ближе к лого» — gap mark → wordmark 9 → 5 px in the header bar, 8 → 5 px in the footer.
+   v6.86: founder — logo mark (blue rounded-square ring, the founder's PNG of 2026-11-09, cropped to the ring, transparent) beside the wordmark in the header bar and the footer; wordmark black (navy #0A1220) instead of blue; favicon + touch icon from the mark (favicon.ico at the root covers every page). Files home/logo-mark.png 128, favicon-32/192.png, apple-touch-icon.png 180, favicon.ico 16/32/48.
+   v6.85: founder «поверни по часовой, чтобы админ и профит были слева, остальное справа» — ring turned to ROT +5.4° (rotate(-84.6 240 130)): Payroll + Sales (47% = 169.2°) centred on the right, Admin + Profit (53%) on the left; callouts re-attached: Payroll and Sales horizontal right, Admin and Profit horizontal left (text anchor end).
+   v6.84: founder «акцентировать: payroll + администрирование = 44%, наиболее автоматизируемые» — Problem paragraph re-written: payroll 28% + admin & maintenance 16% = 44% of revenue, seven tenths of operating costs, the lines automation reaches first; sales & supplies 19% and profit 37% moved after. Donut unchanged.
+   v6.83: founder «Payroll наверх справа, Sales и Admin вниз» — donut slices re-ordered clockwise from the top: Payroll 28% (upper right), Sales & supplies 19% (lower right), Admin & maintenance 16% (bottom), Operating profit 37% (left); 12° counter-clockwise turn kept. Callouts: Payroll and Sales horizontal to the right, Admin 45° down-right with the text to the right, Operating profit to the left.
+   v6.82: founder «убери про миллиард, напиши, что мы уже работаем с резортом, у которого $150M expenses» — Today first bullet: «A resort we already work with has over $150M of operating expenses a year. RubiqOS saves it up to $35M a year.» (no «$1B»).
+   v6.81: founder «поверни диаграмму против часовой на 10–15°» — the ring is rotated 12° counter-clockwise (rotate(-102 …) instead of -90); every callout leader re-attached at the new slice mid-angle, label rows moved with the elbows (Sales 25/43, Admin 112/130, Payroll 224/242 at x 308, Operating profit 100/118).
+   v6.80: founder «тавтология, особенно во втором пункте» — Partners: robot makers p without solutions/solution/proven/proved; investors p no longer repeats its sub-line.
+   v6.79: founder — Problem: payroll callout now leaves the ring at 45° down-right (dot 245.8,221.8 → elbow 259.8,235.8 → 290) with «Payroll 28%» to the right of it.
+   v6.78: founder — Problem: «Gross operating profit» → «Operating profit» (one line in the donut callout, same words in the left paragraph).
+   v6.77: founder — Problem: left text cut to one paragraph; donut re-ordered clockwise from the top: Sales & supplies, Admin & maintenance (both upper right), Payroll (bottom, callout to the left), Gross operating profit (left); names shortened to «Sales & supplies» and «Admin & maintenance».
+   v6.76: founder — Today: «$1B anchor client» line is now «A $1B resort with over $150M of operating expenses a year…» (no «anchor client»).
+   v6.75: founder — Partners, text pass: developers (best fit = operational planning or design phase; operating resorts and planned extensions also fit), robot makers (practical, well-proven solutions proved in real operations), investors (funds focused on robotics, proptech and logistics; portfolio synergy); investors sub-line follows.
+   v6.74: founder — Problem: the legend beside the donut is gone; the donut alone sits on the right with a callout per slice (leader line + name + share, drawn in the SVG so they scale), in-slice percentages removed; the legend's detail (wages/benefits/housing, F&B and retail cost, admin/marketing/repairs/energy/IT, profit before fees/taxes/insurance/FF&E) moved into two paragraphs on the left.
+   v6.73: founder — Services 03 h3 «Management platform» (was «A custom solution on our engine»); 04 h3 «Robots as a service» (was «Work done by our robot fleet»; founder asked for a more general heading, e.g. «robots for execution» — RaaS chosen as the generic term for lease / subscription). Paragraphs unchanged.
+   v6.72: founder — Services 01/02 without «physical AI»: 01 h3 «Operations built on robotics», text «We either rework your operational plan around the capabilities of robotics and automation, or develop it from scratch.»; 02 h3 «An integration master plan», text «We prepare the specifications and vertically integrate all automation solutions into the master plan.» Items 03/04 unchanged.
+   v6.71: founder — Problem donut recoloured: profit = accent blue #2457E6 (was light grey), payroll = navy #0A1220 (was blue); admin/maintenance takes the light grey #E4E9F0 (was navy) so the three cost slices are navy + two greys and only profit is blue. Legend accent class moves to Gross operating profit; slice labels: 37% white on blue, 16% dark on light grey.
+   v6.70: founder — Services (offer): the four paragraphs rewritten from the founder's text — 01 rework or build the operational plan around physical AI; 02 rework the master plan to integrate physical AI vertically, from equipment specs to design decisions; 03 custom management solution on our engine for a specific development project and its operators; 04 robots on lease or subscription doing the work set in the operational plan. Headings and kickers unchanged.
+   v6.69: founder — How it works: KPI numbers (.how .kpi .v) bolder, weight 700 → 800 (Inter Tight 800 is already loaded).
+   v6.68: founder — Partners: no hairline after the heading (first row border-top) and none after the last row (border-bottom; it doubled the next section's border-top). Hairlines stay between rows.
+   v6.67: founder — Partners: robot makers text (mature, practice-proven robotic solutions for resort operations); investors text drier (two reasons to talk: portfolio, or a fit with portfolio companies; the deck).
+   v6.66: founder — Partners / For resort developers: text now names the three entry points (operational planning, design phase, extension of an operating resort).
+   v6.65: founder — lead modal: Phone keeps its field but loses «(optional)»; new «Who I am» select (Resort developer / operator, Robot maker, Investor, Other) replaces the hidden role input and is preselected by the link that opened the modal (demo → dev).
+   v6.64: founder — Today: «Request the live demo» is an arrow link like the Partners links (.ta a shares the .for a style), not a button.
+   v6.63: founder — Platform .kpi colours the other way round («цифры синие, текст черный»): number accent, label navy (v6.62 had it inverted).
+   v6.62: founder — (1) Traction: eyebrow + h2 full-width above the two columns (like every other section); under them the lead + bullets left, the globe right, globe smaller (column 420 → 340 px, mobile 320 → 280). Lead rewritten to stress proven tech: «We build on technologies and solutions that already exist, already work and have proved themselves in practice.» (2) Platform .kpi: number bigger (32 → 42 px) and navy instead of accent; label stays accent; margin-top 18 → 22 px. (3) Today: button «Request the live demo» (.btn.primary, .ta) under the bullets; opens the lead modal with a new LEAD.demo text (subject «Live demo request»), mailto fallback; modal wiring now any a[data-lead], not only .for.
+   v6.61: founder — section order: Traction «What exists today» moved after Services «What we offer» (now Problem → Solution → Platform → Services → Traction → Partners).
+   v6.60: founder — (1) Traction «What exists today» rebuilt as two columns (.tg): left eyebrow + h2 + one-line lead («already run in real projects and real conditions») + three blue-dot bullets (.tl: $1B anchor client · 300 robots live · 46 platforms); right the globe market-globe.jpg (on disk since the Market section, v6.48). The three cards (.cards/.card CSS) removed. (2) Partners: the three links open a lead-capture modal #lead — email required, phone optional, per-link title/text/subject (Request a demo · Write to us · Request the deck); posts JSON to FormSubmit AJAX hello@rubiqos.com (honeypot _honey, _captcha off, _template table), mailto fallback with the data in the body; Esc / backdrop / × close, focus to email, body scroll locked; mailto hrefs kept for no-JS. FormSubmit needs a one-time activation click from the email it sends on the first submission. (3) Services «What we offer»: four cards in a 2×2 matrix instead of three in a row; new 03 · Development («A custom solution on our engine» — for a real-estate or resort developer), Execution becomes 04; the node-to-node track line removed (no straight sequence in a matrix).
+   v6.59: founder — Platform .kpi: tinted panel removed («не нравится фрейм, оставь чистую типографику»). Pure type: number left 32px accent, label 13.5px (= column text size) 600 accent on the same baseline, gap 10px, no padding/background.
+   v6.58: founder — Platform .kpi as a stat widget: number LEFT (accent, 34px), label right of it on the same baseline, label accent too, 600 14px; tinted panel (accent 6 %, radius 10, padding 14/16) replaces the hairline. «цифры слева для акцента, подпись синяя, собрать виджет-блок».
+   v6.57: founder — Platform .kpi as a row: label left («Payroll»), number flush right, hairline above; Partners text column max 38ch, link column max-content with links left-aligned to each other (justify-self: start).
+   v6.56: founder — Platform column texts rewritten ~20% shorter (95 → 75 words), three lines each: fleet = existing robots built into the operating plan, engine = coordinates and splits work, platform = operators keep their systems, guest gets one seamless channel.
+   v6.55: founder — Partners (.for) «больше воздуха, убрать фреймы, статуснее»: no card background/border/radius; rows separated by hairlines (border-top, last row border-bottom), padding 40px 0, icon 32px, title 28px, sub 15px, text 15.5px max 46ch, link 15px; columns top-aligned.
+   v6.54: founder — Platform (how) and Impact (outcome) merged: #outcome removed; the three columns under the render carry the outcome numbers (.kpi: value + label) and read Shared fleet → Orchestration engine → One platform (founder's order). Order: hero → problem → solution → today → how → model → for.
+   v6.53: founder — catalogue link «Request the full solutions catalogue» at the bottom right of the Solution block (#solution .more text-align: right).
+   v6.52: founder — Partners cards as one row each: icon | heading + sub (new, from the first clause of the old text) | text | link at the right; .hd is display:contents; radius 16 → 12 px; <900px: icon + title row, text and link under the title.
+   v6.51: founder — Traction (today) back before Platform (how); #model kicker "Business model" → "Services"; Partners cards (.for) one per row. Order: hero → problem → solution → today → how → outcome → model → for → footer.
+   v6.50: founder — Traction (today) moved after Platform (how). Order: hero → problem → solution → how → today → outcome → model → for → footer.
+   v6.49: founder — Solution and Traction (today) swapped. Order: hero → problem → solution → today → how → outcome → model → for → footer.
+   v6.48: founder — Market opportunity section removed (450+ / $51B / $113M rows + globe; .market CSS dropped, market-globe.jpg kept on disk); Problem moved into its place as the first section after the hero (border-top 0); Request a demo section + FormSubmit form, its JS and input CSS removed; header «Request a demo» and the resort card arrow now mailto:hello@rubiqos.com?subject=Demo request. Order: hero → problem → today → solution → how → outcome → model → for → footer.
+   v6.47: Solutions — 04 Marina Operations and 05 Food & Beverage swapped (icons renamed 04-marina-operations / 05-food-beverage); F&B icon = founder's new PNG (ink-cropped at alpha>32, 152 px, centred on 192); 06 heading «Safety & Security» → «Monitoring» — founder 2026-11-02.
+   v6.46: Partners cards — flex column, p flex:1, links aligned on one line at the bottom; investors text 131→163 chars so the three cards hold ~equal text (151/166/163) — founder 2026-11-02.
+   v6.45: Solutions 05 Marina Operations text — «keep the marina clean» removed; fresh water delivery, battery charging and sewage pump-out added — founder 2026-11-02.
+   v6.44: the catalogue button (v6.42) is now an arrow text link in the Partners-card style (.for a), left-aligned under the domains — founder 2026-11-02 «лучше просто как текст со стрелочкой, как Request the deck, к левому краю»; Partners section h2 «Who we work with.» → «For Partners.» (eyebrow «Partners» → «Who we work with») — founder «Заменить заголовок на For Partners»; the three card texts cut by ~25 % (210→150, 225→166, 179→131 chars) — founder «сократить тексты в карточках процентов на 25»;
+   v6.43: Solutions 05 «Technical Inspection» (drones, meters, roofs) → «Marina Operations»: «Robots deliver supplies to berths, support refuelling and help keep the marina clean.», founder's icon 07-marina-refueling-neutral-v7 → icons/05-marina-operations.png (192 px, content 152 px like the rest); founder 2026-11-02 «техническую инспекцию заменить на Marina Operations»;
+   v6.42: Solutions — a blue button under the six domains: «Request the full solutions catalogue» (mailto, subject «Full solutions catalogue»), centred, 28 px above; founder 2026-11-02 «в конце нужна кнопка запросить полный каталог решений»; Who we work with — third card «For investors» (Lucide trending-up, link «Request the deck» → mailto subject «Investor enquiry»), founder «тут еще надо for investors»;
+   v6.41: footer text one grey — tagline, copyright, address and the contact links all var(--muted) (address was var(--text), links var(--navy)); brand, labels and Partner access stay blue — founder 2026-11-02 «текст в футере одинаково серый надо»;
+   v6.40: Business model label «01 · Operational plan» → «01 · Planning» (founder 2026-11-02);
+   v6.39: Business model texts cut to the point (founder 2026-11-02 «сократи тексты описания. сухо по делу»): 127 / 131 / 94 chars, 2–3 lines per cell at 1280;
+   v6.38: copy — «façades» → «facades» (founder: «буква c странная»); the sentence «The same dispatch core will run resort fleets.» removed from the 300-robots card (founder: «убери»); Business model order = 01 Operational plan → 02 Design → 03 Execution (founder: «порядок: план, дизайн, экзекьюшн»); milestone h3s fit one line down to 1024 px — 01 shortened to «Operations built on physical AI» (was «An operational plan built around physical AI capabilities»); Solutions: the 1 px border-top on every .dom cell removed — no dividers inside the block (founder: «убери дивайдеры, которые находятся внутри блока Solution»);
+   v6.37: Business model = three sequential milestones (01 Design → 02 Operational plan → 03 Execution) on one thin track: a 52 px white node with a Lucide line icon (drafting compass · clipboard list · bot), the number label, name and text under it; the isometric picture offer.jpg is gone from the block (file kept in the repo); ≤ 900: vertical track on the left, node + text in a row — founder 2026-11-02 «убери картинку. сделай дизайн как последовательные майлстоуны. планировние - дизайн - исполнение. спокойный минималистичный дизайн. мб иконки»;
+   v6.36: Solutions cells = icon 112 px on the left, number + name + offer on the right, text centred on the icon height (gap 24 px, padding 26/30) — founder 2026-11-02 «мне не нравится компоновка»: the 88 px icon in the corner of a 331 px cell left an empty band and split icon and text into two groups; 2 cols ≤ 1080 (icon 104), 1 col ≤ 600 (icon 80, gap 18);
+   v6.35: Solutions without sub-lists — six categories, each with a two-line offer (what the robots do), icon 88 px above the text, cards of equal height in a 3 × 2 grid (2 at ≤1080, 1 at ≤600); the full category/sub-category list moved to pitch v10 slide 08b — founder 2026-11-02 «убрать подкатегории … 6 категорий и короткое описание, 2 строки … картинки и карточки сбалансированы»;
+   v6.35: Traction card 2 «300 robots» — our engine runs 300 delivery robots across 2,000 locations in real city conditions (2,000 was the number of locations, not robots) — founder 2026-11-02;
+   v6.34: dividers back as border-top on every row (Market .num incl. the first, Solutions .dom): a line between the heading and row 1 and between rows, none after the last row; .nums padding-top 22 → 3 px so the Market text keeps its height next to the globe — founder 2026-11-01 «верни дивайдеры … которые в конце не нужны»;
+   v6.33: eyebrow label (.eb, 12.5 px uppercase accent, like the «01 · Design» labels) above every section h2: Market · Traction · Problem · Solution · Platform · Impact · Business model · Partners · Next step — founder 2026-11-01 «погоны к блокам над заголовками, одно-два слова»;
+   v6.32: Solutions lists get blue dot bullets (li::before, 5 px, var(--accent)); dividers removed in Market (.num border-top) and Solutions (.domains border-top, .dom border-bottom); footer labels Contact/Company in var(--accent) — founder 2026-11-01;
+   v6.31: demo form posts to hello@rubiqos.com via FormSubmit AJAX (honeypot _honey, mailto fallback, status line); section h2 clamp(32px, 3vw, 42px) (was 28/2.6vw/36) — founder 2026-11-01 «заголовки кроме hero чуть увеличить»; hero h1 unchanged;
+   v6.30: Solution icons replaced with the founder's neutral-v6 set (01–06), same equal-area normalisation as v6.26/v6.28; markup/CSS unchanged;
+   v6.29: 05 «Equipment inspection» (no «rounds»), 06 «Fire & smoke detection» and «Emergency equipment» (no «support» / «delivery») — founder 2026-11-01;
+   v6.28: Solution icons replaced with the founder's warm-v5 set (01–06), same equal-area normalisation as v6.26; Food & Beverage bullets without «Selected»; markup/CSS unchanged;
+   v6.27: demo card — left = h3 + one line + «Or write to us at hello@rubiqos.com», right = email field + button only (founder 2026-11-01);
+   v6.26: Solution icons replaced with the founder's v4 (01, 02, 05) / v3 (03, 04, 06) PNGs — ink cropped, equal-area normalised (sqrt(w*h) = 150 px of 192), centred, transparency kept; markup/CSS unchanged;
+   v6.25: demo block recomposed — h2 + lead, then one full-width card (text left, email + button row right); was lead left + form card right (founder: «композиция прям кривая»);
+   v6.24: one accent-blue word per heading (.hl): Physical AI · opportunity · exists · costs · resorts · RubiqOS · resorts · offer · work · demo (founder 2026-11-01);
+   v6.23: text brand «RubiqOS» again in the header bar, the footer and the site nav (founder: «верни лого как был — просто текст»); logo.png, favicon, touch icon removed;
+   v6.22: Solution = six categories («Solutions for resorts.», lead «One platform. Shared fleets. Every operator.») in a 3x2 grid between thin lines: founder's PNG icon
+          (home/icons/0N-*.png, 192 px, shown 96 px) left, blue number + name + plain bullet list right; no cards. Logo updated (new # mark, 461x96).
+   v6.21: founder's logo (logo.png: blue # mark + RubiqOS wordmark, transparent) in the header bar and the footer instead of the text wordmark; favicon from the mark;
+   v6.20: Solution — no cards (founder: «перегружено, как таблица Excel»): four rows between thin lines, heading + sub line in a 260px left column,
+          six chips (icon + name, pill, white) on the right; the one-line description is the chip's title (tooltip). One column ≤ 720px;
+   v6.19: Solution — four full-width bands × six items instead of six cards × three (founder: «перегрузили… шесть пунктов горизонтально на всю ширину»):
+          01 Transport & Logistics, 02 Property care, 03 Outlets & Leisure (kitchen, dishwashing, runners, bars, courts & courses, beach service),
+          04 Monitoring & Response (patrol, water rescue, site inspection, marine monitoring, fire watch, emergency delivery). Every item has a Lucide icon.
+          6 columns ≥ 1024px, 3 below, 1 ≤ 560px (icon left again). Lead: «Four areas of resort work». Reveal script unchanged (bands are .domains children);
+   v6.18: reveal-on-scroll (founder: «легкие анимации появления… прям чутка, как поперчить сверху») — headings, leads, cards, pictures and footer columns
+          fade up 14px over 0.6s when 12% of them enters the viewport, siblings in a group staggered 70ms (max 350ms); hero h1 + paragraph fade up on load.
+          The script adds .rv, so without JS nothing is hidden; prefers-reduced-motion switches it all off. No layout change;
+   v6.17: Who we work with — white card frames back (1px --line, 16px radius, 24/22/22 padding, 16px gap, as v6.5–v6.9); the v6.15 paragraphs kept in full;
+          demo block — grid top-aligned (the lead no longer hangs centred against the card) and the lead cut to «… the platform at work and the robots it runs.»;
+          market: the globe image 24px higher (margin-top −24px at > 900px), rows and lead untouched;
+          solution cards: padding 28/26/26px (was 22/22/20), heading gap 18px (14), item gap 16px (12) — founder: «чуть воздуха надо»;
+          footer: Contact and Company swapped — Contact the middle column, Company at the right edge,
+   v6.16: demo section heading «Request a demo.» as a section > h2 above the grid (was a default h2 «Start with your property.» inside the left column); left column = one lead «If RubiqOS has caught your interest, we have something to show you …» (list about master plans removed); form card «See it live»,
+   v6.15: Outcome −21% time per task, +24% spend per guest (was −20% / +25%); What we offer 02 «An operational plan built around physical AI capabilities» (analyse + optimise the current plan), 03 «Work done by our robot fleet» (robots on lease or by subscription doing specific work); Who we work with texts: developers = design phase + retrofit, robot makers = real use in resorts → integration; footer: Company/Contact right-aligned at the right edge, Partner access a text link under the tagline, 22px line pitch,
+   v6.14: What we offer picture = the founder's render (square 1000 px JPEG, cropped to content and padded to a square),
+   v6.13: Market lead gap 40px + rows lowered to the globe top; Solution 05 «Maintenance»; How cards 40px under the render; What we offer frameless, text left + square picture right; footer one block,
+   v6.12: What we offer — label «02 · Operational plan»; Who we work with — «Write to us»; demo form card — plain h3 «Request a demo» instead of the label; footer — EIN removed, tagline «Physical AI for resort operations.»,
+   v6.11: no divider after the hero; Market rows + globe raised (lead 28px, grid top-aligned); Solution card number + heading on one line,
+   v6.10: Solution — sub-domains reordered and renamed (Vessels, Port, F&B Outlets, Lawn/Pool maintenance, Waste management,
+          Patrol + Access control + Surveillance), every description one line; demo block = heading «Start with your property.» + lead +
+          what-you-get list left, form card right; How and Who we work with — card frames removed (plain columns); footer = brand + tagline · company details (RUBIQ development, LLC) · contact, bottom bar,
+   v6.9: Solution — domain cards numbered 01–06, each sub-domain listed with a Lucide icon and a one-line description,
+   v6.8: How — render without a frame, labels removed, headings One platform · Orchestration engine · Shared fleet,
+   v6.7: «Paid per job done» → «What we offer» (generated render left, 01 Design · 02 Operations plan · 03 Execution right),
+   v6.6: market text centred on the numbers + market-growth lead, today unit blue, outcome $35M line removed, who-we-work-with icon beside the heading,
+   what exists today ($1B resort · 2,000 robots · 46 platforms), problem (63% + opex donut 200 px, one-line legend; why now removed), who we work with (Lucide icons + arrows), demo = heading + field + button,
+   solution for resorts (six categories 3x2, founder's PNG icons, bullet lists), outcome,
+   how it works, business model, two audiences, founder line + email-only form (FAQ removed for now, see home-faq.snippet.html).
+   v3 2026-10-31 was: hero, outcome, what exists today, problem + fleet + why now,
+   how it works (3 layers), business model, two audiences, FAQ, founder line + email-only form.
+   Palette and fonts come from site.css; only the layout lives here. */
+body.site.home { background: var(--bg); -webkit-font-smoothing: antialiased; }
+body.site.home .wrap { max-width: 1120px; }
+
+/* type (2026-10-31, v5): one family pair on this page — Inter Tight 700/800 for every heading and number,
+   DM Sans for everything else; the serif of site.css is not used here. Everything is left-aligned like the hero. */
+body.site.home { --head: "Inter Tight", "DM Sans", system-ui, sans-serif; }
+
+/* hero v4 (2026-10-31): light hero on the founder's render of the arrival court (empty floor top-left carries the text);
+   headline in Inter Tight 800 as on the render — that font is loaded only on this page, site.css is untouched */
+body.site.home .hero { position: relative; padding: 0; min-height: 0; height: min(47vw, 88vh); display: flex; flex-direction: column; color: var(--navy); background: #F4F6FA url(hero.jpg) center top / 100% auto no-repeat; }
+body.site.home .bar { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+body.site.home .bar .brand { display: flex; align-items: center; gap: 5px; font: 700 19px var(--body); color: var(--navy); text-decoration: none; letter-spacing: -0.02em; } /* v6.86: mark + black wordmark */
+body.site.home .brand .mark { display: block; width: 22px; height: 22px; }
+body.site.home .bar a.req { font: 600 13.5px var(--body); color: #fff; background: var(--accent); text-decoration: none; border-radius: 9px; padding: 9px 16px; }
+body.site.home .bar a.req:hover { background: #1B47C9; }
+body.site.home .hero > .wrap { width: 100%; }
+body.site.home .hero .copy { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 4.5vh, 48px) 16px 48px; }
+body.site.home .hero h1 { font-family: var(--head); font-weight: 800; font-size: clamp(40px, 4.5vw, 66px); line-height: 1.0; letter-spacing: -0.035em; color: var(--navy); margin: 0 0 22px; }
+body.site.home .hero p { font-size: clamp(16px, 1.3vw, 19px); color: var(--text); max-width: 70ch; margin: 0; line-height: 1.45; }
+body.site.home .btn.primary { font-size: 14.5px; padding: 12px 22px; border-radius: 10px; }
+
+/* sections */
+body.site.home section { padding: 72px 0; border-top: 1px solid var(--line); }
+body.site.home section > .eb, body.site.home .tg .eb, body.site.home .mbox .eb { font: 600 12.5px/1 var(--body); color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 16px; } /* v6.33: eyebrow */
+body.site.home section > h2, body.site.home .tg h2 { font-family: var(--head); font-weight: 700; font-size: clamp(32px, 3vw, 42px); line-height: 1.08; color: var(--navy); margin: 0 0 14px; max-width: 26ch; letter-spacing: -0.03em; }
+body.site.home section > .lead, body.site.home .tg .lead { font-size: 16px; color: var(--text); max-width: 60ch; margin: 0 0 36px; line-height: 1.5; }
+body.site.home #problem { border-top: 0; } /* v6.11: no divider line between the hero and the first section; v6.48: Problem is the first section */
+
+/* outcome: three cards */
+/* what exists today (v6.60): text + three bullets left, the globe right */
+body.site.home .tg { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(220px, 340px); gap: 24px 80px; align-items: center; margin-top: 8px; } /* v6.62: heading above the grid, globe 340 */
+body.site.home .tg .lead { margin-bottom: 26px; }
+body.site.home .tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 52ch; }
+body.site.home .tl li { position: relative; padding-left: 20px; font-size: 15.5px; line-height: 1.5; color: var(--text); }
+body.site.home .tl li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+body.site.home .tl b { font-weight: 600; color: var(--navy); }
+body.site.home .ta { margin: 26px 0 0; } /* v6.64: arrow link; v6.62: button */
+body.site.home .tp { margin: 0; }
+body.site.home .tp img { display: block; width: 100%; height: auto; }
+
+/* lead-capture modal (v6.60): opened by the three Partners links */
+body.site.home .modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 18, 32, .55); backdrop-filter: blur(2px); }
+body.site.home .modal[hidden] { display: none; }
+body.site.home .mbox { position: relative; width: 100%; max-width: 440px; background: #fff; border-radius: 16px; padding: 30px 32px 28px; box-shadow: 0 24px 64px rgba(10, 18, 32, .28); }
+body.site.home .mx { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: 400 26px/1 var(--body); cursor: pointer; }
+body.site.home .mx:hover { background: var(--bg); color: var(--navy); }
+body.site.home .mbox .eb { margin-bottom: 10px; }
+body.site.home .mbox h3 { font: 700 26px/1.1 var(--head); color: var(--navy); margin: 0 0 10px; letter-spacing: -0.03em; }
+body.site.home .mp { font-size: 15px; line-height: 1.5; color: var(--text); margin: 0 0 20px; }
+body.site.home .mf label { display: block; font: 600 13px/1.2 var(--body); color: var(--navy); margin-bottom: 14px; }
+body.site.home .mf label span { font-weight: 500; color: var(--text); }
+body.site.home .mf input, body.site.home .mf select { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 11px 12px; font: 400 15px/1.3 var(--body); color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+body.site.home .mf select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px 16px; } /* v6.65: Who I am */
+body.site.home .mf input:focus, body.site.home .mf select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(36, 87, 230, .15); }
+body.site.home .mf .hp { position: absolute; left: -9999px; }
+body.site.home .mbtn { width: 100%; margin-top: 4px; padding: 12px; font: 600 15px var(--body); color: #fff; background: var(--accent); border: 0; border-radius: 9px; cursor: pointer; }
+body.site.home .mbtn:hover { background: #1B47C9; }
+body.site.home .mbtn:disabled { opacity: .6; cursor: default; }
+body.site.home .ms { font-size: 14px; line-height: 1.4; color: var(--text); margin: 12px 0 0; min-height: 1.4em; }
+body.site.home .mf.sent label, body.site.home .mf.sent .mbtn { display: none; }
+body.site.home .mf.sent .ms { color: var(--navy); font-weight: 500; margin-top: 0; }
+
+/* problem (v6.3 = deck slide 02): ~63% + description left, the opex donut (28 / 19 / 16 / 37 % of revenue) right (v6.5: Why now removed) */
+body.site.home .pd { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px 48px; align-items: center; }
+body.site.home .pd .col > p { font-size: 15.5px; color: var(--text); line-height: 1.5; margin: 0; max-width: 46ch; }
+body.site.home .pd .col > p + p { margin-top: 12px; } /* v6.74: two paragraphs (legend text moved here) */
+body.site.home .pd .col > p b { font-weight: 600; color: var(--navy); } /* v6.84: key sentence (payroll + admin = 44%) */
+body.site.home .pd .num.big .v { font-size: clamp(52px, 5vw, 72px); }
+body.site.home .pd .num.big .k { font: 500 17px/1.4 var(--body); color: var(--navy); max-width: 34ch; }
+body.site.home .donut { display: block; margin: 0; } /* v6.74: donut + callouts only, legend removed (founder) */
+body.site.home .donut .pie { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; overflow: visible; }
+body.site.home .donut .pie text { dominant-baseline: central; }
+body.site.home .donut .pie text.c { font: 500 11.5px var(--body); fill: var(--text); text-anchor: middle; }
+body.site.home .donut .pie .lb { font: 600 13.5px var(--body); fill: var(--navy); }
+body.site.home .donut .pie .pc { font: 700 15px var(--head); fill: var(--navy); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+body.site.home .donut .pie .pc.acc { fill: var(--accent); }
+body.site.home .donut .pie .ld { fill: none; stroke: #9AA7B9; stroke-width: 1.25; }
+body.site.home .num { margin-bottom: 20px; }
+body.site.home .num .v { font: 700 clamp(36px, 3.2vw, 44px)/1 var(--head); color: var(--accent); letter-spacing: -0.035em; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+body.site.home .num .k { font: 500 15px var(--body); color: var(--navy); }
+/* solution (v6.3; rebuilt v6.19/v6.20; v6.22 = six categories): 3 x 2 grid between thin lines — founder's PNG icon left (96 px),
+   blue number + name + plain one-line bullet list right. No cards, frames or shadows. 2 columns ≤ 1080px, 1 column ≤ 600px. */
+body.site.home .domains { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; } /* v6.36: icon-left rows */
+body.site.home .dom { display: grid; grid-template-columns: 112px 1fr; column-gap: 24px; align-items: center; padding: 26px 0 30px; } /* v6.34: line above every cell; v6.38: no lines inside Solutions any more (founder 2026-11-02 «убери дивайдеры внутри блока Solution»); v6.36: icon left, text centred on it */
+body.site.home .dom .di { width: 112px; height: 112px; display: block; margin: 0; } /* v6.36 */
+body.site.home .dom .k { display: block; margin-bottom: 6px; }
+body.site.home .dom p { font: 400 15px/1.5 var(--body); color: var(--text); margin: 0; } /* v6.35 offer texts ≤ 84 chars; v6.36: 3–4 lines beside the icon */
+body.site.home .dom h3 { font: 600 18px/1.25 var(--body); color: var(--navy); margin: 0 0 6px; letter-spacing: -0.01em; }
+body.site.home #solution .more { margin: 24px 0 0; text-align: left; } /* v6.42: catalogue button under the domains; v6.44: arrow text link, left; v6.53: bottom right (founder); v6.88: left again (founder) */
+
+/* how it works */
+/* how it works (v6.5): the founder's platform render in a white panel, three small cards under its three parts (app · core · resort) */
+body.site.home .how-pic { margin: 0 0 40px; } /* v6.13: founder — cards further from the render (was 16px) */
+body.site.home .how-pic img { display: block; width: 100%; height: auto; mix-blend-mode: darken; } /* the render's light background merges into the page */
+body.site.home .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+body.site.home .how > div { padding: 0; } /* v6.10: no card frame — plain columns under the frameless render */
+body.site.home .hero h1 .hl, body.site.home section > h2 .hl, body.site.home .tg h2 .hl { color: var(--accent); } /* v6.24: the blue word in every heading (was #how only) */
+body.site.home .how .hd { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+body.site.home .how .ic { width: 22px; height: 22px; flex: 0 0 22px; color: var(--accent); }
+body.site.home .how h3 { font: 600 17px var(--body); color: var(--navy); margin: 0; letter-spacing: -0.01em; }
+body.site.home .how p { font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.5; }
+body.site.home .how .kpi { display: flex; align-items: baseline; gap: 12px; margin-top: 22px; } /* v6.59: clean type, no panel */ /* v6.58: stat widget — number left, label on its baseline, tinted panel */ /* v6.57: label left, number right, hairline */ /* v6.54: outcome number under each column (ex #outcome cards) */
+body.site.home .how .kpi .v { font: 800 clamp(36px, 3vw, 42px)/1 var(--head); /* v6.69: bolder (founder) */ color: var(--accent); /* v6.63: accent again; v6.62: bigger */ letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+body.site.home .how .kpi .l { font: 600 13.5px/1.2 var(--body); color: var(--navy); letter-spacing: 0; } /* v6.63: label navy */
+body.site.home .model .k, body.site.home .dom .k { font: 600 12.5px/1 var(--body); color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+
+/* business model: three fee rows */
+/* what we offer (v6.7): picture left, three items right */
+/* v6.13: founder — no frames, text left, picture right fitted into a square (render background blends into the page) */
+/* v6.37: founder — no picture; three milestones in a row on one thin track, a white node with a line icon above each */
+body.site.home .model { display: block; }
+body.site.home .model-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 64px; } /* v6.60: 2×2 matrix of four services (founder) */
+body.site.home .model-list > div { position: relative; padding: 76px 0 0; }
+body.site.home .model-list > div::before { display: none; } /* track from the node to the next cell's node, 12 px of air at both ends */
+body.site.home .model-list > div:last-child::before { display: none; }
+body.site.home .model .ms { position: absolute; top: 0; left: 0; width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent); }
+body.site.home .model .ms .ic { width: 24px; height: 24px; display: block; }
+body.site.home .model h3 { font: 600 18px var(--body); color: var(--navy); margin: 0 0 8px; letter-spacing: -0.01em; }
+body.site.home .model p { font-size: 14.5px; color: var(--text); margin: 0; line-height: 1.5; max-width: 46ch; }
+
+/* two audiences */
+body.site.home .for { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 12px; } /* v6.51: one card per row (founder «карточки в три строки»); v6.17–v6.50: auto-fit 3 columns */
+body.site.home .for > div { border-top: 1px solid var(--line); padding: 40px 0; display: grid; grid-template-columns: 32px minmax(260px, 320px) 1fr 150px; gap: 8px 40px; align-items: start; } /* v6.55: frameless rows with hairlines, more air (founder); v6.52: one row per card — icon | heading + sub | text | link right */
+body.site.home .for > div:first-child { border-top: 0; } /* v6.68: no divider after the heading and after the last row (founder «дублируются») */
+body.site.home .for .hd { display: contents; }
+body.site.home .for .sub { display: block; font: 500 15px/1.4 var(--body); color: var(--text); margin-top: 6px; }
+body.site.home .for h3 { font: 700 28px/1.1 var(--head); color: var(--navy); margin: 0; letter-spacing: -0.03em; }
+body.site.home .for p { font-size: 15.5px; color: var(--text); margin: 0; line-height: 1.55; max-width: 38ch; }
+body.site.home .for .ic { width: 32px; height: 32px; flex: 0 0 32px; color: var(--accent); margin-top: 2px; }
+body.site.home .for a { justify-self: start; white-space: nowrap; font-size: 15px; margin-top: 6px; } /* v6.57: links share one left edge (fixed 150px column) */
+body.site.home .for a, body.site.home #solution .more a, body.site.home .ta a { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; font: 500 14px var(--body); color: var(--accent); text-decoration: none; }
+body.site.home .for a .arr, body.site.home #solution .more a .arr, body.site.home .ta a .arr { width: 16px; height: 16px; flex: 0 0 16px; transition: transform .15s; }
+body.site.home .for a:hover, body.site.home #solution .more a:hover, body.site.home .ta a:hover { text-decoration: underline; }
+body.site.home .for a:hover .arr, body.site.home #solution .more a:hover .arr, body.site.home .ta a:hover .arr { transform: translateX(3px); }
+
+/* faq */
+body.site.home .faq { max-width: 760px; margin: 0; border-bottom: 1px solid var(--line); }
+body.site.home .faq details { border-top: 1px solid var(--line); padding: 16px 0; }
+body.site.home .faq summary { font: 600 17px var(--body); color: var(--navy); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+body.site.home .faq summary::-webkit-details-marker { display: none; }
+body.site.home .faq summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; flex: none; }
+body.site.home .faq details[open] summary::after { content: "–"; }
+body.site.home .faq details p { font-size: 14.5px; color: var(--text); margin: 10px 0 0; max-width: 70ch; line-height: 1.5; }
+
+/* footer (v6.10: brand + tagline · company details · contact; v6.15: Company and Contact right-aligned at the right edge, Partner access a text link
+   under the tagline, every line on a 22px pitch so the brand column (tagline · link · copyright) matches the three address lines) */
+body.site.home footer { border-top: 1px solid var(--line); padding: 36px 0 40px; font-size: 14px; line-height: 22px; color: var(--muted); }
+body.site.home footer .cols { display: grid; grid-template-columns: 1fr auto auto; gap: 24px 64px; align-items: start; }
+body.site.home footer .cols > div:nth-child(n+2) { text-align: right; }
+body.site.home footer .brand { display: flex; align-items: center; gap: 5px; font: 700 18px/22px var(--body); color: var(--navy); letter-spacing: -0.02em; margin-bottom: 10px; } /* v6.86: mark + black wordmark */
+body.site.home footer .brand .mark { width: 20px; height: 20px; }
+body.site.home footer .tag { margin: 0; max-width: 32ch; }
+body.site.home footer .lbl { font: 600 12px/22px var(--body); color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; } /* v6.32: blue, like the section labels */
+body.site.home footer address { font-style: normal; } /* v6.41: inherits the footer grey */
+body.site.home footer .links { display: grid; justify-items: end; }
+body.site.home footer a { color: var(--muted); text-decoration: none; } /* v6.41: same grey as the rest of the footer text */
+body.site.home footer a:hover { color: var(--accent); }
+body.site.home footer a.access { display: inline-block; font-weight: 500; color: var(--accent); } /* v6.15: founder — a blue link under the tagline, not a button */
+body.site.home footer a.access:hover { text-decoration: underline; }
+body.site.home footer .copy { margin: 0; font-size: 13px; } /* v6.13: founder — one footer block, the copyright line joins the brand column (bottom bar removed) */
+
+@media (max-width: 900px) { body.site.home .tg { grid-template-columns: 1fr; gap: 28px; } body.site.home .tp { max-width: 280px; margin: 0 auto; } body.site.home .model-list { grid-template-columns: 1fr; row-gap: 36px; } body.site.home .for > div { grid-template-columns: 32px 1fr; padding: 28px 0; } body.site.home .for p, body.site.home .for a { grid-column: 2; } body.site.home .for a { justify-self: start; } body.site.home .pd { grid-template-columns: 1fr; } body.site.home .how { grid-template-columns: 1fr; } body.site.home .model-list { grid-template-columns: 1fr; } body.site.home .model-list > div { padding: 0 0 32px 72px; min-height: 52px; } body.site.home .model-list > div:last-child { padding-bottom: 0; } body.site.home .model-list > div::before { top: 60px; bottom: 8px; left: 26px; right: auto; border-top: 0; border-left: 1px solid var(--line); } body.site.home .model-list > div:last-child::before { display: none; } }
+@media (max-width: 720px) { body.site.home footer .cols { grid-template-columns: 1fr; gap: 22px; } body.site.home footer .cols > div:nth-child(n+2) { text-align: left; } body.site.home footer .links { justify-items: start; } }
+@media (max-width: 1080px) { body.site.home .domains { grid-template-columns: 1fr 1fr; column-gap: 40px; } body.site.home .dom { grid-template-columns: 104px 1fr; } body.site.home .dom .di { width: 104px; height: 104px; } } /* v6.22: 2 columns (3 only on real desktops, so the list lines stay single) */
+@media (max-width: 600px) { body.site.home .domains { grid-template-columns: 1fr; } body.site.home .dom { grid-template-columns: 80px 1fr; column-gap: 18px; padding: 20px 0 24px; } body.site.home .dom .di { width: 80px; height: 80px; } } /* v6.22: 1 column */
+@media (max-width: 720px) {
+  body.site.home .hero p br.d { display: none; }
+  body.site.home section { padding: 52px 0; }
+  body.site.home .hero { height: auto; background-position: center bottom; padding-bottom: 54vw; }
+  body.site.home .hero .copy { padding: 20px 16px 24px; }
+  body.site.home .hero h1 { font-size: clamp(34px, 9.6vw, 44px); }
+  body.site.home .donut .pie .lb { font-size: 14px; } /* v6.74: the SVG scales down on phones; labels bumped (15 px clipped «Admin, maintenance» at 375 px) */
+  body.site.home .donut .pie .pc { font-size: 16px; }
+  body.site.home .donut .pie text.c { font-size: 13px; }
+}
+/* v6.18: reveal-on-scroll — a pinch of motion. .rv is added by the script below (no JS → nothing hidden); .in = in view. */
+body.site.home .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.2, .6, .2, 1), transform .6s cubic-bezier(.2, .6, .2, 1); transition-delay: var(--rd, 0s); }
+body.site.home .rv.in { opacity: 1; transform: none; }
+body.site.home .hero .copy > h1, body.site.home .hero .copy > p { animation: rv-hero .7s cubic-bezier(.2, .6, .2, 1) both; }
+body.site.home .hero .copy > p { animation-delay: .12s; }
+@keyframes rv-hero { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  body.site.home .rv { opacity: 1; transform: none; transition: none; }
+  body.site.home .hero .copy > h1, body.site.home .hero .copy > p { animation: none; }
+}
+</style>
+</head>
+<body class="site home">
+
+<header class="hero">
+  <div class="wrap bar"><a class="brand" href="/"><img class="mark" src="logo-mark.png" alt="" width="22" height="22">RubiqOS</a><a class="req" href="mailto:hello@rubiqos.com?subject=Demo%20request">Request a demo</a></div>
+  <div class="wrap copy">
+    <h1><span class="hl">Physical AI</span> platform<br>for resort operations.</h1>
+    <p>An AI operating platform for resorts, integrated with physical AI.<br class="d">Automation for hospitality without losing the human touch.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <section id="problem">
+    <p class="eb">Problem</p>
+    <h2>High operating <span class="hl">costs</span>.</h2>
+    <div class="pd">
+      <div class="col problem">
+        <div class="num big"><div class="v">~63%</div><div class="k">of a resort’s revenue goes to operating costs.</div></div>
+        <p>A resort needs a large imported staff plus the housing, transport, utilities and logistics to support it. Payroll is the largest line: 28% of revenue. Admin and maintenance add 16%. <b>Together they are 44% of revenue and seven tenths of all operating costs, and they are the lines automation reaches first.</b> Sales and supplies take 19%; the remaining 37% is operating profit.</p>
+      </div>
+      <figure class="donut">
+        <svg class="pie" viewBox="0 0 500 260" role="img" aria-label="Share of a resort’s revenue: payroll 28%, sales and supplies 19%, admin and maintenance 16%, operating profit 37%"><g transform="rotate(-84.6 240 130)"><circle r="66" cx="240" cy="130" fill="none" stroke="#0A1220" stroke-width="48" stroke-dasharray="114.11 300.58" stroke-dashoffset="-0.00"><title>Payroll · 28%</title></circle><circle r="66" cx="240" cy="130" fill="none" stroke="#9AA7B9" stroke-width="48" stroke-dasharray="76.79 337.90" stroke-dashoffset="-116.11"><title>Sales &amp; supplies · 19%</title></circle><circle r="66" cx="240" cy="130" fill="none" stroke="#E4E9F0" stroke-width="48" stroke-dasharray="64.35 350.34" stroke-dashoffset="-194.90"><title>Admin &amp; maintenance · 16%</title></circle><circle r="66" cx="240" cy="130" fill="none" stroke="#2457E6" stroke-width="48" stroke-dasharray="151.44 263.25" stroke-dashoffset="-261.25"><title>Operating profit · 37%</title></circle></g><polyline class="ld" points="316.1,78.3 326.0,71.5 344,71.5"/><circle cx="316.1" cy="78.3" r="2.5" fill="#9AA7B9"/><text class="lb" x="352" y="63" text-anchor="start">Payroll</text><text class="pc" x="352" y="81" text-anchor="start">28%</text><polyline class="ld" points="298.6,200.9 306.3,210.1 344,210.1"/><circle cx="298.6" cy="200.9" r="2.5" fill="#9AA7B9"/><text class="lb" x="352" y="201" text-anchor="start">Sales &amp; supplies</text><text class="pc" x="352" y="219" text-anchor="start">19%</text><polyline class="ld" points="203.5,214.4 198.7,225.4 174,225.4"/><circle cx="203.5" cy="214.4" r="2.5" fill="#9AA7B9"/><text class="lb" x="166" y="216" text-anchor="end">Admin &amp; maintenance</text><text class="pc" x="166" y="234" text-anchor="end">16%</text><polyline class="ld" points="159.4,85.7 148.9,79.9 136,79.9"/><circle cx="159.4" cy="85.7" r="2.5" fill="#9AA7B9"/><text class="lb" x="128" y="71" text-anchor="end">Operating profit</text><text class="pc acc" x="128" y="89" text-anchor="end">37%</text><text class="c" x="240" y="123">Resort</text><text class="c" x="240" y="138">revenue</text></svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- icons: Lucide (lucide.dev), ISC licence -->
+  <section id="solution">
+    <p class="eb">Solution</p>
+    <h2>Solutions for <span class="hl">resorts</span>.</h2>
+    <p class="lead">One platform. Shared fleets. Every operator.</p>
+    <div class="domains">
+      <div class="dom"><img class="di" src="icons/01-mobility.png" alt="" width="192" height="192" loading="lazy"><div><span class="k">01</span><h3>Mobility</h3><p>Shuttles, boats and baggage carts move guests, staff and bags across the resort.</p></div></div>
+      <div class="dom"><img class="di" src="icons/02-supply-logistics.png" alt="" width="192" height="192" loading="lazy"><div><span class="k">02</span><h3>Supply &amp; Logistics</h3><p>Cargo unloading, warehouse transport and delivery of linen and supplies to outlets.</p></div></div>
+      <div class="dom"><img class="di" src="icons/03-cleaning-grounds.png" alt="" width="192" height="192" loading="lazy"><div><span class="k">03</span><h3>Cleaning &amp; Grounds</h3><p>Floor, pool and lawn robots clean rooms, public areas and grounds and collect waste.</p></div></div>
+      <div class="dom"><img class="di" src="icons/04-marina-operations.png" alt="" width="192" height="192" loading="lazy"><div><span class="k">04</span><h3>Marina Operations</h3><p>Robots deliver supplies and fresh water to berths, support refuelling, battery charging and sewage pump-out.</p></div></div>
+      <div class="dom"><img class="di" src="icons/05-food-beverage.png" alt="" width="192" height="192" loading="lazy"><div><span class="k">05</span><h3>Food &amp; Beverage</h3><p>Robots prepare food and drinks, deliver meals and bring dishes back for washing.</p></div></div>
+      <div class="dom"><img class="di" src="icons/06-safety-security.png" alt="" width="192" height="192" loading="lazy"><div><span class="k">06</span><h3>Monitoring</h3><p>Patrol robots and drones watch the perimeter and detect fire, smoke and water risks.</p></div></div>
+    </div>
+    <p class="more"><a href="mailto:hello@rubiqos.com?subject=Full%20solutions%20catalogue&amp;body=Please%20send%20me%20the%20full%20RubiqOS%20solutions%20catalogue."><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Request the full solutions catalogue</a></p>
+  </section>
+
+
+  <section id="how">
+    <p class="eb">Platform</p>
+    <h2>How <span class="hl">RubiqOS</span> works.</h2>
+    <p class="lead">Three layers on one platform, shared by the developer, every operator and the guest.</p>
+    <figure class="how-pic"><img src="how-platform.jpg" width="1522" height="551" alt="One guest and staff app on the left, the RubiqOS orchestration core in the centre, a robot and a staff member at work on the resort on the right" loading="lazy"></figure>
+    <div class="how">
+      <div><div class="hd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><h3>Shared fleet of physical AI</h3></div><p>We pick robots that already exist and work well, and build them into the resort's operating plan. Each does a specific job on a specific part of the property.</p><div class="kpi"><span class="v">−39%</span><span class="l">Payroll</span></div></div>
+      <div><div class="hd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg><h3>Orchestration engine</h3></div><p>The platform coordinates tasks and splits the work between staff and robots. The right split lowers the load on the whole team.</p><div class="kpi"><span class="v">−21%</span><span class="l">Time per task</span></div></div>
+      <div><div class="hd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><h3>One platform</h3></div><p>Operators keep working in the systems they know. For the guest it is one seamless experience: a single channel to every service and operator.</p><div class="kpi"><span class="v">+24%</span><span class="l">Spend per guest</span></div></div>
+    </div>
+  </section>
+
+  <section id="model">
+    <p class="eb">Services</p>
+    <h2>What we <span class="hl">offer</span>.</h2>
+    <div class="model">
+      <div class="model-list">
+        <div><div class="ms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></div><div class="k">01 · Planning</div><h3>Operations built on robotics</h3><p>We either rework your operational plan around the capabilities of robotics and automation, or develop it from scratch.</p></div>
+        <div><div class="ms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg></div><div class="k">02 · Design</div><h3>An integration master plan</h3><p>We prepare the specifications and vertically integrate all automation solutions into the master plan.</p></div>
+        <div><div class="ms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></svg></div><div class="k">03 · Development</div><h3>Management platform</h3><p>We build a custom management solution on our engine for the tasks of a specific development project, around the way your operators work.</p></div>
+        <div><div class="ms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></div><div class="k">04 · Execution</div><h3>Robots as a service</h3><p>We provide robots on lease or subscription that do the specific work set out in the operational plan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="today">
+    <p class="eb">Traction</p>
+    <h2>What <span class="hl">exists</span> today.</h2>
+    <div class="tg">
+      <div>
+        <p class="lead">We build on technologies and solutions that already exist, already work and have proved themselves in practice.</p>
+        <ul class="tl">
+          <li><b>A resort we already work with</b> has over $150M of operating expenses a year. RubiqOS saves it up to $35M a year.</li>
+          <li><b>300 robots in live operation.</b> Our logistics engine runs them across 2,000 locations in real city conditions.</li>
+          <li><b>46 robot platforms ready to integrate.</b> The platform works with any robot maker; talks with many of them are under way.</li>
+        </ul>
+        <p class="ta"><a href="mailto:hello@rubiqos.com?subject=Live%20demo%20request" data-lead="demo"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Request the live demo</a></p>
+      </div>
+      <figure class="tp"><img src="market-globe.jpg" width="1000" height="1000" alt="Globe with resort destinations marked" loading="lazy"></figure>
+    </div>
+  </section>
+  <section id="for">
+    <p class="eb">Who we work with</p>
+    <h2>For <span class="hl">Partners</span>.</h2>
+    <div class="for">
+      <div><div class="hd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg><div class="tt"><h3>For resort developers</h3><span class="sub">Resorts in design and in operation</span></div></div><p>We analyse your operational plan and build the cost-benefit case for physical AI in your resort. We can also develop a physical-AI-first operational plan, for a new destination or an existing one.</p><a href="mailto:hello@rubiqos.com?subject=Demo%20request" data-lead="dev"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Request a demo</a></div>
+      <div><div class="hd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><div class="tt"><h3>For robot makers</h3><span class="sub">Robots with practical use in resorts</span></div></div><p>We integrate practical robots with a track record. If yours has shown results in real operations, that is a good fit.</p><a href="mailto:hello@rubiqos.com?subject=Partnership" data-lead="maker"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Write to us</a></div>
+      <div><div class="hd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg><div class="tt"><h3>For investors</h3><span class="sub">Funds focused on robotics, proptech and logistics</span></div></div><p>We partner with funds in these fields. If your portfolio holds companies we can have synergy with, that is a good fit.</p><a href="mailto:hello@rubiqos.com?subject=Investor%20enquiry" data-lead="investor"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Request the deck</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="cols">
+      <div><span class="brand"><img class="mark" src="logo-mark.png" alt="" width="20" height="20">RubiqOS</span><p class="tag">Physical AI for resort operations.</p><a class="access" href="/access/">Partner access</a><p class="copy">© 2026 RUBIQ development, LLC. All rights reserved.</p></div>
+      <div><p class="lbl">Contact</p><div class="links"><a href="mailto:hello@rubiqos.com">hello@rubiqos.com</a><a href="https://rubiqos.com">rubiqos.com</a></div></div>
+      <div><p class="lbl">Company</p><address>RUBIQ development, LLC<br>131 Continental Dr, Suite 305<br>Newark, DE 19713</address></div>
+    </div>
+  </footer>
+</div>
+<script>
+// v6.18: reveal-on-scroll. Single targets and the children of group containers get .rv (hidden, 14px low) and .in once 12% of them is in view;
+// children of a group are staggered 70ms each (max 350ms). One pass per element. Skipped when the browser has no IntersectionObserver or asks for reduced motion.
+(function () {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = [];
+  document.querySelectorAll('section > .eb, section > h2, section > .lead, #solution .more, .how-pic, .pd > *').forEach(function (el) { el.classList.add('rv'); els.push(el); });
+  document.querySelectorAll('.tg, .domains, .how, .for, .model-list, footer .cols').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (el, i) { el.classList.add('rv'); el.style.setProperty('--rd', Math.min(i, 5) * 70 + 'ms'); els.push(el); });
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+  <div class="modal" id="lead" hidden role="dialog" aria-modal="true" aria-labelledby="lead-h">
+    <div class="mbox">
+      <button class="mx" type="button" aria-label="Close">&times;</button>
+      <p class="eb">Get in touch</p>
+      <h3 id="lead-h">Request the deck</h3>
+      <p class="mp">Leave your email and we will send the deck.</p>
+      <form class="mf" action="https://formsubmit.co/hello@rubiqos.com" method="POST">
+        <input type="hidden" name="_subject" value="Investor enquiry"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <label>Email<input type="email" name="email" required placeholder="name@company.com" autocomplete="email"></label>
+        <label>Who I am<select name="role"><option value="dev">Resort developer / operator</option><option value="maker">Robot maker</option><option value="investor">Investor</option><option value="other">Other</option></select></label>
+        <label>Phone<input type="tel" name="phone" placeholder="+1 555 000 0000" autocomplete="tel"></label>
+        <button class="mbtn" type="submit">Send</button>
+        <p class="ms" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+<script>
+// v6.60: lead-capture modal for the three Partners links. Email required, phone optional; FormSubmit AJAX, mailto fallback.
+(function () {
+  var LEAD = {
+    dev: { t: 'Request a demo', p: 'Leave your email and we will set up a demo of RubiqOS for your resort.', s: 'Demo request' },
+    maker: { t: 'Write to us', p: 'Leave your email and we will get back to you about adding your robots to our fleet.', s: 'Robot maker enquiry' },
+    investor: { t: 'Request the deck', p: 'Leave your email and we will send the deck: market, business model, milestones.', s: 'Investor enquiry' },
+    demo: { t: 'Request the live demo', p: 'Leave your email and we will show you RubiqOS running live: the platform, the robots and the real numbers.', s: 'Live demo request' }
+  };
+  var m = document.getElementById('lead'); if (!m || !window.fetch) return;
+  var f = m.querySelector('form'), h = m.querySelector('h3'), p = m.querySelector('.mp'), subj = f.querySelector('[name=_subject]'), role = f.querySelector('[name=role]'), st = f.querySelector('.ms'), email = f.querySelector('[name=email]'), phone = f.querySelector('[name=phone]'), btn = f.querySelector('.mbtn'), last = null;
+  function open(k) { var c = LEAD[k] || LEAD.dev; h.textContent = c.t; p.textContent = c.p; subj.value = c.s; f.reset(); role.value = (k === 'demo') ? 'dev' : k; f.classList.remove('sent'); st.textContent = ''; btn.disabled = false; m.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(function () { email.focus(); }, 30); }
+  function close() { m.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+  document.querySelectorAll('a[data-lead]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); last = a; open(a.getAttribute('data-lead')); }); });
+  m.querySelector('.mx').addEventListener('click', close);
+  m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = { email: email.value.trim(), phone: phone.value.trim(), role: role.value, _subject: subj.value, _captcha: 'false', _template: 'table', _honey: f.querySelector('[name=_honey]').value };
+    btn.disabled = true; st.textContent = 'Sending…';
+    fetch('https://formsubmit.co/ajax/hello@rubiqos.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || String(j.success) !== 'true') { throw new Error('send failed'); } f.classList.add('sent'); st.textContent = 'Thank you. We will be in touch within a day.'; })
+      .catch(function () { st.textContent = 'Opening your mail app…'; location.href = 'mailto:hello@rubiqos.com?subject=' + encodeURIComponent(subj.value) + '&body=' + encodeURIComponent('Email: ' + data.email + ' / Who: ' + role.options[role.selectedIndex].text + (data.phone ? ' / Phone: ' + data.phone : '')); btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -56,3 +56,14 @@ body.site .frame { position: relative; border-radius: 16px; overflow: hidden; bo
 body.site .frame iframe { width: 100%; height: 78vh; min-height: 540px; border: 0; display: block; }
 body.site .note { background: var(--panel); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #2b3542; }
 @media (max-width: 720px) { .hero { padding: 34px 0 20px; } }
+/* «More» dropdown at the right end of the header (founder 2026-12-03) */
+.sitenav details.more { margin-left: auto; position: relative; flex: none; }
+.sitenav details.more summary { list-style: none; cursor: pointer; font: 500 13px "DM Sans", "Inter", system-ui, sans-serif; color: var(--navy, #0A1220); padding: 6px 12px; border-radius: 8px; white-space: nowrap; user-select: none; }
+.sitenav details.more summary::-webkit-details-marker { display: none; }
+.sitenav details.more summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
+.sitenav details.more summary:hover, .sitenav details.more[open] summary { background: rgba(10, 18, 32, 0.06); }
+.sitenav details.more summary.on { background: #0A1220; color: #fff; }
+.sitenav details.more > div { position: absolute; right: 0; top: calc(100% + 6px); min-width: 190px; padding: 6px; background: #fff; border: 1px solid rgba(10, 18, 32, 0.12); border-radius: 10px; box-shadow: 0 10px 30px rgba(10, 18, 32, 0.14); display: flex; flex-direction: column; gap: 2px; }
+.sitenav details.more > div a { font: 500 13px "DM Sans", "Inter", system-ui, sans-serif; color: #0A1220; text-decoration: none; padding: 7px 12px; border-radius: 8px; white-space: nowrap; }
+.sitenav details.more > div a:hover { background: rgba(10, 18, 32, 0.06); }
+.sitenav details.more > div a.on { background: #0A1220; color: #fff; }
