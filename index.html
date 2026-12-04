@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/site.css?v=20261203e">
+<link rel="stylesheet" href="/site.css?v=20261204a">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RubiqOS · Fleet Manager</title>
@@ -83,6 +83,9 @@ tr.click:hover td{background:#fafbfb}
 #map2d img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;pointer-events:none}
 #map2d svg{position:absolute;inset:0;width:100%;height:100%}
 #map2d .u{cursor:pointer}
+#map2d .utip{position:absolute;left:0;top:0;z-index:3;max-width:250px;padding:8px 11px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(20,30,50,.16);font-size:12px;line-height:1.4;color:#333;pointer-events:none}
+#map2d .utip b{display:block;font-size:13px;font-weight:600;color:#111}
+#map2d .utip span{display:block;color:#6b7480;margin-bottom:3px}
 .cmd{display:flex;gap:10px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:#f6f7f8;border-radius:6px;padding:11px 16px;font:inherit;font-size:13px;color:#555;cursor:pointer}
 .btn.pri{background:#fff;color:var(--text);font-weight:500;border-color:#cfd2d6}
@@ -118,7 +121,7 @@ tr.click:hover td{background:#fafbfb}
 </style>
 <style>.app{min-height:calc(100vh - 48px)}</style>
 </head>
-<body><div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/" class="on">Fleet Manager</a><a href="/robots/">Fleet</a><a href="/catalog/">Robot Coverage</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary>More</summary><div><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false})</script>
+<body><div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/" class="on">Fleet Manager</a><a href="/robots/">Robotic Fleet</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary>More</summary><div><a href="/catalog/">Robot Coverage</a><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false})</script>
 <div class="app">
   <nav class="rail" id="rail"></nav>
   <main>
@@ -126,7 +129,7 @@ tr.click:hover td{background:#fafbfb}
     <div id="view"></div>
   </main>
 </div>
-<script src="/domains.js?v=20261203e"></script>
+<script src="/domains.js?v=20261204a"></script>
 <script>
 /* ---------- registers ---------- */
 /* Source: the live demo (prototype/resort-glb). The map is 2D (2026-12-03; it was the 3D demo in a frame, ~11 MB): fleet-map.webp = one top-down render of the demo
@@ -395,12 +398,75 @@ function livePos(id){                                                          /
   if(Math.hypot(x1-x0,z1-z0)>60) return [u<.5?x0:x1,u<.5?z0:z1,Math.abs(u-.5)*2];   // the loop seam (or a jump): fade out and in, no slide
   return [x0+(x1-x0)*u,z0+(z1-z0)*u,1];
 }
+/* ---------- simulated tracks: active units that have no recorded track (founder 2026-12-04) ----------
+   Clock = the recording's: 1 km/h on the card is 1 m per wall second (3.6 × real time), so a 0.6 m/s mower moves at 2.2 m per second on the map.
+   Road and footpath routes come from the live demo's own router (A* on the model's road and footpath surfaces, taken 2026-12-04); pier lines are measured in the model.
+   Indoor units (delivery, floor cleaners, pool cleaners) have no floor plan: they work a small box at their building dot (assumption). */
+const pl=s=>s.split(' ').map(p=>p.split(',').map(Number)), stay=(p,d)=>{p[0][2]=d; p[p.length-1][2]=d; return p;};
+const ROUTE={
+  Linen1:stay(pl('189,-198 178,-186 166,-152 162,-147 159,-147 113,-155 28,-180 -39,-204 -70,-220 -161,-327 -170,-335 -184,-343 -221,-358 -256,-366 -288,-369 -339,-368 -358,-365 -418,-343 -452,-329 -478,-314 -512,-287 -600,-201 -621,-185 -649,-170 -685,-157 -730,-148 -762,-147 -856,-150 -861,-147 -861,-143 -852,-141 -849,-138'),6),
+  Linen2:stay(pl('-849,-138 -852,-141 -858,-141 -861,-143 -860,-148 -855,-150 -720,-148 -692,-152 -666,-160 -640,-174 -599,-203 -507,-287 -462,-318 -432,-334 -391,-350 -345,-364 -315,-369 -273,-371 -241,-368 -218,-362 -195,-351 -159,-325 -136,-299 -88,-240 -73,-227 -45,-207'),6),
+  Sweeper1:pl('-1047,134 -1033,120 -1024,115 -980,117 -973,113 -963,111 -919,108 -782,112 -766,113 -742,120 -704,124 -593,126 -535,147 -482,179 -440,199 -433,201 -423,199 -412,191 -394,164'),
+  Sweeper2:pl('-127,-111 -97,-127 -92,-133 -91,-139 -94,-153 -102,-167 -131,-197 -144,-204 -190,-217 -209,-225 -231,-245 -240,-256 -246,-271 -249,-274 -259,-273 -274,-266 -297,-246 -272,-266 -252,-276 -249,-281 -251,-292 -272,-320 -275,-335 -272,-357 -265,-376 -257,-382 -247,-384 -228,-380 -199,-371 -172,-361 -158,-354 -143,-335 -85,-253 -69,-237 -57,-231 -73,-239 -93,-259 -104,-274 -115,-298 -125,-313 -146,-340 -160,-354 -195,-369 -242,-382 -256,-384 -266,-374 -274,-343 -274,-321 -260,-305 -239,-259 -229,-244 -217,-231 -202,-221 -148,-206 -135,-200 -107,-174 -97,-161 -91,-144 -92,-133 -107,-120'),
+  Sweeper3:pl('213,-199 216,-183 223,-169 220,-149 224,-142 250,-131 308,-113 360,-99 392,-93 399,-95 431,-199 435,-210 439,-214 461,-214 487,-211 537,-190 566,-181 578,-182 592,-185 609,-192 615,-196 619,-192 623,-183 623,-169'),
+  round:[[-924,-61,8],[-962,-46,8],[-954,-64,8]]                                // Power plant -> Water production -> Sewage treatment, a stop at each
+};
+function track(pts,v,o={}){                                                    // nodes [x, z, time]; a point's third number = seconds it stays there
+  const P=o.loop?pts.concat([pts[0].slice(0,2)]):pts.concat(pts.slice(0,-1).reverse()), N=[]; let t=0;
+  P.forEach((p,i)=>{ if(i) t+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1])/v; N.push([p[0],p[1],t]); if(p[2]){t+=p[2]; N.push([p[0],p[1],t]);} });
+  return {N,T:t,ph:(o.ph||0)*t};
+}
+function cut(poly,ax,c){                                                       // longest stretch of the line (coordinate ax = c) inside the polygon -> [lo, hi] on the other axis
+  const o=1-ax, xs=[]; let best=null;
+  for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length]; if((a[ax]<=c)!==(b[ax]<=c)) xs.push(a[o]+(b[o]-a[o])*(c-a[ax])/(b[ax]-a[ax]));}
+  xs.sort((p,q)=>p-q); for(let i=0;i+1<xs.length;i+=2) if(!best||xs[i+1]-xs[i]>best[1]-best[0]) best=[xs[i],xs[i+1]];
+  return best;
+}
+const bbox=poly=>[0,1].map(k=>[Math.min(...poly.map(p=>p[k])),Math.max(...poly.map(p=>p[k]))]), P2=(ax,c,v)=>ax?[v,c]:[c,v];
+function stripes(poly,gap,inset){                                              // straight stripes along the long side of the zone, `gap` metres apart, one after another
+  const b=bbox(poly), ax=(b[0][1]-b[0][0])<(b[1][1]-b[1][0])?0:1, out=[]; let f=0;
+  for(let c=b[ax][0]+gap/2;c<b[ax][1];c+=gap){const s=cut(poly,ax,c); if(!s||s[1]-s[0]<2*inset+2) continue; const l=[P2(ax,c,s[0]+inset),P2(ax,c,s[1]-inset)]; out.push(...(f++%2?l.reverse():l));}
+  return out;
+}
+function shoreLanes(poly,k,step){                                              // k lanes that follow the long side of a strip (a beach): cross-sections every `step` metres
+  const b=bbox(poly), ax=(b[0][1]-b[0][0])>=(b[1][1]-b[1][0])?0:1, secs=[], out=[];
+  for(let c=b[ax][0]+step/2;c<b[ax][1];c+=step){const s=cut(poly,ax,c); if(s&&s[1]-s[0]>6) secs.push([c,s]);}
+  for(let j=0;j<k;j++){const f=(j+.5)/k, l=secs.map(([c,s])=>P2(ax,c,s[0]+(s[1]-s[0])*f)); out.push(...(j%2?l.reverse():l));}
+  return out;
+}
+const SYN={};
+{const KV=3.6, PU=[.99,-.141], PN=[.141,.99], at=(c,a,b)=>[c[0]+PU[0]*a+PN[0]*b,c[1]+PU[1]*a+PN[1]*b],          // PN = along the piers (measured), PU = across them, along a moored hull
+   box=(c,w,h)=>[[c[0]-w/2,c[1]-h/2],[c[0]+w/2,c[1]-h/2],[c[0]+w/2,c[1]+h/2],[c[0]-w/2,c[1]+h/2]],
+   add=(r,pts,v,o)=>{if(pts&&pts.length>1) SYN[r.id]=track(pts,v,o);};
+ let i=0;
+ for(const r of ROBOTS){ if(r.st!=='active') continue; const w=r.w, s=SITES[r.site]||{}; i++;
+  if(r.m==='mower'&&s.poly) add(r,stripes(s.poly,6,2),.6*KV);                                  // stripes 6 m apart, there and back
+  else if(r.m==='bclean'&&s.poly) add(r,shoreLanes(s.poly,4,12),.8*KV);                        // four strips along the shore
+  else if(r.m==='sweep'&&ROUTE[r.id]) add(r,ROUTE[r.id],1*KV,{loop:r.id==='Sweeper2'});        // footpaths only
+  else if(r.m==='linen'&&ROUTE[r.id]) add(r,ROUTE[r.id],5);                                    // service roads, hotel <-> Laundry
+  else if(r.m==='hullbot'){const L=+(/(\d+) m yacht/.exec(r.task)||[0,30])[1]; add(r,[at(w,-L*.45,-L*.1),at(w,L*.45,-L*.1),at(w,L*.45,L*.1),at(w,-L*.45,L*.1)],.3*KV,{loop:1});}   // round the hull at its berth
+  else if(r.m==='skimmer'){const c=[-793.5,283], p=[]; [-21,-7,7,21].forEach((a,j)=>{const l=[at(c,a,-88),at(c,a,88)]; p.push(...(j%2?l.reverse():l));}); add(r,p,3);}          // lanes in the fairway between piers 1 and 2
+  else if(r.id==='Drone1') add(r,Array.from({length:12},(_,k)=>[SHARK[0]+10*Math.cos(k*Math.PI/6),SHARK[1]+10*Math.sin(k*Math.PI/6)]),4,{loop:1});                           // holds over the object
+  else if(r.m==='drone'&&s.loop) add(r,s.loop,30,{loop:1});                                    // patrol loop
+  else if(r.m==='inspect') add(r,ROUTE.round,1*KV,{loop:1,ph:r.id==='Inspect2'?.4:0});
+  else if(r.m==='indoor'){const a=i*2.4; add(r,[[w[0],w[1],5],[w[0]+18*Math.cos(a),w[1]+18*Math.sin(a),5]],.9*KV);}   // dock -> door -> dock
+  else if(r.m==='scrubber') add(r,stripes(box(w,16,10),2.5,0),.8*KV);
+  else if(r.m==='poolbot') add(r,stripes(box(w,10,5),1.25,0),.2*KV);
+ }}
+function synPos(id){                                                           // [x, z, 1] on the simulated track, or null
+  const k=SYN[id]; if(!k) return null;
+  const t=((performance.now()-t0)/1000+k.ph)%k.T, N=k.N; let i=1; while(i<N.length-1&&N[i][2]<t) i++;
+  const a=N[i-1], b=N[i], u=b[2]>a[2]?Math.min(1,Math.max(0,(t-a[2])/(b[2]-a[2]))):0;
+  return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,1];
+}
+const posOf=id=>livePos(id)||synPos(id);
+const tipEl=document.createElement('div'); tipEl.className='utip'; tipEl.hidden=true; mapEl.appendChild(tipEl); let hov=null;   // hover card on the overview map
 const V={cx:0,cz:0,s:0}; let items=[], foc=null, gShapes=null;
 const boxW=()=>mapEl.clientWidth||1, boxH=()=>mapEl.clientHeight||1;
 const overView=()=>({cx:(ISLAND.x0+ISLAND.x1)/2,cz:(ISLAND.z0+ISLAND.z1)/2,s:Math.min(boxW()/(ISLAND.x1-ISLAND.x0),boxH()/(ISLAND.z1-ISLAND.z0))/1.06});
 const px=(x,z)=>[(x-V.cx)*V.s+boxW()/2,(z-V.cz)*V.s+boxH()/2];
 function buildMap(m){
-  ov.textContent=''; items=[];
+  ov.textContent=''; items=[]; hov=null; tipEl.hidden=true;
   gShapes=sv('g',{}); ov.appendChild(gShapes);                                 // zones and routes in world metres; strokes stay in screen px
   for(const s of m.shapes){
     if(s.k==='dot'){const n=sv('circle',{r:s.r||4,fill:'#fff',stroke:s.c,'stroke-width':s.w||2}); ov.appendChild(n); items.push({k:'dot',n,p:s.p,label:s.label,c:s.c}); continue;}
@@ -413,7 +479,7 @@ function buildMap(m){
     if(u.sel) g.appendChild(sv('circle',{r:17,fill:u.c,opacity:.25}));
     g.appendChild(sv('circle',{r:u.sel?8:5.5,fill:u.c,stroke:'#fff','stroke-width':1.8,opacity:u.dim?.6:1}));
     if(u.label){const t=sv('text',{x:9,y:-7,'font-size':10.5,'font-weight':500,fill:'#222',stroke:'#fff','stroke-width':2.6,'paint-order':'stroke'}); t.textContent=u.id; g.appendChild(t);}
-    const tt=sv('title',{}); tt.textContent=u.tip||u.id; g.appendChild(tt);
+    if(u.tip){g.addEventListener('pointerenter',()=>{hov=g; tipEl.innerHTML=u.tip; tipEl.hidden=false;}); g.addEventListener('pointerleave',()=>{if(hov===g){hov=null; tipEl.hidden=true;}});}
     g.addEventListener('pointerdown',e=>{e.stopPropagation(); if(byId(u.id)){S.robot=u.id;S.page='robot';S.tab='overview';window.scrollTo(0,0);render();}});
     ov.appendChild(g); items.push({k:'unit',n:g,id:u.id,fix:[u.x,u.z]});
   }
@@ -425,13 +491,15 @@ function drawMap(){
   if(!mapEl.isConnected) return;
   const ovw=overView();
   if(!V.s) Object.assign(V,ovw);
-  const fu=foc&&items.find(i=>i.k==='unit'&&i.id===foc), want=fu?(()=>{const p=livePos(fu.id)||fu.fix; return {cx:p[0],cz:p[1],s:boxH()/FOCUS_M};})():ovw;
+  const fu=foc&&items.find(i=>i.k==='unit'&&i.id===foc), want=fu?(()=>{const p=posOf(fu.id)||fu.fix; return {cx:p[0],cz:p[1],s:boxH()/FOCUS_M};})():ovw;
   const k=foc?1-Math.exp(-7.7*dt):1; V.cx+=(want.cx-V.cx)*k; V.cz+=(want.cz-V.cz)*k; V.s+=(want.s-V.s)*k;   // the overview snaps back, the focus closes in and follows
   const [ix,iy]=px(MAP.x0,MAP.z0), sc=V.s/MAP.ppm;
   mapImg.style.transform=`translate(${ix.toFixed(1)}px,${iy.toFixed(1)}px) scale(${sc.toFixed(5)})`;
   if(gShapes) gShapes.setAttribute('transform',`translate(${(boxW()/2-V.cx*V.s).toFixed(1)},${(boxH()/2-V.cz*V.s).toFixed(1)}) scale(${V.s.toFixed(5)})`);
   for(const it of items){
-    if(it.k==='unit'){const p=livePos(it.id), q=px(...(p||it.fix)); it.n.setAttribute('transform',`translate(${q[0].toFixed(1)},${q[1].toFixed(1)})`); it.n.style.opacity=p?p[2]:1; continue;}
+    if(it.k==='unit'){const p=posOf(it.id), q=px(...(p||it.fix)); it.n.setAttribute('transform',`translate(${q[0].toFixed(1)},${q[1].toFixed(1)})`); it.n.style.opacity=p?p[2]:1;
+      if(it.n===hov){const tw=tipEl.offsetWidth, th=tipEl.offsetHeight; tipEl.style.transform=`translate(${(q[0]+14+tw>boxW()?q[0]-14-tw:q[0]+14).toFixed(0)}px,${(q[1]+14+th>boxH()?q[1]-14-th:q[1]+14).toFixed(0)}px)`;}
+      continue;}
     const q=px(it.p[0],it.p[1]);
     if(it.k==='dot'){it.n.setAttribute('cx',q[0].toFixed(1)); it.n.setAttribute('cy',q[1].toFixed(1));}
     if(it.t){it.t.setAttribute('x',q[0].toFixed(1)); it.t.setAttribute('y',(q[1]+(it.k==='dot'?-9:4)).toFixed(1));}
@@ -449,7 +517,7 @@ function overlay(){
   for(const d of DOCKS) if(d.w&&show(d.d)) shapes.push({k:'dot',p:d.w,c:'#555',r:4,w:1.6});
   if((sel&&sel.id==='Drone1')||(!sel&&S.dom===dom(byId('Drone1')))) shapes.push({k:'dot',p:SHARK,c:'#d9483b',r:15,w:2,label:'Object in the water'});
   for(const r of ROBOTS){ if(sel? r.id!==sel.id : !inDom(dom(r))) continue;
-    units.push({id:r.id,x:r.w[0],z:r.w[1],c:HEX[dom(r)],sel:!!sel,label:!!sel||!all,dim:!sel&&r.st!=='active',tip:`${r.id} · ${model(r).n} · ${r.task}`});}
+    units.push({id:r.id,x:r.w[0],z:r.w[1],c:HEX[dom(r)],sel:!!sel,label:!!sel||!all,dim:!sel&&r.st!=='active',tip:sel?'':`<b>${r.id}</b><span>${model(r).n} · ${DOMAIN_REGISTER.find(d=>d.id===dom(r)).name}</span>${r.task}`});}
   return {shapes,units,focus:sel?sel.id:null};
 }
 function mountMap(){

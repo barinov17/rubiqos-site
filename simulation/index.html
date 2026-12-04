@@ -8,7 +8,7 @@
 <title>RubiqOS · Simulation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=20261203e">
+<link rel="stylesheet" href="/site.css?v=20261204a">
 <style>
   body.site .wrap { max-width: none; }                                    /* the whole page at full width (founder 2026-10-19) */
   body.site .hero p { max-width: 70ch; }
@@ -30,7 +30,7 @@
 </style>
 </head>
 <body class="site">
-<div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/">Fleet Manager</a><a href="/robots/">Fleet</a><a href="/catalog/">Robot Coverage</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary class="on">More</summary><div><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/" class="on">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false})</script>
+<div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/">Fleet Manager</a><a href="/robots/">Robotic Fleet</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary class="on">More</summary><div><a href="/catalog/">Robot Coverage</a><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/" class="on">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false})</script>
 <div class="wrap">
   <div class="hero">
     <h1>How the simulation moves</h1>
@@ -186,6 +186,25 @@
       <div class="card"><h3>What the system does</h3><p>Dispatches pods to calls and jobs. Assigns berths from AIS tracks. Raises work orders from sensors. Books the excursion boat by the programme. Counts trips, deliveries, work orders, arrivals and departures for the dashboard under the map. The guest only taps; no phone calls.</p></div>
       <div class="card"><h3>Reading the map</h3><p>Hover a person or a vehicle for its card and current task. Click a vehicle and the camera locks on it; orbit and zoom still work around it; click elsewhere, Overview, Live camera or Escape release it. Click a zone in the layers panel to filter; Live camera follows the scripted story.</p></div>
     </div>
+  </section>
+
+  <section id="service">
+    <h2>Service robots</h2>
+    <p class="lead">Shown on the Fleet Manager map, not in the 3D demo. Same clock as the recording: about 3.6 × real time. A robot on charge or on standby stays at its dock.</p>
+    <div class="scroll"><table class="t">
+      <thead><tr><th>Type</th><th>Moves on</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>Robot mower</td><td>Its lawn</td><td>Straight stripes 6 m apart along the long side of the lawn, 0.6 m/s.</td></tr>
+        <tr><td>Beach cleaner</td><td>Its beach section</td><td>Four strips that follow the shore line, 0.8 m/s.</td></tr>
+        <tr><td>Path sweeper</td><td>Footpaths</td><td>One fixed footpath round per unit, 1.0 m/s. Never on a road.</td></tr>
+        <tr><td>Linen tug</td><td>Service roads</td><td>Hotel ↔ Laundry at 5 km/h, a short stop at each end.</td></tr>
+        <tr><td>Hull cleaner</td><td>One berth</td><td>Rounds the hull of the moored yacht, 0.3 m/s. Path length follows the yacht length.</td></tr>
+        <tr><td>Surface cleaner</td><td>Marina fairway</td><td>Lanes parallel to the piers, in the open water between the yacht rows, 3 km/h.</td></tr>
+        <tr><td>Patrol drone</td><td>Its air loop</td><td>Flies the loop. On a detection it leaves the loop and holds over the object.</td></tr>
+        <tr><td>Inspection robot</td><td>Plant yard</td><td>Round: Power plant → Water production → Sewage treatment, a stop at each.</td></tr>
+        <tr><td>Indoor delivery, floor and pool cleaners</td><td>Inside one building or pool</td><td>No floor plans in the model: the dot works a small area at its building. Delivery runs dock → door → dock; cleaners run lanes.</td></tr>
+      </tbody>
+    </table></div>
   </section>
 
   <p class="foot">RubiqOS · Simulation rules v1, 2026-10-19 · the demo at <a href="/demo/">rubiqos.com</a>.</p>
