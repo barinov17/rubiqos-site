@@ -30,12 +30,12 @@ body.site .con .live { background: var(--panel); border-radius: 10px; padding: 8
 body.site .con .live span:nth-child(2n) { font-size: 14px; }
 body.site .con .live .cap { color: var(--muted); margin: 0 0 4px; }
 body.site .con .live .cap i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 0; }
-body.site .off .con .live .cap i { background: #c7ccd4; }
-body.site .con .bar { height: 7px; border-radius: 4px; background: rgba(10, 18, 32, 0.08); overflow: hidden; grid-column: 1 / -1; margin: -1px 0 3px; }
+body.site .off .con .live .cap i { background: #c9c4c2; }
+body.site .con .bar { height: 7px; border-radius: 4px; background: rgba(21, 20, 20, 0.08); overflow: hidden; grid-column: 1 / -1; margin: -1px 0 3px; }
 body.site .con .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 body.site .con .bar i.over { background: var(--bad); }
 body.site .con .rooms { display: grid; gap: 5px; margin-top: 4px; } body.site .con .rooms .rr { display: grid; grid-template-columns: minmax(0, 1fr) 72px 36px; gap: 10px; align-items: center; font-size: 12.5px; } body.site .con .rooms .rr span { color: var(--muted); } body.site .con .rooms .rr .bar { margin: 0; grid-column: auto; } body.site .con .rooms .rr b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-body.site .bal .bar { height: 8px; border-radius: 4px; background: rgba(10, 18, 32, 0.08); overflow: hidden; }
+body.site .bal .bar { height: 8px; border-radius: 4px; background: rgba(21, 20, 20, 0.08); overflow: hidden; }
 body.site .bal .bar i { display: block; height: 100%; background: var(--accent); }
 body.site .bal .bar i.over { background: var(--bad); }
 body.site .bal td:nth-child(n+2) { font-variant-numeric: tabular-nums; }
@@ -45,10 +45,10 @@ body.site .status .big { font: 600 30px var(--body); color: var(--navy); letter-
 body.site .status .k { font-size: 12px; color: var(--muted); }
 body.site .status .k b { color: var(--navy); font-weight: 600; }
 body.site .status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
-body.site .off .status .dot { background: #c7ccd4; }
+body.site .off .status .dot { background: #c9c4c2; }
 body.site table.t td.num { font-variant-numeric: tabular-nums; text-align: right; }
 body.site .log { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 14px; max-height: 360px; overflow: auto; font-size: 12.5px; }
-body.site .log > div { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px solid rgba(10, 18, 32, 0.06); }
+body.site .log > div { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px solid rgba(21, 20, 20, 0.06); }
 body.site .log > div > span { color: var(--muted); font-variant-numeric: tabular-nums; }
 body.site .log .d { color: var(--text); font-size: 12px; margin-top: 1px; }
 #sim { position: fixed; width: 2px; height: 2px; left: -10px; top: -10px; opacity: 0; pointer-events: none; border: 0; }
@@ -57,16 +57,16 @@ body.site h3.grp:first-child { margin-top: 4px; }
 body.site .con .zone i { margin-right: 0; width: 10px; height: 10px; }
 /* --- the event programme as a schedule (founder 2026-10-19): venues as rows, the day as the x axis, bookings in every block */
 body.site .sched { --svw: 150px; position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px 12px; overflow: hidden; }
-body.site .srow { display: grid; grid-template-columns: var(--svw) 1fr; align-items: stretch; min-height: 54px; border-top: 1px solid rgba(10, 18, 32, 0.06); }
+body.site .srow { display: grid; grid-template-columns: var(--svw) 1fr; align-items: stretch; min-height: 54px; border-top: 1px solid rgba(21, 20, 20, 0.06); }
 body.site .srow.shead { min-height: 22px; border-top: 0; }
 body.site .svenue { font: 600 12.5px var(--body); color: var(--navy); padding: 10px 10px 10px 0; } body.site .svenue a { color: var(--navy); text-decoration: none; }
-body.site .slane { position: relative; background-image: repeating-linear-gradient(to right, rgba(10, 18, 32, 0.06) 0 1px, transparent 1px calc(100% / 9)); }
+body.site .slane { position: relative; background-image: repeating-linear-gradient(to right, rgba(21, 20, 20, 0.06) 0 1px, transparent 1px calc(100% / 9)); }
 body.site .sticks { height: 22px; background: none; } body.site .sticks span { position: absolute; top: 2px; transform: translateX(-50%); font: 500 10px var(--body); color: var(--muted); }
 body.site .sev { position: absolute; top: 6px; bottom: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px 4px; overflow: hidden; min-width: 0; }
 body.site .sev b { display: block; font: 600 11.5px var(--body); color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body.site .sev small { display: block; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-body.site .sev .sbar { display: block; height: 4px; border-radius: 2px; background: rgba(10, 18, 32, 0.1); margin-top: 4px; overflow: hidden; } body.site .sev .sbar u { display: block; height: 100%; background: var(--navy); }
-body.site .sev[data-state="now"] { background: #e3ebfd; border-color: var(--accent); } body.site .sev[data-state="now"] .sbar u { background: var(--accent); }
+body.site .sev .sbar { display: block; height: 4px; border-radius: 2px; background: rgba(21, 20, 20, 0.1); margin-top: 4px; overflow: hidden; } body.site .sev .sbar u { display: block; height: 100%; background: var(--navy); }
+body.site .sev[data-state="now"] { background: var(--panel); border-color: var(--accent); } body.site .sev[data-state="now"] .sbar u { background: var(--accent); }
 body.site .sev[data-state="done"] { opacity: 0.55; }
 body.site .snow { position: absolute; top: 10px; bottom: 12px; width: 2px; background: var(--accent); pointer-events: none; }
 @media (max-width: 720px) { body.site .sched { --svw: 90px; } body.site .svenue { font-size: 11px; } }
@@ -76,7 +76,7 @@ body.site .con .kv span:nth-of-type(2n) { text-align: right; font-weight: 600; c
 body.site .con .live .kv span:nth-of-type(2n) { font-size: 14px; }
 body.site .con.wide .live { width: 100%; }
 body.site .con.wide .col .kv span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-body.site table.t td.bar-td { vertical-align: middle; } body.site table.t td.bar-td .bar { height: 7px; border-radius: 4px; background: rgba(10, 18, 32, 0.08); overflow: hidden; margin: 0; } body.site table.t td.bar-td .bar i { display: block; height: 100%; background: var(--navy); border-radius: 4px; }
+body.site table.t td.bar-td { vertical-align: middle; } body.site table.t td.bar-td .bar { height: 7px; border-radius: 4px; background: rgba(21, 20, 20, 0.08); overflow: hidden; margin: 0; } body.site table.t td.bar-td .bar i { display: block; height: 100%; background: var(--navy); border-radius: 4px; }
 body.site .con.wide.three { grid-template-columns: minmax(280px, 1.1fr) minmax(240px, 1fr) minmax(220px, 0.9fr); }
 /* the marina block: five columns on the same grid as the standard cards (founder 2026-10-19) */
 body.site .con.wide.cols { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; row-gap: 18px; }   /* the same 3 / 2 / 1 rhythm as the cards */
@@ -119,7 +119,7 @@ body.site .con .sec.ops ul { list-style: none; margin: 2px 0 0; padding: 0; disp
 body.site .con .sec.ops li { display: grid; grid-template-columns: 16px 1fr auto; gap: 0 8px; align-items: baseline; font-size: 13px; line-height: 1.4; }
 /* who does it (founder 2026-10-31): square badge, one colour per performer */
 body.site .mk { display: inline-block; width: 16px; height: 16px; line-height: 16px; border-radius: 3px; text-align: center; font: 600 10.5px var(--body); color: #fff; letter-spacing: 0; vertical-align: 1px; }
-body.site .mk.R { background: #2457E6; } body.site .mk.A { background: #6B7A90; } body.site .mk.H { background: #C2841F; }
+body.site .mk.R { background: #2457E6; } body.site .mk.A { background: #737171; } body.site .mk.H { background: #C2841F; }
 body.site .con .sec.ops .mk-sum .mk { width: 14px; height: 14px; line-height: 14px; font-size: 9.5px; margin: 0 2px 0 6px; }
 body.site .con .sec.ops li i { font-style: normal; font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 body.site .con .sec.ops .mk-sum { margin-left: 8px; font-weight: 400; color: var(--muted); letter-spacing: 0; text-transform: none; }
@@ -130,7 +130,7 @@ body.site .con .rbx li b { font-weight: 600; color: var(--navy); } body.site .co
 body.site .con .rbx li .n { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; text-align: right; }
 body.site .con .rbx li .d { grid-column: 2 / -1; font-size: 12px; color: var(--muted); line-height: 1.35; } body.site .con .rbx li .d em { font-style: normal; color: var(--navy); }
 body.site .org { position: relative; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-top: 5px; cursor: help; outline: none; } body.site .org.founder { background: var(--ok); } body.site .org.claude { background: var(--bad); }
-body.site .org[data-tip]:hover::after, body.site .org[data-tip]:focus::after { content: attr(data-tip); position: absolute; left: -4px; top: 16px; z-index: 20; width: 320px; max-width: 70vw; background: var(--navy); color: #fff; font: 400 12.5px/1.45 var(--body); padding: 9px 11px; border-radius: 8px; box-shadow: 0 6px 20px rgba(10, 18, 32, 0.25); white-space: normal; }
+body.site .org[data-tip]:hover::after, body.site .org[data-tip]:focus::after { content: attr(data-tip); position: absolute; left: -4px; top: 16px; z-index: 20; width: 320px; max-width: 70vw; background: var(--navy); color: #fff; font: 400 12.5px/1.45 var(--body); padding: 9px 11px; border-radius: 8px; box-shadow: 0 6px 20px rgba(21, 20, 20, 0.25); white-space: normal; }
 body.site .legend { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; } body.site .legend .org { margin: 0 4px 0 0; vertical-align: 0; }
 body.site .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 10px; }
 body.site .kpis .k { background: var(--panel); border-radius: 10px; padding: 12px 14px; } body.site .kpis .k b { display: block; font: 600 26px var(--body); color: var(--navy); } body.site .kpis .k span { font-size: 12.5px; color: var(--muted); }
