@@ -1,13 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap');
 /* Shared styles of the platform pages (the market matrix and the live demo keep their own styles and only take the nav).
    Design = the company site rubiqos.com (founder 2026-12-04: «чтобы выглядело как одно»). Values read from its CSS, .theme-light:
-   background #ede7e5, card #fff, primary / heading #151414, surface #e2d9d6, plate #f2edeb, muted text = primary at 60 %,
+   background #f8f6f5 (founder 2026-12-04: the site's #ede7e5 is too dark for the platform, a much lighter warm tone), card #fff, primary / heading #151414, surface #e2d9d6, plate #f2edeb, muted text = primary at 60 %,
    success #15803d, warning #a16207, destructive #c2410c, radius 4 px (controls) and 8 px (panels), body font Inter.
    Not taken: the heading serif of the site (Season Serif, a trial-licence file) and its label font (Server Mono); headings here are Inter.
    This :root is the ONE place of the palette: the pages (Fleet Manager, AI Butler, Robotic Fleet) read these variables. */
 :root {
   --navy: #151414; --ink: #151414; --accent: #151414; --panel: #e2d9d6; --sand: var(--panel); --plate: #f2edeb; --text: #2e2c2c; --muted: rgba(21, 20, 20, 0.6); --line: rgba(21, 20, 20, 0.16);
-  --bg: #ede7e5; --card: #ffffff; --navh: 48px; --display: "Inter", system-ui, "Segoe UI", sans-serif; --body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --bg: #f8f6f5; --card: #ffffff; --navh: 48px; --display: "Inter", system-ui, "Segoe UI", sans-serif; --body: "Inter", system-ui, "Segoe UI", sans-serif;
   --ok: #15803d; --warn: #a16207; --bad: #c2410c; --r: 4px; --rp: 8px;
 }
 * { box-sizing: border-box; }
@@ -15,7 +15,7 @@ html, body { margin: 0; }
 body { font-family: var(--body); color: var(--ink); background: var(--bg); line-height: 1.5; }
 body.site a { color: var(--ink); text-underline-offset: 2px; }
 /* --- site nav (also injected into the market matrix and the demo) */
-.sitenav { position: sticky; top: 0; z-index: 50; background: rgba(237, 231, 229, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.sitenav { position: sticky; top: 0; z-index: 50; background: rgba(248, 246, 245, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .sitenav .in { padding: 0 16px; height: 48px; display: flex; align-items: center; gap: 28px; }   /* logo, then the tabs right next to it (founder 2026-10-18) */
 .sitenav .brand { display: flex; align-items: center; color: var(--navy); text-decoration: none; white-space: nowrap; justify-self: start; }
 .sitenav nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
