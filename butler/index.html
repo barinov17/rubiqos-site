@@ -10,10 +10,10 @@
 <link rel="stylesheet" href="/site.css?v=20261204d">
 <!-- AI Butler tab (founder 2026-12-04): the guest app of the live demo on the left, the 2D map of the Fleet Manager with one geotag per
      guest-facing operator on the right, the operators' cards with their menus below.
-     Built by build_site.py butler_page(): GEO = positions (guest-map.json, fleet-platform PLACES, the GLB), OPN = operator names
-     (resort-glb/src/24-pins-operators.js). Venue names and menus come from guest_app_data.js (the one register of the guest offer).
-     ASSUMPTIONS, simulated, not operator data: every price, free count and system name on this page; the room, villa, residence,
-     sports and berth lines in EXTRA below (Claude 2026-12-04, not reviewed by a specialist). -->
+     Built by build_site.py butler_page(): positions = BUTLER_PINS there (one table for this map and for the map in the app),
+     OPN = operator names (resort-glb/src/24-pins-operators.js). Places and menus = guest_app_data.js of the demo + butler_offer.js
+     (places, items and prices this tab adds); the app on the left is a Butler copy of the demo app with the same additions.
+     ASSUMPTIONS, simulated, not operator data: every price, free count and system name (Claude 2026-12-04, not reviewed by a specialist). -->
 <style>
 :root{--text:#1f2328;--muted:#8a8f98;--line:#e6e8eb;--bg:#f6f7f8;--card:#fff;--acc:#0b6b5d;--accbg:#e6f3f0}
 *{box-sizing:border-box}
@@ -66,83 +66,72 @@ tr.fl td{animation:fl 1.2s}@keyframes fl{0%{background:#fff3c4}100%{background:t
 <div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/">Fleet Manager</a><a href="/robots/">Robotic Fleet</a><a href="/butler/" class="on">AI Butler</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary>More</summary><div><a href="/catalog/">Robot Coverage</a><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false});fetch('/nav.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(n){var s=document.querySelector('.sitenav'),on=s.querySelector('a.on'),p=on?on.getAttribute('href'):'',h=function(l){return l.map(function(x){return '<a href="'+x[0]+'"'+(x[0]===p?' class="on"':'')+'>'+x[1]+'</a>'}).join('')},a=h(n.items),b=h(n.more),e=s.querySelector('nav'),m=s.querySelector('details>div');if(e.innerHTML!==a)e.innerHTML=a;if(m.innerHTML!==b)m.innerHTML=b;s.querySelector('summary').className=n.more.some(function(x){return x[0]===p})?'on':''}).catch(function(){})</script>
 <div class="bw">
   <div class="left">
-    <iframe src="/demo/guest-app.html?embed=1" title="Guest app" loading="eager"></iframe>
-    <div class="cap">Guest app · the same build as in the live demo</div>
+    <iframe src="/butler/guest-app.html?embed=1&v=20261204e" title="Guest app" loading="eager"></iframe>
+    <div class="cap">Guest app · the same map, places, offer and prices as on the right</div>
   </div>
   <div class="right">
     <h1>AI Butler</h1>
     <p class="sub">One guest app for the whole resort. Every operator keeps its own system of record; the AI Butler queries each of them directly through its API and returns current rates, calendar and availability: rooms, treatments, tables, berths, courts, tickets and trips. The guest books across operators in one conversation and settles on one folio.</p>
     <div class="kp" id="kp"></div>
     <div class="map" id="map"><img src="/fleet-map.webp" alt="2D map of the resort"></div>
-    <p class="note">Geotags: every operator with a guest offer on the resort. Select a tag to open the operator.</p>
+    <p class="note">Geotags: every place of the guest app, numbered by its operator. The map in the app shows the same places at the same positions. Select a tag to open the operator.</p>
     <h2>Operators and their live offer</h2>
     <p class="note" style="margin:0">Illustrative data. Prices, time slots, free counts and system names are simulated; a deployment reads them from each operator's system.</p>
     <div class="cards" id="cards"></div>
   </div>
 </div>
-<script src="guest_app_data.js?v=20261204d"></script>
+<script src="guest_app_data.js?v=20261204e"></script>
+<script src="butler_offer.js?v=20261204e"></script>
 <script>
-const GEO={"place": {"arrivals": [-1084, 309], "marina": [-990, 201], "village": [-540, 104], "spa": [-848, -472], "garden": [-382, -490], "iconic": [-297, -257], "members": [15, -250], "hummingbird": [181, 300], "goodies": [235, 330], "beach": [120, -330]}, "site": {"Fleet Hub": [[-857, -56]], "Marina Village": [[-395, 165]], "Hill Hotel": [[-150, -95]], "Beach Hotel": [[205, -200]], "Longevity Clinic": [[359, -170]], "Villas": [[640, 215], [1150, -230]], "Branded Residences": [[655, -135]], "Spa": [[-846, -455]], "Event Hall": [[-382, -475]], "Rotunda": [[-297, -245]], "Beach Club": [[181, 300]], "Arrivals": [[-1047, 135]], "Apart Hotel": [[-776, 55]], "Dark Store": [[-524, 154]], "Guest dock": [[-1084, 309]], "Members Club": [[-31, -255]]}, "gym": [309, 24], "exc": [-464, 335]}, OPN={"infra": "Infrastructure manager", "waste": "Waste management manager", "stores": "Warehouses and laundry manager", "staffacc": "Staff accommodation manager", "fleet": "Fleet manager", "hotels": "Hotels manager", "marina": "Marina manager", "village": "Marina Village manager", "spa": "Spa manager", "restaurant": "Restaurant manager", "events": "Events manager", "beachclub": "Beach Club manager", "sport": "Sports club manager", "villas": "Villas manager", "residences": "Residences manager", "excursions": "Excursions manager"};
-/* Simulated lines for the operators that have no menu in guest_app_data.js (ASSUMPTION, see the head comment). p = price in USD. */
-const X=(n,d,note,p,unit,free,slot)=>({n,d,note,p,unit,free,slot});
-const EXTRA={
-  hotels:[{name:'Rooms',items:[X('Beach Hotel · Sea view room','2 guests','breakfast at the Beach Club',720,'night',6,'Tonight'),X('Beach Hotel · Garden room','2 guests','',560,'night',11,'Tonight'),
-    X('Hill Hotel · Marina view room','2 guests','',610,'night',4,'Tonight'),X('Hill Hotel · Suite','4 guests','',1150,'night',2,'Tomorrow')]},
-    {name:'In stay',items:[X('In-room dining','25 min','delivered by robot',0,'menu',null,'Now'),X('Late check-out','until 15:00','',90,'stay',5,'Tomorrow')]}],
-  villas:[{name:'Villas',items:[X('Villa · 2 bedrooms','4 guests','private pool',2400,'night',3,'Tonight'),X('Villa · 4 bedrooms','8 guests','private pool, butler',4800,'night',1,'Fri'),
-    X('Villa breakfast','in villa','',45,'guest',null,'Tomorrow 08:00')]}],
-  residences:[{name:'Rental pool',items:[X('Residence · 1 bedroom','2 guests','BR1',890,'night',5,'Tonight'),X('Residence · 2 bedrooms','4 guests','BR2',1380,'night',2,'Tonight')]},
-    {name:'Concierge',items:[X('Grocery pre-stock','before arrival','',60,'order',null,'Tomorrow')]}],
-  sport:[{name:'Courts & gym',items:[X('Tennis court','60 min','3 courts',40,'court',2,'Today 16:00'),X('Pickleball court','60 min','',25,'court',1,'Today 17:00'),X('Gym session','open 6:00 – 22:00','40 places',0,'included',14,'Now')]},
-    {name:'Classes',items:[X('Tennis clinic','90 min','coach, up to 4',85,'guest',3,'Tomorrow 09:00'),X('Personal training','60 min','',110,'session',2,'Today 18:00')]}],
-  marina:[{name:'Berths',items:[X('Visitor berth · up to 24 m','per night','shore power, water',310,'night',7,'Tonight'),X('Visitor berth · 24 – 45 m','per night','',780,'night',2,'Tonight')]}],
-};
-/* Operators with a guest offer. id = OPERATORS id of the demo (name from OPN). places = ids of PLACES / MENUS in guest_app_data.js.
-   sys, reads, range = ASSUMPTIONS (system category, what the Butler reads, simulated price range in USD and its unit). */
+const GEO={"arrivals": {"pts": [[-1084, 309]], "side": "r"}, "marina": {"pts": [[-464, 335]], "side": "r"}, "village": {"pts": [[-395, 165]], "side": "r"}, "spa": {"pts": [[-848, -472]], "side": "r"}, "garden": {"pts": [[-382, -490]], "side": "r"}, "iconic": {"pts": [[-297, -257]], "side": "l"}, "members": {"pts": [[15, -250]], "side": "l"}, "beach": {"pts": [[120, -330]], "side": "r"}, "beachhotel": {"pts": [[205, -200]], "side": "r"}, "hillhotel": {"pts": [[-150, -95]], "side": "l"}, "hummingbird": {"pts": [[181, 300]], "side": "l"}, "goodies": {"pts": [[235, 330]], "side": "r"}, "sport": {"pts": [[309, 24]], "side": "r"}, "residences": {"pts": [[655, -135]], "side": "r"}, "villas": {"pts": [[640, 215], [1150, -230]], "side": "r"}}, OPN={"infra": "Infrastructure manager", "waste": "Waste management manager", "stores": "Warehouses and laundry manager", "staffacc": "Staff accommodation manager", "fleet": "Fleet manager", "hotels": "Hotels manager", "marina": "Marina manager", "village": "Marina Village manager", "spa": "Spa manager", "restaurant": "Restaurant manager", "events": "Events manager", "beachclub": "Beach Club manager", "sport": "Sports club manager", "villas": "Villas manager", "residences": "Residences manager", "excursions": "Excursions manager"};
+/* The same call as in the Butler copy of the guest app: adds the places, menus and prices of butler_offer.js to PLACES / MENUS. */
+BUTLER_OFFER.apply(PLACES,MENUS,IMG,P,false);
+const OWNER=BUTLER_OFFER.OWNER, hash=BUTLER_OFFER.hash;
+/* Operators with a guest offer. id = OPERATORS id of the demo (name from OPN). Their places and menus come from PLACES / MENUS by
+   OWNER; nothing is listed here. sys, reads, unit = ASSUMPTIONS (system category, what the Butler reads, the word of the free count). */
 const OPS=[
-  {id:'hotels',sys:'Property management system (PMS)',reads:'rates · room inventory · stay calendar',pins:[['Beach Hotel','site'],['Hill Hotel','site']],places:[]},
-  {id:'villas',sys:'Property management system (PMS)',reads:'rates · villa calendar · butler roster',pins:[['Villas','site']],places:[]},
-  {id:'residences',sys:'Rental pool management system',reads:'owner calendar · rates · availability',pins:[['Branded Residences','site']],places:[]},
-  {id:'restaurant',sys:'Table management + POS',reads:'tables · menu prices · covers',pins:[['iconic','place']],places:['iconic'],range:[45,140,'guest'],unit:'tables'},
-  {id:'beachclub',sys:'Table management + POS · membership CRM',reads:'tables · sunbeds · kiosk stock · access',pins:[['hummingbird','place'],['members','place']],places:['hummingbird','goodies','members','beach'],range:[20,95,'guest'],unit:'places'},
-  {id:'spa',sys:'Spa and wellness booking system',reads:'treatment prices · therapist calendar · rooms',pins:[['spa','place']],places:['spa'],range:[90,280,'guest'],unit:'slots'},
-  {id:'sport',sys:'Court and class booking system',reads:'court calendar · class places · coaches',pins:[['GYM & Sports','gym']],places:[]},
-  {id:'events',sys:'Event ticketing system',reads:'programme · ticket prices · seats',pins:[['garden','place']],places:['garden'],range:[0,60,'ticket'],unit:'seats'},
-  {id:'village',sys:'Tenant POS + reservation systems',reads:'tables · opening hours · service slots',pins:[['Marina Village','site']],places:['village'],range:[30,110,'guest'],unit:'places'},
-  {id:'marina',sys:'Marina management system',reads:'berth plan · tariffs · shuttle timetable',pins:[['marina','place'],['arrivals','place']],places:['arrivals']},
-  {id:'excursions',sys:'Tour and activity booking system',reads:'departures · seats · prices · weather hold',pins:[['Excursion dock','exc']],places:['marina'],range:[120,420,'guest'],unit:'seats'},
+  {id:'hotels',sys:'Property management system (PMS)',reads:'rates · room inventory · stay calendar',unit:'free'},
+  {id:'villas',sys:'Property management system (PMS)',reads:'rates · villa calendar · butler roster',unit:'free'},
+  {id:'residences',sys:'Rental pool management system',reads:'owner calendar · rates · availability',unit:'free'},
+  {id:'restaurant',sys:'Table management + POS',reads:'tables · menu prices · covers',unit:'tables'},
+  {id:'beachclub',sys:'Table management + POS · membership CRM',reads:'tables · sunbeds · kiosk stock · access',unit:'places'},
+  {id:'spa',sys:'Spa and wellness booking system',reads:'treatment prices · therapist calendar · rooms',unit:'slots'},
+  {id:'sport',sys:'Court and class booking system',reads:'court calendar · class places · coaches',unit:'left'},
+  {id:'events',sys:'Event ticketing system',reads:'programme · ticket prices · seats',unit:'seats'},
+  {id:'village',sys:'Tenant POS + reservation systems',reads:'tables · opening hours · service slots',unit:'places'},
+  {id:'marina',sys:'Marina management system',reads:'berth plan · tariffs · shuttle timetable',unit:'left'},
+  {id:'excursions',sys:'Tour and activity booking system',reads:'departures · seats · prices · weather hold',unit:'seats'},
 ];
+for(const p in PLACES)if(!OWNER[p]||!GEO[p]||!OPS.some(o=>o.id===OWNER[p]))throw new Error('AI Butler: place without operator or position: '+p);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const X0=-1402,X1=1409,Z0=-738,Z1=544;                                   // world frame of fleet-map.webp (2 px per metre, north up)
 const pos=(x,z)=>[(x-X0)/(X1-X0)*100,(z-Z0)/(Z1-Z0)*100];
-const pinList=o=>o.pins.flatMap(([k,t])=>t==='place'?[[PLACES[k].name,GEO.place[k]]]:t==='site'?GEO.site[k].map(p=>[k,p]):[[k,GEO[t]]]);
+const owned=o=>Object.keys(PLACES).filter(p=>OWNER[p]===o.id);              // the operator's places = its pins on the map
 const title=o=>OPN[o.id].replace(/ manager$/,'');
 const rows=[];                                                            // every bookable line, for the simulated refresh
-function line(o,it,key){
-  let price,slot,free,kind='';
-  if(it.p!==undefined){price=it.p?`$${it.p.toLocaleString('en-US')} <small>per ${it.unit}</small>`:(it.unit==='menu'?'Menu prices':'Included');slot=it.slot;free=it.free}
-  else if(it.info){price='Included';slot=it.d;free=null;kind='inf'}
-  else{const h=hash(key),[lo,hi,u]=o.range||[20,90,'guest'];const v=lo+(h%(Math.floor((hi-lo)/5)+1))*5;
-    price=v?`$${v} <small>per ${u}</small>`:'Included';slot=it.slots?'Today '+it.slots[h%it.slots.length]:(/\d\d:\d\d/.test(it.note||'')?'Today '+(it.note.match(/\d\d:\d\d/)[0]):'Today');free=1+(h>>>8)%9}
-  const r={o,it,free,unit:o.unit||(it.unit==='night'?'free':'left'),id:'r'+rows.length,kind};
-  if(free!==null&&free!==undefined)rows.push(r);
+/* One offer line. key = place|group|item, the same key as in the guest app, so the price is the same in both. */
+function line(o,p,gi,ii){
+  const it=MENUS[p][gi].items[ii],h=hash(p+'|'+gi+'|'+ii);let price='Included',slot=it.d,free=null,kind='inf';
+  if(it.p!==undefined)price=it.p?`$${it.p.toLocaleString('en-US')} <small>per ${it.unit}</small>`:(it.unit==='menu'?'Menu prices':'Included');
+  if(!it.info){const ev=it.ev&&EVENTS.find(e=>e.id===it.ev);slot='Today '+(ev?ev.time:(it.slots||BUTLER_OFFER.SLOTS)[0]);free=1+(h>>>8)%9;kind=''}
+  const r={o,it,free,unit:o.unit,id:'r'+rows.length,kind};
+  if(free!==null)rows.push(r);
   return `<tr id="${r.id}"><td>${esc(it.n)}<small>${esc([it.d,it.note].filter(Boolean).join(' · '))}</small></td><td class="p">${price}</td><td class="s">${esc(slot)}</td><td class="a">${av(r)}</td></tr>`;
 }
 function av(r){if(r.kind==='inf'||r.free===null||r.free===undefined)return '<span class="av inf">Open</span>';
   if(r.free<=0)return '<span class="av no">Waitlist</span>';const u=r.unit==='free'?'free':r.unit==='left'?'left':r.unit+' left';
   return `<span class="av${r.free<=2?' low':''}">${r.free} ${u}</span>`}
 function render(){
-  const map=document.getElementById('map');let nPins=0,nLines=0;
-  OPS.forEach((o,i)=>{pinList(o).forEach(([name,[x,z]])=>{const [l,t]=pos(x,z);nPins++;
-    map.insertAdjacentHTML('beforeend',`<div class="pin anch${l>78?' l':''}" data-op="${o.id}" style="left:${l.toFixed(2)}%;top:${t.toFixed(2)}%" title="${esc(title(o))} · ${esc(o.sys)}"><i>${i+1}</i><span>${esc(name)}</span></div>`)})});
+  const map=document.getElementById('map');let nLines=0;
+  OPS.forEach((o,i)=>owned(o).forEach(p=>GEO[p].pts.forEach(([x,z])=>{const [l,t]=pos(x,z);
+    map.insertAdjacentHTML('beforeend',`<div class="pin anch${GEO[p].side==='l'||l>78?' l':''}" data-op="${o.id}" data-place="${p}" style="left:${l.toFixed(2)}%;top:${t.toFixed(2)}%" title="${esc(title(o))} · ${esc(o.sys)}"><i>${i+1}</i><span>${esc(PLACES[p].name)}</span></div>`)})));
   document.getElementById('cards').innerHTML=OPS.map((o,i)=>{
-    const groups=[...(EXTRA[o.id]||[]),...o.places.flatMap(p=>(MENUS[p]||[]).map(g=>({...g,name:o.places.length>1?PLACES[p].name+' · '+g.name:g.name,pid:p})))];
-    const venues=[...new Set(pinList(o).map(p=>p[0]))].join(' · ');
-    const body=groups.map((g,gi)=>`<div class="grp">${esc(g.name)}</div><table>${g.items.map((it,ii)=>{nLines++;return line(o,it,o.id+'|'+(g.pid||'x')+'|'+gi+'|'+ii)}).join('')}</table>`).join('');
-    return `<div class="card" id="op-${o.id}" data-op="${o.id}"><div class="ch"><i>${i+1}</i><div><b>${esc(title(o))}</b><small>${esc(venues)}</small></div></div>
+    const groups=Object.keys(MENUS).flatMap(p=>MENUS[p].map((g,gi)=>({g,gi,p})).filter(x=>(x.g.op||OWNER[x.p])===o.id));
+    const many=new Set(groups.map(x=>x.p)).size>1;
+    const body=groups.map(({g,gi,p})=>`<div class="grp">${esc(many?PLACES[p].name+' · '+g.name:g.name)}</div><table>${g.items.map((it,ii)=>{nLines++;return line(o,p,gi,ii)}).join('')}</table>`).join('');
+    return `<div class="card" id="op-${o.id}" data-op="${o.id}"><div class="ch"><i>${i+1}</i><div><b>${esc(title(o))}</b><small>${esc(owned(o).map(p=>PLACES[p].name).join(' · '))}</small></div></div>
       <div class="sys"><span class="dot"></span><span><b>${esc(o.sys)}</b> · ${esc(o.reads)}</span><em data-t="${Date.now()-((hash(o.id)%9)+1)*1000}">read 0 s ago</em></div>${body}</div>`}).join('');
-  document.getElementById('kp').innerHTML=[[OPS.length,'operators connected'],[nPins,'venues on the map'],[nLines,'live offer lines'],['1','guest app · one folio']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  document.getElementById('kp').innerHTML=[[OPS.length,'operators connected'],[Object.keys(PLACES).length,'places in the guest app'],[nLines,'live offer lines'],['1','guest app · one folio']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
 }
 render();
 const mark=(id,on)=>document.querySelectorAll(`[data-op="${id}"]`).forEach(e=>e.classList.toggle('on',on));
