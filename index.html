@@ -89,11 +89,12 @@ tr.click:hover td{background:#fafbfb}
 #map2d .utip div{display:flex;gap:8px}
 #map2d .utip label{flex:none;width:50px;color:#8a8f98}
 .tm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,1.35fr);gap:16px;align-items:start;min-height:700px}   /* minmax(0,…): a card in flight must not widen its column */
-.tm .colh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;height:42px;overflow:hidden}
+.tm .colh{display:flex;gap:10px;align-items:center;margin-bottom:6px;height:24px}
 .tm .colh>b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--text);color:#fff;font-size:12px;font-weight:500;display:grid;place-items:center}
 .tm .colh>div{min-width:0}
 .tm .ct{font-weight:500;font-size:15px}
-.tm .cc{color:var(--muted);font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .cc{color:var(--muted);font-size:12px;line-height:16px;height:80px;overflow:hidden;margin-bottom:10px}   /* fixed height: 3-5 lines, the columns below start on one line */
+.tm .n b+b{margin-left:0;background:var(--green-bg);color:var(--green-d)}
 .tm .src,.tm .lane,.tm .rb{box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:8px;transition:border-color .3s,box-shadow .3s}
 .tm .src.on{border-color:var(--green);box-shadow:0 0 0 3px var(--green-bg)}
 .tm .n{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px;white-space:nowrap}
@@ -715,14 +716,14 @@ const ORCH=MISSIONS.filter(m=>m.st==='In progress'||/^Battery/.test(m.site)).map
 const TM={gen:0,paused:false};
 function vTasks(){
   const n=ORCH.filter(t=>inDom(dom(t.robot))).length;
-  const h=(i,t,c)=>`<div class="colh"><b>${i}</b><div><div class="ct">${t}</div><div class="cc">${c}</div></div></div>`;
+  const h=(i,t,c)=>`<div class="colh"><b>${i}</b><div class="ct">${t}</div></div><div class="cc">${c}</div>`;
   return `<div class="rh" style="justify-content:space-between"><h1>Task Manager</h1><button class="btn pri" data-a="tmpause" style="min-width:76px">Pause</button></div>
   <div class="sub">${scope()} · ${n} tasks · the same tasks that the robots run on the Fleet map</div>
   <div class="tm">
-   <div>${h(1,'Sources','The operator’s systems raise tasks')}<div id="tm-src">${SOURCES.map(s=>`<div class="src" data-s="${s.id}"><div class="n">${s.n}<b>0</b></div><div class="d">${s.does}</div></div>`).join('')}</div></div>
-   <div>${h(2,'Task feed','One queue · each task is read and sorted')}<div class="pool" id="tm-feed"></div></div>
-   <div>${h(3,'Domains','The domain selects the unit')}<div id="tm-dom">${DOMAIN_REGISTER.filter(d=>inDom(d.id)).map(d=>`<div class="lane" data-d="${d.id}" style="--c:${d.color}"><div class="n"><i></i>${d.name}<b>0</b></div><div class="slot"></div></div>`).join('')}</div></div>
-   <div>${h(4,'Robots','The task goes into the unit · click to open it on the map')}<div id="tm-rob"></div></div>
+   <div>${h(1,'Sources','A task starts here. A property system, an operator or a guest raises it. Counters: tasks raised and tasks closed.')}<div id="tm-src">${SOURCES.map(s=>`<div class="src" data-s="${s.id}"><div class="n">${s.n}<b>0</b><b>✓ 0</b></div><div class="d">${s.does}</div></div>`).join('')}</div></div>
+   <div>${h(2,'Task pool','All tasks enter one pool. The platform reads each task, completes missing data and routes it to one domain.')}<div class="pool" id="tm-feed"></div></div>
+   <div>${h(3,'Domains','The domain analyses the task in depth and assigns one unit. Criteria: schedule, location, battery level, payload.')}<div id="tm-dom">${DOMAIN_REGISTER.filter(d=>inDom(d.id)).map(d=>`<div class="lane" data-d="${d.id}" style="--c:${d.color}"><div class="n"><i></i>${d.name}<b>0</b></div><div class="slot"></div></div>`).join('')}</div></div>
+   <div>${h(4,'Robots','The task becomes a mission. The unit goes into mission mode and executes it. Then it reports completion to the source.')}<div id="tm-rob"></div></div>
   </div>`;
 }
 function mountTasks(){
@@ -761,7 +762,8 @@ function mountTasks(){
     await wait(800); flip(()=>rb.querySelector('.slot').appendChild(el)); st(t.id+' · '+TASKT[m.task]); rs('Task received');                     // the task goes into the unit
     await wait(1000); rs('In progress'); rb.classList.add('run'); el.querySelector('u').animate([{width:'0'},{width:'100%'}],{duration:4200,fill:'forwards'});
     await wait(4200); el.classList.add('done'); rb.classList.remove('run'); rb.classList.add('ok'); rs('Done');
-    await wait(1400); rb.classList.add('out'); const hh=rb.offsetHeight+'px', k={opacity:0,transform:'translateX(28px)'};
+    await wait(700); st('Reported to '+src.n); s.classList.add('on'); {const c=s.querySelector('.n b+b'); c.textContent='✓ '+(+c.textContent.slice(2)+1);} setTimeout(()=>s.classList.remove('on'),900);   // the unit reports completion to the source
+    await wait(1300); rb.classList.add('out'); const hh=rb.offsetHeight+'px', k={opacity:0,transform:'translateX(28px)'};
     rb.animate([{opacity:1,height:hh},{...k,height:hh,marginBottom:'8px',paddingTop:'7px',paddingBottom:'7px',offset:.5},{...k,height:0,marginBottom:0,paddingTop:0,paddingBottom:0}],{duration:800,easing:EASE}).onfinish=()=>rb.remove();
   }
   (async()=>{const gap=Math.max(1500,Math.ceil(16000/list.length)); for(let i=0;;i=(i+1)%list.length){run(list[i]); await wait(gap);}})();   // a continuous stream; a unit is free again before its next task
