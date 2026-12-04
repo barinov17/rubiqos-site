@@ -141,6 +141,22 @@ tr.click:hover td{background:#f7f4f3}
 .mod label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
 .mod b{font-weight:500;font-size:16px}
 .mod .bar{margin-top:8px;background:#e2d9d6}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:18px}
+.dash .card{padding:16px 20px}
+.dash .wide{grid-column:1/-1}
+.dash label{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#555}
+.dash .big{font-size:30px;font-weight:500;line-height:1.2;margin:8px 0 12px}
+.dash .big small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.seg{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;margin-bottom:12px}
+.leg{list-style:none;margin:0;padding:0;font-size:13px}
+.leg li{display:flex;align-items:center;gap:8px;padding:3px 0}
+.leg .dot{margin:0}
+.leg b{margin-left:auto;font-weight:500}
+.leg em{font-style:normal;font-weight:500}
+.leg.al li.click{cursor:pointer}
+.drows{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px 32px;margin-top:12px}
+.drow{display:grid;grid-template-columns:150px 1fr 56px;align-items:center;gap:12px;font-size:13px}
+.drow b{font-weight:500;text-align:right;white-space:nowrap}
 .kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
 .charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .chart{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
@@ -609,10 +625,35 @@ function robotTable(){
   <td style="max-width:420px">${r.st==='active'?r.task:`<span class="muted">${r.task}</span>`}</td>
   <td>${r.dock}</td><td>${r.bat}%</td><td>${stHtml(r)}</td></tr>`}).join('')}</table></div>`;
 }
+/* Dashboard of the Fleet page: between the map and the robot table. Every number is counted from ROBOTS, MISSIONS and ALERTS of the
+   map snapshot for the selected domain; nothing is typed in here. */
+function dash(){
+  const rs=robots(),n=rs.length,cnt=k=>rs.filter(r=>r.st===k).length,pc=x=>n?Math.round(100*x/n):0;
+  const al=ALERTS.filter(a=>inDom(dom(byId(a.robot)))),ms=MISSIONS.filter(m=>inDom(dom(byId(m.robot))));
+  const seg=l=>`<div class="seg">${l.filter(x=>x[0]).map(x=>`<i style="flex:${x[0]};background:${x[1]}" title="${x[2]} · ${x[0]}"></i>`).join('')}</div>`;
+  const leg=l=>`<ul class="leg">${l.map(x=>`<li><i class="dot" style="background:${x[1]}"></i>${x[2]}<b>${x[0]}</b></li>`).join('')}</ul>`;
+  const st=Object.keys(ST).map(k=>[cnt(k),ST[k][0],ST[k][1]||'Working']);
+  const avg=n?Math.round(rs.reduce((s,r)=>s+r.bat,0)/n):0;
+  const bat=[[rs.filter(r=>r.bat<30).length,'var(--red)','Below 30%'],[rs.filter(r=>r.bat>=30&&r.bat<75).length,'var(--orange)','30–74%'],[rs.filter(r=>r.bat>=75).length,'var(--green)','75% and more']];
+  const types=Object.keys(TASKT).map(t=>[ms.filter(m=>m.type===t).length,TASKT[t]]).filter(x=>x[0]);
+  const cov=ms.filter(m=>m.prog!=null),covAvg=cov.length?Math.round(cov.reduce((s,m)=>s+m.prog,0)/cov.length):null;
+  const row=(name,l,c)=>{const w=l.filter(r=>r.st==='active'||r.st==='returning').length;return `<div class="drow"><span>${name}</span>${bar(l.length?100*w/l.length:0,c)}<b>${w} / ${l.length}</b></div>`;};
+  const split=allOn()?DOMAIN_REGISTER.map(d=>row(domPill(d.id),rs.filter(r=>dom(r)===d.id),d.color))
+    :Object.keys(MODELS).filter(k=>MODELS[k].d===S.dom).map(k=>row(MODELS[k].n,rs.filter(r=>r.m===k),col(S.dom)));
+  return `<div class="dash">
+   <div class="card"><label>Fleet status</label><div class="big">${n}<small>robots · ${pc(cnt('active')+cnt('returning'))}% on a mission</small></div>${seg(st)}${leg(st)}</div>
+   <div class="card"><label>Open alerts</label><div class="big"${al.length?' style="color:var(--red)"':''}>${al.length}<small>${al.length?'need a decision or a charge':'no open alerts'}</small></div>
+     <ul class="leg al">${al.slice(0,3).map(a=>`<li class="click" data-a="robot" data-v="${a.robot}"><i class="dot" style="background:${a.sev}"></i><span><em>${a.robot}</em> · ${a.x}</span></li>`).join('')}${al.length>3?`<li class="muted">and ${al.length-3} more in Alerts</li>`:''}</ul></div>
+   <div class="card"><label>Missions in progress</label><div class="big">${ms.length}<small>${covAvg!=null?`area coverage ${covAvg}% done on average`:'of the map snapshot'}</small></div>
+     <ul class="leg">${types.map(x=>`<li>${x[1]}<b>${x[0]}</b></li>`).join('')}</ul></div>
+   <div class="card"><label>Battery</label><div class="big">${avg}%<small>average charge · ${cnt('charging')} at a charger</small></div>${seg(bat)}${leg(bat)}</div>
+   <div class="card wide"><label>${allOn()?'Units on a mission by domain':'Units on a mission by robot type'}</label><div class="drows">${split.join('')}</div></div>
+  </div>`;
+}
 function vFleet(){
   const rs=robots(),n=k=>rs.filter(r=>r.st===k).length;
   return `<h1>Fleet</h1><div class="sub">${scope()} · ${rs.length} robots ·${n('active')} working · ${n('returning')} returning · ${n('charging')} charging · ${n('waiting')} waiting</div>
-  <div class="mapbox" style="margin-bottom:18px"></div>${robotTable()}`;
+  <div class="mapbox" style="margin-bottom:18px"></div>${dash()}${robotTable()}`;
 }
 function taskPanel(r){
   const m=model(r),s=SITES[r.site],p=r.prog||0,parts=r.task.split(' · ');
