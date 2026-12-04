@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/site.css?v=20261204a">
+<link rel="stylesheet" href="/site.css?v=20261204b">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RubiqOS · Fleet Manager</title>
@@ -85,7 +85,35 @@ tr.click:hover td{background:#fafbfb}
 #map2d .u{cursor:pointer}
 #map2d .utip{position:absolute;left:0;top:0;z-index:3;max-width:250px;padding:8px 11px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(20,30,50,.16);font-size:12px;line-height:1.4;color:#333;pointer-events:none}
 #map2d .utip b{display:block;font-size:13px;font-weight:600;color:#111}
-#map2d .utip span{display:block;color:#6b7480;margin-bottom:3px}
+#map2d .utip b{margin-bottom:3px}
+#map2d .utip div{display:flex;gap:8px}
+#map2d .utip label{flex:none;width:50px;color:#8a8f98}
+.tm{display:grid;grid-template-columns:1fr 1.2fr 1.1fr 1.2fr;gap:16px;align-items:start}
+.tm .colh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;min-height:44px}
+.tm .colh>b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--text);color:#fff;font-size:12px;font-weight:500;display:grid;place-items:center}
+.tm .ct{font-weight:500;font-size:15px}
+.tm .cc{color:var(--muted);font-size:12px;line-height:1.35}
+.tm .src,.tm .lane{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;transition:border-color .3s,box-shadow .3s}
+.tm .src.on{border-color:var(--green);box-shadow:0 0 0 3px var(--green-bg)}
+.tm .n{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px}
+.tm .n b{margin-left:auto;font-weight:500;font-size:11.5px;padding:0 7px;border-radius:9px;background:#f0f1f3;color:#6b7480}
+.tm .n i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.tm .src .d{color:var(--muted);font-size:12px}
+.tm .lane{border-left:4px solid var(--c)}
+.tm .pool{min-height:300px;border:1.5px dashed #d5d9de;border-radius:10px;padding:8px 8px 0}
+.tk{position:relative;background:#fff;border:1px solid var(--line);border-left:4px solid #c9ced4;border-radius:8px;padding:7px 10px;margin:8px 0;font-size:12px;line-height:1.4;box-shadow:0 1px 3px rgba(20,30,50,.08);transition:border-color .4s}
+.tm .pool .tk{margin:0 0 8px}
+.tk.fly{z-index:5;box-shadow:0 6px 18px rgba(20,30,50,.2)}
+.tk .h{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted)}
+.tk .h strong{display:inline-flex;align-items:center;font-weight:600;font-size:12.5px;color:var(--text)}
+.tk .h em{margin-left:auto;font-style:normal;font-weight:500}
+.tk .t{font-weight:500;font-size:12.5px;color:var(--text);margin:1px 0}
+.tk .s{color:var(--muted);font-size:11.5px}
+.tk.scan{background:linear-gradient(90deg,#fff 0,#e8eef5 50%,#fff 100%);background-size:200% 100%;animation:tmscan 1.1s linear infinite}
+.tk.click{cursor:pointer}
+.tk.click:hover{border-color:#b9bfc7}
+@keyframes tmscan{from{background-position:200% 0}to{background-position:0 0}}
+@media(max-width:900px){.tm{grid-template-columns:1fr 1fr}}
 .cmd{display:flex;gap:10px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:#f6f7f8;border-radius:6px;padding:11px 16px;font:inherit;font-size:13px;color:#555;cursor:pointer}
 .btn.pri{background:#fff;color:var(--text);font-weight:500;border-color:#cfd2d6}
@@ -121,7 +149,7 @@ tr.click:hover td{background:#fafbfb}
 </style>
 <style>.app{min-height:calc(100vh - 48px)}</style>
 </head>
-<body><div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/" class="on">Fleet Manager</a><a href="/robots/">Robotic Fleet</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary>More</summary><div><a href="/catalog/">Robot Coverage</a><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false})</script>
+<body><div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/" class="on">Fleet Manager</a><a href="/tasks/">Task Manager</a><a href="/robots/">Robotic Fleet</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary>More</summary><div><a href="/catalog/">Robot Coverage</a><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false})</script>
 <div class="app">
   <nav class="rail" id="rail"></nav>
   <main>
@@ -129,7 +157,7 @@ tr.click:hover td{background:#fafbfb}
     <div id="view"></div>
   </main>
 </div>
-<script src="/domains.js?v=20261204a"></script>
+<script src="/domains.js?v=20261204b"></script>
 <script>
 /* ---------- registers ---------- */
 /* Source: the live demo (prototype/resort-glb). The map is 2D (2026-12-03; it was the 3D demo in a frame, ~11 MB): fleet-map.webp = one top-down render of the demo
@@ -367,6 +395,7 @@ const inDom=d=>S.dom==='all'||S.dom===d;
 const allOn=()=>S.dom==='all';
 const robots=()=>ROBOTS.filter(r=>inDom(dom(r)));
 const byId=id=>ROBOTS.find(r=>r.id===id);
+const mission=r=>{const t=r.task.replace(/^(?:Pod|(?:Robot mower|Beach cleaner|Path sweeper|Hull cleaner|Patrol drone|Floor cleaner|Pool cleaner|Surface cleaner) \d+) · /,''); return t[0].toUpperCase()+t.slice(1);};   // the task text without the unit's own name
 const cap=d=>ROBOTS.filter(r=>r.dock===d.n).length, occ=d=>ROBOTS.filter(r=>r.dock===d.n&&(r.st==='charging'||r.st==='waiting')).length;
 const stLabel=r=>r.st==='active'?model(r).verb:ST[r.st][1];
 const stHtml=r=>`<span class="st"><i class="dot" style="background:${ST[r.st][0]}"></i>${stLabel(r)}</span>`;
@@ -375,6 +404,7 @@ const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;${c?`background:${c}`:'
 const pts=a=>a.map(p=>p.join(',')).join(' ');
 const ICON={
   fleet:'<rect x="4" y="9" width="16" height="10" rx="2"/><path d="M12 9V5M8 5h8M9 14h.01M15 14h.01"/>',
+  tasks:'<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="3" y="15" width="6" height="5" rx="1"/><rect x="15" y="9.500" width="6" height="5" rx="1"/><path d="M9 6.500h3v11H9M12 12h3"/>',
   missions:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h6"/>',
   sites:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
   alerts:'<path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"/><path d="M12 8v5M12 16h.01"/>',
@@ -517,7 +547,7 @@ function overlay(){
   for(const d of DOCKS) if(d.w&&show(d.d)) shapes.push({k:'dot',p:d.w,c:'#555',r:4,w:1.6});
   if((sel&&sel.id==='Drone1')||(!sel&&S.dom===dom(byId('Drone1')))) shapes.push({k:'dot',p:SHARK,c:'#d9483b',r:15,w:2,label:'Object in the water'});
   for(const r of ROBOTS){ if(sel? r.id!==sel.id : !inDom(dom(r))) continue;
-    units.push({id:r.id,x:r.w[0],z:r.w[1],c:HEX[dom(r)],sel:!!sel,label:!!sel||!all,dim:!sel&&r.st!=='active',tip:sel?'':`<b>${r.id}</b><span>${model(r).n} · ${DOMAIN_REGISTER.find(d=>d.id===dom(r)).name}</span>${r.task}`});}
+    units.push({id:r.id,x:r.w[0],z:r.w[1],c:HEX[dom(r)],sel:!!sel,label:!!sel||!all,dim:!sel&&r.st!=='active',tip:sel?'':`<b>${r.id}</b><div><label>Type</label>${model(r).n}</div><div><label>Domain</label>${DOMAINS[dom(r)]}</div><div><label>Mission</label>${mission(r)}</div>`});}
   return {shapes,units,focus:sel?sel.id:null};
 }
 function mountMap(){
@@ -541,7 +571,7 @@ function chart(t,min,max,kind,c,seed){
 
 /* ---------- views ---------- */
 function shell(){
-  const nav=[['fleet','Fleet'],['missions','Missions'],['sites','Sites'],['alerts','Alerts'],['admin','Administration']];
+  const nav=[['fleet','Fleet'],['tasks','Task Manager'],['missions','Missions'],['sites','Sites'],['alerts','Alerts'],['admin','Administration']];
   document.getElementById('rail').innerHTML=nav.map(([k,t])=>`<button title="${t}" data-a="page" data-v="${k}" class="${S.page===k||(k==='fleet'&&S.page==='robot')?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${k==='alerts'?'<span class="badge">'+ALERTS.filter(a=>inDom(dom(byId(a.robot)))).length+'</span>':''}</button>`).join('');
   const cnt=d=>ROBOTS.filter(r=>d==='all'||dom(r)===d).length;
   document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="all ${allOn()?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${inDom(d)}" class="${inDom(d)?'on':''}" style="--c:${col(d)}"><i></i>${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
@@ -641,14 +671,79 @@ function vAdmin(){
   else b=`<div class="toolbar"><button class="btn green">+ Add user</button></div><div class="card"><table><tr><th>Name</th><th>Role</th><th>Domain access</th></tr>${USERS.map(u=>`<tr><td>${u.n}</td><td>${u.role}</td><td>${u.dom==='all'?'All domains':u.dom.map(d=>DOMAINS[d]).join(' · ')}</td></tr>`).join('')}</table></div>`;
   return `<h1>Administration</h1><div class="sub">${scope()}</div><div class="tabs">${tabs.map(([k,t])=>k[0]==='x'?`<button class="off">${t}</button>`:`<button data-a="admin" data-v="${k}" class="${S.admin===k?'on':''}">${t}</button>`).join('')}</div>${b}`;
 }
+/* ---------- Task Manager: concept prototype of task orchestration (founder 2026-12-04) ----------
+   Four columns: source → one task feed → domain → robot. The tasks are the tasks of the map snapshot (MISSIONS): each card ends on the robot
+   that runs this task on the Fleet map. SOURCES = the operator's systems that raise tasks (assumed list, not a register yet).
+   Kind: Scheduled (a plan or a timetable), On demand (a guest or a staff order), Event (a sensor, a camera, the battery rule).
+   Not here yet: the day calendar of each robot. */
+const SOURCES=[
+  {id:'guest',n:'Guest app',does:'Ride calls and orders'},
+  {id:'pms',n:'Hotel system',does:'Housekeeping, linen, room orders'},
+  {id:'wms',n:'Warehouse system',does:'Supply and waste rounds'},
+  {id:'marina',n:'Marina system',does:'Berths and boat lines'},
+  {id:'cmms',n:'Maintenance system',does:'Work orders and plant sensors'},
+  {id:'security',n:'Security desk',does:'Patrol plan and camera detections'},
+  {id:'plan',n:'Day plan',does:'Timetables and grounds runs'},
+  {id:'rules',n:'Fleet rules',does:'Battery rule'}
+];
+const SRC_OF={pod:['guest','On demand'],drobot:['guest','On demand'],shuttle:['plan','Scheduled'],truck:['wms','Scheduled'],indoor:['pms','On demand'],linen:['pms','Scheduled'],scrubber:['pms','On demand'],
+  mower:['plan','Scheduled'],bclean:['plan','Scheduled'],sweep:['plan','Scheduled'],poolbot:['plan','Scheduled'],skimmer:['marina','Scheduled'],hullbot:['marina','Scheduled'],sboat:['marina','Scheduled'],
+  cart:['cmms','Scheduled'],inspect:['cmms','Scheduled'],drone:['security','Scheduled']};
+for(const t in MODELS) if(!SRC_OF[t]) throw new Error('Task Manager: robot type '+t+' has no task source');
+const KIND={Scheduled:'#6b7480','On demand':'var(--blue)',Event:'var(--red)'};
+const ORCH=MISSIONS.filter(m=>m.st==='In progress'||/^Battery/.test(m.site)).map(m=>{const r=byId(m.robot); let [src,kind]=SRC_OF[r.m];
+  if(/^Battery/.test(r.task)){src='rules';kind='Event';} else if(/predicted by sensors|object in the water/.test(r.task)) kind='Event';
+  return {id:m.id,robot:r,src,kind,title:mission(r)};});
+{let s=7; for(let i=ORCH.length-1;i>0;i--){s=(s*9301+49297)%233280; const j=s%(i+1); [ORCH[i],ORCH[j]]=[ORCH[j],ORCH[i]];}       // fixed shuffle: the sources take turns
+ const by=SOURCES.map(x=>ORCH.filter(t=>t.src===x.id)), out=[]; while(out.length<ORCH.length) for(const b of by) if(b.length) out.push(b.shift()); ORCH.splice(0,ORCH.length,...out);
+ const k=ORCH.findIndex(t=>t.robot.id==='Drone1'); if(k>3) ORCH.splice(3,0,ORCH.splice(k,1)[0]);}                                 // the camera detection comes early
+const TM={gen:0,paused:false};
+function vTasks(){
+  const n=ORCH.filter(t=>inDom(dom(t.robot))).length;
+  const h=(i,t,c)=>`<div class="colh"><b>${i}</b><div><div class="ct">${t}</div><div class="cc">${c}</div></div></div>`;
+  return `<div class="rh" style="justify-content:space-between"><h1>Task Manager</h1><button class="btn pri" data-a="tmpause">Pause</button></div>
+  <div class="sub">${scope()} · ${n} tasks · the same tasks that the robots run on the Fleet map · shown slowly, one by one</div>
+  <div class="tm">
+   <div>${h(1,'Sources','The operator’s systems raise tasks')}<div id="tm-src">${SOURCES.map(s=>`<div class="src" data-s="${s.id}"><div class="n">${s.n}<b>0</b></div><div class="d">${s.does}</div></div>`).join('')}</div></div>
+   <div>${h(2,'Task feed','One queue · each task is read and sorted')}<div class="pool" id="tm-feed"></div></div>
+   <div>${h(3,'Domains','The domain selects the unit')}<div id="tm-dom">${DOMAIN_REGISTER.filter(d=>inDom(d.id)).map(d=>`<div class="lane" data-d="${d.id}" style="--c:${d.color}"><div class="n"><i></i>${d.name}<b>0</b></div><div class="slot"></div></div>`).join('')}</div></div>
+   <div>${h(4,'Robots','The task is on the unit · click a card to open it on the map')}<div class="pool" id="tm-rob"></div></div>
+  </div>`;
+}
+function mountTasks(){
+  const gen=++TM.gen; TM.paused=false; if(S.page!=='tasks') return;
+  const q=s=>document.querySelector(s), list=ORCH.filter(t=>inDom(dom(t.robot))); if(!list.length) return;
+  const wait=ms=>new Promise(res=>{let left=ms,last=performance.now(); const tick=()=>{ if(TM.gen!==gen) return; const now=performance.now(); if(!TM.paused) left-=now-last; last=now; left<=0?res():setTimeout(tick,60); }; tick();});
+  const move=(el,box,top)=>{const a=el.getBoundingClientRect(); top?box.prepend(el):box.appendChild(el); const b=el.getBoundingClientRect();   // the same card moves to the next column
+    el.classList.add('fly'); el.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`,width:a.width+'px'},{transform:'none',width:b.width+'px'}],{duration:950,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>el.classList.remove('fly');};
+  const bump=el=>{const b=el.querySelector('.n b'); b.textContent=+b.textContent+1;};
+  async function run(t){
+    const r=t.robot, d=DOMAIN_REGISTER.find(x=>x.id===dom(r)), src=SOURCES.find(x=>x.id===t.src), s=q(`#tm-src [data-s="${t.src}"]`);
+    const el=document.createElement('div'); el.className='tk';
+    el.innerHTML=`<div class="h"><span>${t.id}</span><span>${TASKT[model(r).task]}</span><em style="color:${KIND[t.kind]}">${t.kind}</em></div><div class="t">${t.title}</div><div class="s">New task</div>`;
+    const st=x=>{el.querySelector('.s').innerHTML=x;};
+    s.classList.add('on'); bump(s); s.appendChild(el); el.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:500});
+    await wait(1400); s.classList.remove('on'); move(el,q('#tm-feed')); st('Received from: '+src.n);
+    await wait(2200); el.classList.add('scan'); st('Reading the task: type, place, load');
+    await wait(2000); el.classList.remove('scan'); el.style.borderLeftColor=d.color; st(`Domain: <b style="color:${d.color}">${d.name}</b>`);
+    await wait(1500); const lane=q(`#tm-dom [data-d="${d.id}"]`); bump(lane); move(el,lane.querySelector('.slot'));
+    st(t.src==='rules'?'The unit is known: '+r.id:`Selecting a unit · 1 of ${ROBOTS.filter(x=>x.m===r.m).length} · ${model(r).n}`);
+    await wait(2400); const rob=q('#tm-rob'); move(el,rob,true); el.classList.add('click'); el.dataset.a='robot'; el.dataset.v=r.id;
+    el.querySelector('.h').insertAdjacentHTML('afterbegin',`<strong><i class="dot" style="background:${d.color}"></i>${r.id}</strong>`); st(model(r).n+' · assigned · open on the map →');
+    while(rob.children.length>7) rob.lastElementChild.remove();
+  }
+  (async()=>{for(let i=0;i<list.length;i++){run(list[i]); await wait(3600); if(TM.gen!==gen) return;}
+    await wait(12000); if(TM.gen===gen) render();})();                                                                        // all tasks shown: start again
+}
 function render(){
   shell();
-  document.getElementById('view').innerHTML={fleet:vFleet,robot:vRobot,missions:vMissions,sites:vSites,alerts:vAlerts,admin:vAdmin}[S.page]();
-  mountMap();
+  document.getElementById('view').innerHTML={fleet:vFleet,robot:vRobot,tasks:vTasks,missions:vMissions,sites:vSites,alerts:vAlerts,admin:vAdmin}[S.page]();
+  mountMap(); mountTasks();
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]'); if(!el) return;
   const {a,v}=el.dataset;
+  if(a==='tmpause'){TM.paused=!TM.paused; el.textContent=TM.paused?'Play':'Pause'; return;}
   if(a==='page') S.page=v;
   else if(a==='domain'){S.dom=v; if(S.page==='robot'&&!inDom(dom(byId(S.robot)))) S.page='fleet';}
   else if(a==='robot'){S.robot=v;S.page='robot';S.tab='overview';window.scrollTo(0,0);}
