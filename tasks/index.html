@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/site.css?v=20261204h">
+<link rel="stylesheet" href="/site.css?v=20261204i">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RubiqOS · Task Manager</title>
@@ -31,14 +31,7 @@ main{flex:1;min-width:0}
 .top .site{font-weight:500;white-space:nowrap}
 .top .site small{display:block;color:var(--muted);font-weight:300;font-size:11px}
 .dom{display:flex;gap:8px;flex-wrap:wrap}
-.dom button{--c:var(--text);border:1.5px solid var(--c);background:#fff;border-radius:7px;padding:4px 12px;font:inherit;font-size:13px;line-height:1.35;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;color:#737171;border-color:var(--line);transition:background .12s,color .12s,border-color .12s}
-.dom button i{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--c);opacity:.45}
-.dom button b{font-weight:500;font-size:11.5px;padding:0 6px;border-radius:9px;background:#ede7e5;color:#737171}
-.dom button:hover{border-color:var(--c);color:var(--text)}
-.dom button.on{border-color:var(--c);background:var(--c);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14)}
-.dom button.on i{background:#fff;opacity:1}
-.dom button.on b{background:rgba(255,255,255,.26);color:#fff}
-.dom button.all i{display:none}
+/* domain filter buttons and domain pills = .dchip of /site.css */
 .clock{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
 #view{padding:24px 28px 60px}
 h1{font-size:22px;font-weight:500;margin:0 0 4px}
@@ -185,7 +178,7 @@ td.nw{white-space:nowrap}                                  /* short values: one 
     <div id="view"></div>
   </main>
 </div>
-<script src="/domains.js?v=20261204h"></script>
+<script src="/domains.js?v=20261204i"></script>
 <script>
 /* ---------- registers ---------- */
 /* Source: the live demo (prototype/resort-glb). The map is 2D (2026-12-03; it was the 3D demo in a frame, ~11 MB): fleet-map.webp = one top-down render of the demo
@@ -430,7 +423,7 @@ const mission=r=>{const t=r.task.replace(/^(?:Pod|(?:Robot mower|Beach cleaner|P
 const cap=d=>ROBOTS.filter(r=>r.dock===d.n).length, occ=d=>ROBOTS.filter(r=>r.dock===d.n&&(r.st==='charging'||r.st==='waiting')).length;
 const stLabel=r=>r.st==='active'?model(r).verb:ST[r.st][1];
 const stHtml=r=>`<span class="st"><i class="dot" style="background:${ST[r.st][0]}"></i>${stLabel(r)}</span>`;
-const domPill=d=>`<span class="pill"><i class="dot" style="background:${col(d)}"></i>${DOMAINS[d]}</span>`;
+const domPill=d=>`<span class="dchip" style="--c:${col(d)}">${DOMAINS[d]}</span>`;
 const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;${c?`background:${c}`:''}"></i></div>`;
 const pts=a=>a.map(p=>p.join(',')).join(' ');
 const ICON={
@@ -605,7 +598,7 @@ function shell(){
   const nav=[['fleet','Fleet'],['tasks','Task Manager'],['missions','Missions'],['sites','Sites'],['alerts','Alerts'],['admin','Administration']];
   document.getElementById('rail').innerHTML=nav.map(([k,t])=>`<button title="${t}" data-a="page" data-v="${k}" class="${S.page===k||(k==='fleet'&&S.page==='robot')?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${k==='alerts'?'<span class="badge">'+ALERTS.filter(a=>inDom(dom(byId(a.robot)))).length+'</span>':''}</button>`).join('');
   const cnt=d=>ROBOTS.filter(r=>d==='all'||dom(r)===d).length;
-  document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="all ${allOn()?'on':''}">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${inDom(d)}" class="${inDom(d)?'on':''}" style="--c:${col(d)}"><i></i>${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
+  document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="dchip ${allOn()?'on':''}" style="--c:#151414">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${inDom(d)}" class="dchip ${inDom(d)?'on':''}" style="--c:${col(d)}">${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
   <div class="clock">Simulation snapshot</div>`;
 }
 const scope=()=>allOn()?'All domains':DOMAINS[S.dom];

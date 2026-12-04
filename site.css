@@ -76,3 +76,10 @@ body > .sitenav { margin-left: calc(-1 * var(--navpad, 0px)); margin-right: calc
 /* logo of the company site: dot mark + wordmark, one colour (brand-logo.html, read by nav() in build_site.py) */
 .sitenav .brand .logo { display: flex; align-items: flex-start; height: 18px; gap: 7.5px; color: var(--navy); }
 .sitenav .brand .logo svg { height: 100%; width: auto; display: block; overflow: visible; }
+/* Domain chip: the one element for a domain name (Fleet Manager filter and tables, Robotic Fleet, catalog, domains table). --c = the domain colour of domains.js. */
+.dchip { --c: #737171; display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; padding: 3px 12px; font: 500 12.5px/1.35 Inter, sans-serif; letter-spacing: 0; text-transform: none; white-space: nowrap; background: color-mix(in srgb, var(--c) 14%, #fff); color: color-mix(in srgb, var(--c) 70%, #151414); }
+.dchip.lg { font-size: 16px; font-weight: 600; padding: 6px 16px; }
+button.dchip { cursor: pointer; font-size: 13px; padding: 5px 14px; transition: background .12s, color .12s; }
+button.dchip:hover { background: color-mix(in srgb, var(--c) 26%, #fff); }
+button.dchip.on { background: var(--c); color: #fff; }
+.dchip b { font-weight: 500; opacity: .7; }
