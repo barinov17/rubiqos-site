@@ -5,7 +5,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RubiqOS · Fleet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="/site.css?v=20261203c">
+<link rel="stylesheet" href="/site.css?v=20261203d">
 <style>
 :root{--navy:#0a1220;--accent:#2457e6;--panel:#e4e9f0;--text:#46505e;--muted:#5b6676;--line:rgba(10,18,32,.12);--bg:#f3f5f8;--card:#fff;
 --display:"Inter Tight","DM Sans",system-ui,sans-serif;--body:"DM Sans","Inter","Segoe UI",system-ui,sans-serif}
@@ -20,6 +20,9 @@ body{margin:0;background:var(--bg);color:var(--navy);font:15px/1.45 var(--body)}
 .all a{flex:1;text-align:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--navy);text-decoration:none;font-size:13px;font-weight:500}
 .all a:hover,.all a.on{background:var(--navy);color:#fff}
 .ng{margin-bottom:14px}.ng b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.ng.dm{margin-bottom:18px}.ng.dm b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--navy);padding:0 0 5px;margin-bottom:5px;border-bottom:1px solid var(--line)}
+.ng.dm a{padding-left:26px}i.sw{flex:none;display:inline-block;width:10px;height:10px;border-radius:3px}h2 i.sw{width:14px;height:14px;border-radius:4px;margin-right:12px}
+.grp p.dd{margin:8px 0 0;color:var(--muted);font-size:14px}body.mk .grp p.dd{display:none}
 .ng a{display:flex;justify-content:space-between;gap:8px;padding:3px 8px;border-radius:6px;color:var(--navy);text-decoration:none;font-size:13.5px}
 .ng a:hover{background:var(--panel);color:var(--accent)}.ng span,h3 span,.lt span{color:var(--muted);font-weight:400}
 .rw main{padding:6px 28px 60px;min-width:0}
@@ -49,16 +52,16 @@ footer{margin-top:40px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body class="robots">
-<div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/">Fleet Manager</a><a href="/robots/" class="on">Fleet</a><a href="/domains/">Domains</a><a href="/catalog/">Robot Coverage</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary>More</summary><div><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false})</script>
+<div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/">Fleet Manager</a><a href="/robots/" class="on">Fleet</a><a href="/catalog/">Robot Coverage</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary>More</summary><div><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false})</script>
 <div class="rw">
 <aside><h1>Fleet</h1><p>11 robot types in the Fleet Manager · 52 production models · 51 manufacturers</p>
 <input id="q" type="search" placeholder="Search robot or maker" aria-label="Search">
 <div class="all"><a href="#" id="lall">By type</a><a href="#makers" id="lmk">Manufacturers</a></div>
-<div class="ng"><b>Mobility</b><a href="#c1">Guest pod <span>4</span></a><a href="#c2">Shuttle <span>6</span></a></div><div class="ng"><b>Logistics</b><a href="#c3">Delivery robot <span>8</span></a><a href="#c4">Truck <span>3</span></a><a href="#c5">Service cart <span>0</span></a></div><div class="ng"><b>Marine</b><a href="#c6">Shuttle boat <span>4</span></a><a href="#c7">Hull-cleaning robot <span>6</span></a></div><div class="ng"><b>Grounds</b><a href="#c8">Robot mower <span>6</span></a><a href="#c9">Beach cleaner <span>3</span></a><a href="#c10">Path sweeper <span>6</span></a></div><div class="ng"><b>Aerial</b><a href="#c11">Patrol drone <span>6</span></a></div></aside>
+<div class="ng dm"><b><i class="sw" style="background:#3b8fd0"></i>Mobility</b><a href="#c1">Guest pod <span>4</span></a><a href="#c2">Shuttle <span>6</span></a></div><div class="ng dm"><b><i class="sw" style="background:#e8913a"></i>Logistics</b><a href="#c3">Delivery robot <span>8</span></a><a href="#c4">Truck <span>3</span></a><a href="#c5">Service cart <span>0</span></a></div><div class="ng dm"><b><i class="sw" style="background:#1f9a9a"></i>Marine</b><a href="#c6">Shuttle boat <span>4</span></a><a href="#c7">Hull-cleaning robot <span>6</span></a></div><div class="ng dm"><b><i class="sw" style="background:#4f9d58"></i>Grounds</b><a href="#c8">Robot mower <span>6</span></a><a href="#c9">Beach cleaner <span>3</span></a><a href="#c10">Path sweeper <span>6</span></a></div><div class="ng dm"><b><i class="sw" style="background:#d0506a"></i>Aerial</b><a href="#c11">Patrol drone <span>6</span></a></div></aside>
 <main>
 <div id="mkhead"><small>Manufacturer</small><h1></h1><p></p><a href="#">← All robots</a><a href="#makers">All manufacturers</a></div>
 <div id="makers"><h2>Manufacturers A–Z</h2><div class="cols"><div class="lt"><b>A</b><a href="#m/angsa-robotics">Angsa Robotics <span>1</span></a><a href="#m/armach-robotics">Armach Robotics <span>1</span></a><a href="#m/aurrigo">Aurrigo <span>1</span></a><a href="#m/auve-tech">Auve Tech <span>1</span></a><a href="#m/avride">Avride <span>1</span></a><a href="#m/azur-drones">Azur Drones <span>1</span></a></div><div class="lt"><b>B</b><a href="#m/boschung">Boschung <span>1</span></a></div><div class="lt"><b>C</b><a href="#m/callboats">Callboats <span>1</span></a><a href="#m/carteav">Carteav <span>1</span></a><a href="#m/cartken">Cartken <span>1</span></a><a href="#m/clevon">Clevon <span>1</span></a><a href="#m/coco-robotics">Coco Robotics <span>1</span></a><a href="#m/cyngn">Cyngn <span>1</span></a></div><div class="lt"><b>D</b><a href="#m/dji">DJI <span>1</span></a><a href="#m/dronyx">Dronyx <span>1</span></a></div><div class="lt"><b>E</b><a href="#m/easymile">EasyMile <span>1</span></a><a href="#m/echo-robotics">Echo Robotics <span>1</span></a></div><div class="lt"><b>F</b><a href="#m/fybots">Fybots <span>1</span></a></div><div class="lt"><b>G</b><a href="#m/gama-ex-navya">GAMA (ex-Navya) <span>1</span></a><a href="#m/glydways">Glydways <span>1</span></a></div><div class="lt"><b>H</b><a href="#m/holon-benteler">HOLON (Benteler) <span>1</span></a><a href="#m/hullbot">Hullbot <span>1</span></a><a href="#m/hullwiper-gac">HullWiper (GAC) <span>1</span></a><a href="#m/husqvarna">Husqvarna <span>2</span></a><a href="#m/hyke">Hyke <span>1</span></a></div><div class="lt"><b>I</b><a href="#m/idriverplus">Idriverplus <span>1</span></a></div><div class="lt"><b>J</b><a href="#m/jotun">Jotun <span>1</span></a></div><div class="lt"><b>K</b><a href="#m/keelcrab">Keelcrab <span>1</span></a><a href="#m/kiwibot">Kiwibot <span>1</span></a><a href="#m/kress">Kress <span>1</span></a></div><div class="lt"><b>N</b><a href="#m/neptune-robotics">Neptune Robotics <span>1</span></a><a href="#m/neubility">Neubility <span>1</span></a><a href="#m/nightingale-security">Nightingale Security <span>1</span></a></div><div class="lt"><b>O</b><a href="#m/ohmio">Ohmio <span>1</span></a><a href="#m/ottonomy">Ottonomy <span>1</span></a></div><div class="lt"><b>P</b><a href="#m/percepto">Percepto <span>1</span></a></div><div class="lt"><b>R</b><a href="#m/roboat">Roboat <span>1</span></a></div><div class="lt"><b>S</b><a href="#m/scythe-robotics">Scythe Robotics <span>1</span></a><a href="#m/searial-cleaners-poralu-marine">Searial Cleaners (Poralu Marine) <span>1</span></a><a href="#m/serve-robotics">Serve Robotics <span>1</span></a><a href="#m/skydio">Skydio <span>1</span></a><a href="#m/starship-technologies">Starship Technologies <span>1</span></a><a href="#m/sunflower-labs">Sunflower Labs <span>1</span></a></div><div class="lt"><b>T</b><a href="#m/techtics">TechTics <span>1</span></a><a href="#m/toro">Toro <span>1</span></a><a href="#m/trombia-technologies">Trombia Technologies <span>1</span></a></div><div class="lt"><b>U</b><a href="#m/ultra-prt">Ultra PRT <span>1</span></a></div><div class="lt"><b>W</b><a href="#m/weride">WeRide <span>1</span></a></div><div class="lt"><b>Y</b><a href="#m/yamaha-motor">Yamaha Motor <span>1</span></a></div><div class="lt"><b>Z</b><a href="#m/zeabuz">Zeabuz <span>1</span></a><a href="#m/zf-2getthere">ZF (2getthere) <span>1</span></a></div></div></div>
-<div class="grp"><h2>Mobility</h2>
+<div class="grp"><h2><i class="sw" style="background:#3b8fd0"></i>Mobility</h2><p class="dd">Moves guests and staff on the roads · 2 robot types</p>
 <section class="cat" id="c1"><h3>Guest pod <span>4</span></h3><div class="grid">
 <article data-m="glydways"><div class="pic"><img loading="lazy" src="/catalog/img/glydways-glydcar.jpg" alt="Glydways Glydcar"></div><div class="tx"><h4>Glydcar</h4><a class="mk" href="#m/glydways">Glydways</a><p>On-demand autonomous pods on a narrow dedicated lane.</p></div></article>
 <article data-m="ultra-prt"><div class="pic"><img loading="lazy" src="/catalog/img/ultra-prt-ultra-pod.jpg" alt="Ultra PRT Ultra Pod"></div><div class="tx"><h4>Ultra Pod</h4><a class="mk" href="#m/ultra-prt">Ultra PRT</a><p>Driverless 4-seat pods on a guideway (Heathrow Terminal 5).</p></div></article>
@@ -74,7 +77,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12px}
 <article data-m="zf-2getthere"><div class="pic"><img loading="lazy" src="/catalog/img/zf-2getthere-group-rapid-transit.jpg" alt="ZF (2getthere) Group Rapid Transit"></div><div class="tx"><h4>Group Rapid Transit</h4><a class="mk" href="#m/zf-2getthere">ZF (2getthere)</a><p>Driverless shuttles on a dedicated lane (Masdar City, Rivium).</p></div></article>
 </div></section>
 </div>
-<div class="grp"><h2>Logistics</h2>
+<div class="grp"><h2><i class="sw" style="background:#e8913a"></i>Logistics</h2><p class="dd">Moves goods and runs maintenance work orders · 3 robot types</p>
 <section class="cat" id="c3"><h3>Delivery robot <span>8</span></h3><div class="grid">
 <article data-m="starship-technologies"><div class="pic"><img loading="lazy" src="/catalog/img/starship-technologies-starship-robot.jpg" alt="Starship Technologies Starship robot"></div><div class="tx"><h4>Starship robot</h4><a class="mk" href="#m/starship-technologies">Starship Technologies</a><p>Six-wheel sidewalk courier, millions of deliveries.</p></div></article>
 <article data-m="serve-robotics"><div class="pic"><img loading="lazy" src="/catalog/img/serve-robotics-serve-gen3.jpg" alt="Serve Robotics Serve Gen3"></div><div class="tx"><h4>Serve Gen3</h4><a class="mk" href="#m/serve-robotics">Serve Robotics</a><p>Sidewalk robot for food delivery.</p></div></article>
@@ -94,7 +97,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12px}
 <p style="grid-column:1/-1;margin:0;color:var(--muted);font-size:13.5px">No production model in the catalogue for this type yet.</p>
 </div></section>
 </div>
-<div class="grp"><h2>Marine</h2>
+<div class="grp"><h2><i class="sw" style="background:#1f9a9a"></i>Marine</h2><p class="dd">Works on the water and at the berths · 2 robot types</p>
 <section class="cat" id="c6"><h3>Shuttle boat <span>4</span></h3><div class="grid">
 <article data-m="zeabuz"><div class="pic"><img loading="lazy" src="/catalog/img/zeabuz-autonomous-ferry.jpg" alt="Zeabuz Autonomous ferry"></div><div class="tx"><h4>Autonomous ferry</h4><a class="mk" href="#m/zeabuz">Zeabuz</a><p>Electric ferry with autonomous navigation (Stockholm).</p></div></article>
 <article data-m="roboat"><div class="pic"><img loading="lazy" src="/catalog/img/roboat-roboat.jpg" alt="Roboat Roboat"></div><div class="tx"><h4>Roboat</h4><a class="mk" href="#m/roboat">Roboat</a><p>Autonomous electric boat for canals and marinas.</p></div></article>
@@ -110,7 +113,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12px}
 <article data-m="neptune-robotics"><div class="pic"><img loading="lazy" src="/catalog/img/neptune-robotics-hull-cleaning-robot.jpg" alt="Neptune Robotics Hull cleaning robot"></div><div class="tx"><h4>Hull cleaning robot</h4><a class="mk" href="#m/neptune-robotics">Neptune Robotics</a><p>Cavitation-jet robot that cleans hulls in port.</p></div></article>
 </div></section>
 </div>
-<div class="grp"><h2>Grounds</h2>
+<div class="grp"><h2><i class="sw" style="background:#4f9d58"></i>Grounds</h2><p class="dd">Keeps lawns, beaches and footpaths · 3 robot types</p>
 <section class="cat" id="c8"><h3>Robot mower <span>6</span></h3><div class="grid">
 <article data-m="husqvarna"><div class="pic"><img loading="lazy" src="/catalog/img/husqvarna-ceora.jpg" alt="Husqvarna CEORA"></div><div class="tx"><h4>CEORA</h4><a class="mk" href="#m/husqvarna">Husqvarna</a><p>Robotic mower for large areas: up to 75,000 m².</p></div></article>
 <article data-m="husqvarna"><div class="pic"><img loading="lazy" src="/catalog/img/husqvarna-automower-580l-epos.jpg" alt="Husqvarna Automower 580L EPOS"></div><div class="tx"><h4>Automower 580L EPOS</h4><a class="mk" href="#m/husqvarna">Husqvarna</a><p>Professional wire-free mower with satellite navigation.</p></div></article>
@@ -133,7 +136,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12px}
 <article data-m="angsa-robotics"><div class="pic"><img loading="lazy" src="/catalog/img/angsa-robotics-clive.jpg" alt="Angsa Robotics Clive"></div><div class="tx"><h4>Clive</h4><a class="mk" href="#m/angsa-robotics">Angsa Robotics</a><p>Picks small litter (butts, caps) from grass and gravel.</p></div></article>
 </div></section>
 </div>
-<div class="grp"><h2>Aerial</h2>
+<div class="grp"><h2><i class="sw" style="background:#d0506a"></i>Aerial</h2><p class="dd">Flies patrols over the shore · 1 robot type</p>
 <section class="cat" id="c11"><h3>Patrol drone <span>6</span></h3><div class="grid">
 <article data-m="skydio"><div class="pic"><img loading="lazy" src="/catalog/img/skydio-x10-plus-dock.jpg" alt="Skydio X10 + Dock"></div><div class="tx"><h4>X10 + Dock</h4><a class="mk" href="#m/skydio">Skydio</a><p>Drone with a dock: autonomous flight on alarm.</p></div></article>
 <article data-m="dji"><div class="pic"><img loading="lazy" src="/catalog/img/dji-dock-3.jpg" alt="DJI Dock 3"></div><div class="tx"><h4>Dock 3</h4><a class="mk" href="#m/dji">DJI</a><p>Dock with a Matrice 4D drone for patrol.</p></div></article>
