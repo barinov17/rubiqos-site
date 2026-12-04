@@ -46,6 +46,7 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 table{width:100%;border-collapse:collapse}
 th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;text-align:left;color:#555;font-weight:500;padding:12px 16px;background:#f3f4f5;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+td img.th{width:30px;height:22px;object-fit:cover;border-radius:4px;border:1px solid var(--line);background:#fff;vertical-align:middle;margin:-4px 9px -4px 0}
 tr:last-child td{border-bottom:0}
 tr.click{cursor:pointer}
 tr.click:hover td{background:#fafbfb}
@@ -410,6 +411,9 @@ const USERS=[
 /* ---------- helpers ---------- */
 const S={page:'fleet',dom:'all',robot:null,tab:'overview',admin:'models'};
 const model=r=>MODELS[r.m], dom=r=>model(r).d;
+// the selected catalogue model of a robot type. ROBOT_PIC: put in by the site build from robot-catalog/platform.txt; rq-pick: the choice made on the Robotic Fleet tab
+const pic=k=>{const pa=(window.ROBOT_PIC||{})[k]||[]; let pk; try{pk=JSON.parse(localStorage.getItem('rq-pick')||'{}')[k];}catch(e){} return pa.find(x=>x.k===pk)||pa[0];};
+const picImg=(k,c)=>{const p=pic(k); return p?`<img${c?' class="'+c+'"':''} src="/catalog/img/${p.k}.jpg" alt="${p.n}" title="${p.n}">`:'';};
 const col=d=>`var(--${d})`;
 const inDom=d=>S.dom==='all'||S.dom===d;
 const allOn=()=>S.dom==='all';
@@ -601,7 +605,7 @@ const scope=()=>allOn()?'All domains':DOMAINS[S.dom];
 
 function robotTable(){
   return `<div class="card"><table><tr><th>ID</th><th>Domain</th><th>Model</th><th>Current task</th><th>Home dock station</th><th>Battery</th><th>Status</th></tr>
-  ${robots().map(r=>{const s=SITES[r.site];return `<tr class="click" data-a="robot" data-v="${r.id}"><td>${r.id}</td><td>${domPill(dom(r))}</td><td>${model(r).n}</td>
+  ${robots().map(r=>{const s=SITES[r.site];return `<tr class="click" data-a="robot" data-v="${r.id}"><td>${r.id}</td><td>${domPill(dom(r))}</td><td>${picImg(r.m,'th')}${model(r).n}</td>
   <td style="max-width:420px">${r.st==='active'?r.task:`<span class="muted">${r.task}</span>`}</td>
   <td>${r.dock}</td><td>${r.bat}%</td><td>${stHtml(r)}</td></tr>`}).join('')}</table></div>`;
 }
@@ -760,8 +764,7 @@ function mountTasks(){
     await wait(900); const lane=q(`#tm-dom [data-d="${d.id}"]`); bump(lane); flip(()=>lane.querySelector('.slot').appendChild(el));
     st(t.src==='rules'?'The unit is known':`Selecting a unit · 1 of ${ROBOTS.filter(x=>x.m===r.m).length}`);
     await wait(1700); const rb=document.createElement('div'); rb.className='rb'; rb.style.setProperty('--c',d.color); rb.dataset.a='robot'; rb.dataset.v=r.id;   // the unit: the main thing of column 4
-    const pa=(window.ROBOT_PIC||{})[r.m]||[]; let pk; try{pk=JSON.parse(localStorage.getItem('rq-pick')||'{}')[r.m];}catch(e){}   // ROBOT_PIC: put in by the site build from robot-catalog/platform.txt; rq-pick: the choice made on the Robotic Fleet tab
-    const px=pa.find(x=>x.k===pk)||pa[0], img=px?`<img src="/catalog/img/${px.k}.jpg" alt="${px.n}" title="${px.n}">`:'';
+    const img=picImg(r.m);
     rb.innerHTML=`${img}<div><div class="n"><i></i>${r.id}<span>${m.n}</span><b>Selected</b></div><div class="slot"></div></div>`;
     const rs=x=>{rb.querySelector('.n b').textContent=x;};
     q('#tm-rob').appendChild(rb); rb.animate([{opacity:0,transform:'translateX(14px)'},{opacity:1,transform:'none'}],{duration:400,easing:EASE}); st(`Unit: <b>${r.id}</b>`);
