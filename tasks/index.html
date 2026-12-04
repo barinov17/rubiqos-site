@@ -168,6 +168,14 @@ tr.click:hover td{background:#f7f4f3}
 .leg.al li.click{cursor:pointer}
 .drow2{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:4px 0}
 .drow2 b{font-weight:500}
+.dash .w2{padding:12px 18px}
+.dash .w2 .big{display:flex;align-items:baseline;gap:10px;font-size:22px;margin:4px 0 6px}
+.dash .w2 .big small{margin:0;font-size:12px;line-height:1.35}
+.dash .w2 .drow2{display:inline-flex;gap:6px;padding:0;margin-right:18px;font-size:12px;color:var(--muted)}
+.dash .w2 .drow2 b{color:var(--text)}
+.dash .w2 .leg{font-size:12px}
+.dash .w2 .leg li{padding:1px 0}
+.dash .w2 .leg li>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
 .charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .chart{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
@@ -672,7 +680,7 @@ function dash(){
   // 5 readiness: counted from the snapshot
   const ready=rs.filter(r=>r.bat>=30&&r.st!=='charging'&&r.st!=='paused').length;
   // 6 restrictions: the robots that work in a closed place or hold by a rule, read from their task
-  const res=rs.filter(r=>/ closed for |holds over/i.test(r.task)||r.st==='paused').map(r=>`<li class="click" data-a="robot" data-v="${r.id}"><span><em>${r.id}</em> · ${r.task}</span></li>`);
+  const res=rs.filter(r=>/ closed for |holds over/i.test(r.task)||r.st==='paused').map(r=>`<li class="click" data-a="robot" data-v="${r.id}" title="${r.task}"><span><em>${r.id}</em> · ${r.task}</span></li>`);
   return `<div class="ref"><span><b>${n}</b> robots</span><span><b>${cnt('active')+cnt('returning')}</b> on a mission</span><span><b>${cnt('waiting')}</b> waiting</span><span><b>${cnt('charging')}</b> charging</span><span>average charge <b>${avg}%</b></span><span><b>${low}</b> below 30%</span></div>
   <div class="dash">
    <div class="card w6"><label>Service level today · actual against target ${mod}</label><table class="sl"><tr><th>Domain</th><th>Measure</th><th class="num">Actual</th><th class="num">Target</th><th>Share of target</th></tr>${sl}</table></div>
@@ -680,8 +688,8 @@ function dash(){
      <ul class="leg al">${al.slice(0,4).map(a=>`<li class="click" data-a="robot" data-v="${a.robot}"><i class="dot" style="background:${a.sev}"></i><span><em>${a.robot}</em> · ${a.x}</span><span class="muted">${owner(a.d)}</span><b>${a.min} min</b></li>`).join('')}${al.length>4?`<li class="muted">and ${al.length-4} more in Alerts</li>`:''}</ul></div>
    <div class="card w3"><label>Next four hours · units needed / units with charge ${mod}</label><table class="fc"><tr><th></th><th>+1 h</th><th>+2 h</th><th>+3 h</th><th>+4 h</th></tr>${fc}</table>
      <div class="hint">${short.length?short.join(' · '):'Every domain has enough units for the next four hours'}</div></div>
-   <div class="card w2"><label>Autonomy ${mod}</label><div class="big">${rate}<small>operator interventions per 100 missions · ${prev} last week</small></div>${kv('Missions closed today',done)}${kv('Operator stepped in',help)}</div>
-   <div class="card w2"><label>Fleet readiness</label><div class="big">${n?Math.round(100*ready/n):0}%<small>${ready} of ${n} units fit for service: 30% charge or more, not at a charger</small></div>${kv('At a charger',cnt('charging'))}${kv('Below 30% charge',low)}${kv('Paused by a rule',cnt('paused'))}</div>
+   <div class="card w2"><label>Autonomy ${mod}</label><div class="big">${rate}<small>interventions per 100 missions · ${prev} last week</small></div>${kv('Missions closed today',done)}${kv('Operator stepped in',help)}</div>
+   <div class="card w2"><label>Fleet readiness</label><div class="big">${n?Math.round(100*ready/n):0}%<small>${ready} of ${n} fit for service · charge 30% or more, not charging</small></div>${kv('At a charger',cnt('charging'))}${kv('Below 30% charge',low)}${kv('Paused by a rule',cnt('paused'))}</div>
    <div class="card w2"><label>Restrictions in force</label><div class="big">${res.length}<small>${res.length?'units work under a closure or a hold':'no closure or hold'}</small></div><ul class="leg al">${res.slice(0,4).join('')}</ul></div>
   </div>`;
 }
