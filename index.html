@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/site.css?v=20261203d">
+<link rel="stylesheet" href="/site.css?v=20261203e">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RubiqOS · Fleet Manager</title>
@@ -126,7 +126,7 @@ tr.click:hover td{background:#fafbfb}
     <div id="view"></div>
   </main>
 </div>
-<script src="/domains.js?v=20261203d"></script>
+<script src="/domains.js?v=20261203e"></script>
 <script>
 /* ---------- registers ---------- */
 /* Source: the live demo (prototype/resort-glb). The map is 2D (2026-12-03; it was the 3D demo in a frame, ~11 MB): fleet-map.webp = one top-down render of the demo
@@ -135,9 +135,9 @@ tr.click:hover td{background:#fafbfb}
    its fleet (window.__fleet). Lawn and beach zones = outlines of the demo's 3D model, drawn dashed over the map. NOT in the simulation (list only, static dots): mowers, patrol drones, beach cleaners (3 units, about 3,000 m² per hour each, assumption)
    and path sweepers (4 units = placeholder count, not sized yet). */
 /* Domains: read from domains.js (DOMAIN_REGISTER), the one register of domain names, colours and robot types. No domain name is typed on this page. */
-const DOMAINS=Object.fromEntries(DOMAIN_REGISTER.map(d=>[d.id,d.name])), HEX=Object.fromEntries(DOMAIN_REGISTER.map(d=>[d.id,d.color])), SAND='#9a6b4f';
+const DOMAINS=Object.fromEntries(DOMAIN_REGISTER.map(d=>[d.id,d.name])), HEX=Object.fromEntries(DOMAIN_REGISTER.map(d=>[d.id,d.color]));
 DOMAIN_REGISTER.forEach(d=>document.documentElement.style.setProperty('--'+d.id,d.color));
-const COV={mower:['Stripes · 6 m apart','0.6 m/s'],bclean:['Strips along the shore','0.8 m/s'],sweep:['Along the footpaths, both edges','1.0 m/s'],hullbot:['Passes along the hull, waterline to keel','about 100 m² per hour']};
+const COV={mower:['Stripes · 6 m apart','0.6 m/s'],bclean:['Strips along the shore','0.8 m/s'],sweep:['Along the footpaths, both edges','1.0 m/s'],hullbot:['Passes along the hull, waterline to keel','about 100 m² per hour'],scrubber:['Rows along the floor, edges last','0.8 m/s'],poolbot:['Floor first, then walls and waterline','0.2 m/s'],skimmer:['Lanes across the basin, berth rows last','3 km/h']};
 const TASKT={route:'Route',job:'Work order',coverage:'Area coverage',patrol:'Patrol flight'};
 const part=(r,i)=>r.task.split(' · ')[i]||'—';
 const aboard=r=>(r.task.match(/\d+ (?:arriving |departing )?(?:guests?|staff)/)||['Empty'])[0];
@@ -152,8 +152,14 @@ const MODELS={
   sboat:{n:'Shuttle boat',task:'route',module:'Hull + propulsion',verb:'Under way',dock:'Guest dock',sched:'Line timetable',tele:T_BOAT,mods:r=>[['Line',part(r,0)],['On board',aboard(r)]]},
   hullbot:{n:'Hull-cleaning robot',task:'coverage',module:'Brush head + debris filter',verb:'Cleaning a hull',dock:'Marina service pontoon',sched:'Each moored yacht once a week · at the berth',tele:[['Brush speed, rpm',0,600,'step'],['Depth, m',0,4,'noise'],['Hull area cleaned, m²',0,250,'ramp'],['Filter load, %',0,100,'ramp']],mods:r=>[['Berth',part(r,1)],['Debris','Held in the filter · none left in the water']]},
   mower:{n:'Robot mower',task:'coverage',module:'Cutting deck',verb:'Mowing',dock:'Fleet Hub',sched:'Night run',tele:[['Blade speed, rpm',0,3200,'step'],['Blade motor current, A',0,12,'noise'],['Stripe length, m',0,900,'ramp'],['RTK accuracy, cm',0,6,'noise']],mods:r=>[['Stripe spacing','6 m'],['Mowing speed','0.6 m/s']]},
-  bclean:{n:'Beach cleaner',zc:SAND,task:'coverage',module:'Sand sifter',verb:'Cleaning',dock:'Fleet Hub',sched:'Daily run · closed section first',tele:[['Sifter speed, rpm',0,900,'step'],['Collected litter, kg',0,40,'ramp'],['Strip length, m',0,900,'ramp'],['RTK accuracy, cm',0,6,'noise']],mods:r=>[['Rate','about 3,000 m² per hour'],['Sifting depth','10 cm']]},
+  bclean:{n:'Beach cleaner',task:'coverage',module:'Sand sifter',verb:'Cleaning',dock:'Fleet Hub',sched:'Daily run · closed section first',tele:[['Sifter speed, rpm',0,900,'step'],['Collected litter, kg',0,40,'ramp'],['Strip length, m',0,900,'ramp'],['RTK accuracy, cm',0,6,'noise']],mods:r=>[['Rate','about 3,000 m² per hour'],['Sifting depth','10 cm']]},
   sweep:{n:'Path sweeper',task:'coverage',module:'Sweeper + litter bin',verb:'Sweeping',dock:'Fleet Hub',sched:'Early run before guests · repeat on demand',tele:[['Brush speed, rpm',0,400,'step'],['Bin fill, %',0,100,'ramp'],['Path length, m',0,2400,'ramp'],['RTK accuracy, cm',0,6,'noise']],mods:r=>[['Bin fill',Math.round((r.prog||0)*.7)+'%'],['Collects','Litter · leaves · sand']]},
+  indoor:{n:'Indoor delivery robot',task:'route',module:'Locked compartments',verb:'On delivery',dock:'In-building dock · delivery',sched:'On order · to the door',tele:[['Speed, m/s',0,1.2,'step'],['Lift rides',0,40,'ramp'],['Compartment load, kg',0,20,'noise'],['Wi-Fi RSSI, dBm',-88,-56,'noise']],mods:r=>[['Order',part(r,0)],['Leg',part(r,2)]]},
+  linen:{n:'Linen tug',task:'route',module:'Cart hitch',verb:'On a linen round',dock:'Laundry',sched:'Linen rounds',tele:[['Speed, km/h',0,8,'step'],['Tow load, kg',0,450,'step'],['Carts moved',0,30,'ramp'],['RSSI, dBm',-88,-56,'noise']],mods:r=>[['Load',part(r,0)+' · '+part(r,1)],['Leg',part(r,2)]]},
+  scrubber:{n:'Floor-cleaning robot',task:'coverage',module:'Scrub deck + water tanks',verb:'Scrubbing',dock:'In-building dock · cleaning',sched:'Night run · repeat on demand',tele:[['Brush speed, rpm',0,300,'step'],['Dirty-water tank, %',0,100,'ramp'],['Floor area cleaned, m²',0,1800,'ramp'],['Position accuracy, cm',0,6,'noise']],mods:r=>[['Dirty-water tank',Math.round((r.prog||0)*.8)+'%'],['Works','Shared areas only · closed or empty']]},
+  poolbot:{n:'Pool-cleaning robot',task:'coverage',module:'Brushes + filter basket',verb:'Cleaning a pool',dock:'Pool plant room',sched:'Night run · each pool daily',tele:[['Pump flow, m³/h',0,20,'step'],['Depth, m',0,3,'noise'],['Pool surface cleaned, m²',0,600,'ramp'],['Filter load, %',0,100,'ramp']],mods:r=>[['Covers','Floor · walls · waterline'],['Works','Pool closed to guests']]},
+  skimmer:{n:'Water-surface cleaner',task:'coverage',module:'Collection basket',verb:'Skimming',dock:'Marina service pontoon',sched:'Morning run · after each storm',tele:[['Speed, km/h',0,6,'step'],['Basket fill, %',0,100,'ramp'],['Water area covered, m²',0,22000,'ramp'],['RSSI, dBm',-88,-56,'noise']],mods:r=>[['Basket fill',Math.round((r.prog||0)*.6)+'%'],['Collects','Floating litter · weed']]},
+  inspect:{n:'Inspection robot',task:'route',module:'Thermal camera + microphone',verb:'On a plant round',dock:'Power plant',sched:'Plant rounds · sensor alerts',tele:[['Speed, m/s',0,1.5,'step'],['Hot-spot temperature, °C',20,90,'noise'],['Sound level, dB',40,100,'noise'],['Readings per round',0,120,'ramp']],mods:r=>[['Round',part(r,0)+' · '+part(r,1)],['Point',part(r,2)]]},
   drone:{n:'Patrol drone',task:'patrol',module:'Camera + detection',verb:'Patrolling',dock:'',sched:'Daylight loop',tele:[['Altitude, m',0,60,'step'],['Wind speed, m/s',0,14,'noise'],['Video link, Mbps',0,20,'noise'],['Alerts per lap',0,4,'noise']]}
 };
 for(const d of DOMAIN_REGISTER) for(const t of d.types){ if(!MODELS[t]) throw new Error('domains.js: unknown robot type '+t); if(MODELS[t].d) throw new Error('domains.js: '+t+' stands in two domains'); MODELS[t].d=d.id; }
@@ -165,10 +171,14 @@ const SITES={
   hub:{n:'Fleet Hub',t:'Depot · charging bays',d:'mobility',w:[-857,-56]},
   wh:{n:'Warehouse',t:'Depot',d:'logistics',w:[-812,-116]},
   dark:{n:'Dark Store',t:'Depot · robot dock',d:'logistics',w:[-524,154]},
-  gdock:{n:'Guest dock',t:'Pier',d:'marine',w:[-1084,309]},
-  berthS:{n:'Marina · S berths',t:'Berth row · 80 berths, 15 m',d:'marine',area:5200,w:[-646,270],rule:'Soft brushes on the antifouling coat · one yacht a week · debris stays in the filter · stops when a yacht moves in the fairway'},
-  berthM:{n:'Marina · M berths',t:'Berth row · 36 berths, 35 m',d:'marine',area:9000,w:[-790,290],rule:'Soft brushes on the antifouling coat · one yacht a week · debris stays in the filter · stops when a yacht moves in the fairway'},
-  berthL:{n:'Marina · L berths',t:'Berth row · 10 berths, 68 m',d:'marine',area:7780,w:[-908,310],rule:'Soft brushes on the antifouling coat · one yacht a week · debris stays in the filter · stops when a yacht moves in the fairway'},
+  laundry:{n:'Laundry',t:'Depot · linen',d:'logistics',w:[-865,-122]},
+  power:{n:'Power plant',t:'Plant',d:'engineering',w:[-925,-60],rule:'Readings go to the engineering log · a deviation opens a work order for a person'},
+  ro:{n:'Water production',t:'Plant',d:'engineering',w:[-962,-45],rule:'Readings go to the engineering log · a deviation opens a work order for a person'},
+  stp:{n:'Sewage treatment',t:'Plant',d:'engineering',w:[-955,-64],rule:'Readings go to the engineering log · a deviation opens a work order for a person'},
+  gdock:{n:'Guest dock',t:'Pier',d:'marina',w:[-1084,309]},
+  berthS:{n:'Marina · S berths',t:'Berth row · 80 berths, 15 m',d:'marina',area:5200,w:[-646,270],rule:'Soft brushes on the antifouling coat · one yacht a week · debris stays in the filter · stops when a yacht moves in the fairway'},
+  berthM:{n:'Marina · M berths',t:'Berth row · 36 berths, 35 m',d:'marina',area:9000,w:[-790,290],rule:'Soft brushes on the antifouling coat · one yacht a week · debris stays in the filter · stops when a yacht moves in the fairway'},
+  berthL:{n:'Marina · L berths',t:'Berth row · 10 berths, 68 m',d:'marina',area:7780,w:[-908,310],rule:'Soft brushes on the antifouling coat · one yacht a week · debris stays in the filter · stops when a yacht moves in the fairway'},
   lawn1:{n:'Lawn 1',t:'Lawn zone',d:'grounds',area:4790,c:[143,-278],poly:[[76,-271],[76,-266],[81,-262],[104,-261],[142,-252],[167,-248],[218,-275],[167,-290],[92,-305],[89,-305],[84,-301]],rule:'Stripes 6 m apart · 0.6 m/s · from the Fleet Hub by the service road'},
   lawn2:{n:'Lawn 2',t:'Lawn zone',d:'grounds',area:4443,c:[-123,-158],poly:[[-203,-189],[-161,-174],[-124,-137],[-135,-128],[-125,-113],[-95,-134],[-98,-151],[-104,-165],[-112,-177],[-122,-187],[-133,-196],[-146,-203],[-159,-208],[-177,-211],[-207,-192]],rule:'Stripes 6 m apart · 0.6 m/s · from the Fleet Hub by the service road'},
   lawn3:{n:'Lawn 3',t:'Lawn zone',d:'grounds',area:3026,c:[-247,-231],poly:[[-269,-234],[-279,-227],[-271,-208],[-246,-189],[-224,-206],[-215,-199],[-208,-218],[-209,-222],[-223,-232],[-234,-244],[-243,-258],[-250,-273],[-263,-268],[-261,-256],[-263,-244]],rule:'Stripes 6 m apart · 0.6 m/s · from the Fleet Hub by the service road'},
@@ -184,15 +194,15 @@ const SITES={
   lawn14:{n:'Lawn 14',t:'Lawn zone',d:'grounds',area:4711,c:[485,-184],poly:[[471,-212],[444,-213],[438,-211],[435,-206],[428,-178],[429,-175],[461,-168],[456,-169],[508,-155],[527,-152],[533,-154],[541,-182],[539,-188],[515,-200],[492,-208]],rule:'Stripes 6 m apart · 0.6 m/s · from the Fleet Hub by the service road'},
   lawn15:{n:'Lawn 15',t:'Lawn zone',d:'grounds',area:3563,c:[664,-188],poly:[[627,-200],[624,-196],[627,-182],[624,-166],[628,-160],[663,-166],[688,-161],[691,-162],[696,-166],[707,-208],[704,-211],[681,-212],[659,-211],[643,-208]],rule:'Stripes 6 m apart · 0.6 m/s · from the Fleet Hub by the service road'},
   lawn16:{n:'Lawn 16',t:'Lawn zone',d:'grounds',area:7276,c:[890,-260],poly:[[792,-234],[791,-230],[797,-217],[792,-194],[793,-191],[799,-190],[857,-212],[915,-264],[967,-282],[972,-286],[972,-292],[959,-322],[955,-324],[947,-324],[943,-323],[896,-283],[874,-266],[865,-257],[854,-250],[842,-247],[819,-246],[810,-244],[800,-240]],rule:'Stripes 6 m apart · 0.6 m/s · from the Fleet Hub by the service road'},
-  beachNW:{n:'North beach · west',t:'Beach zone',d:'grounds',zc:SAND,area:18725,c:[-65,-388],poly:[[-203,-510],[-210,-477],[-212,-451],[-211,-444],[-198,-419],[-132,-397],[-98,-376],[-62,-374],[3,-347],[86,-334],[137,-323],[226,-292],[280,-276],[300,-271],[300,-314],[264,-326],[105,-357],[34,-380],[-63,-398],[-80,-403],[-111,-423],[-170,-449],[-203,-493]],rule:'Sifts the top sand layer · strips along the shore · closed section first, then opens it to guests'},
-  beachNE:{n:'North beach · east',t:'Beach zone',d:'grounds',zc:SAND,area:15761,c:[445,-268],poly:[[344,-261],[415,-257],[514,-244],[602,-228],[664,-225],[698,-232],[752,-253],[834,-266],[751,-262],[712,-256],[632,-259],[545,-275],[455,-284],[378,-303],[306,-312],[300,-314],[300,-271]],rule:'Sifts the top sand layer · strips along the shore · closed section first, then opens it to guests'},
-  beachS:{n:'South beach',t:'Beach zone',d:'grounds',zc:SAND,area:8686,c:[-44,396],poly:[[-15,356],[-41,376],[-89,429],[-62,420],[3,372],[28,359],[55,351],[83,348],[97,349],[133,356],[177,379],[196,414],[205,437],[213,444],[222,449],[232,451],[242,451],[220,424],[195,366],[174,348],[145,329],[84,323],[33,332],[9,341]],rule:'Sifts the top sand layer · strips along the shore · closed section first, then opens it to guests'},
-  loopN:{n:'North beach loop',t:'Flight zone',d:'aerial',loop:loop([[-205,-470],...NB,[834,-266]],-180),rule:'35 m up · over all the swimming water, from the beach line to 180 m out · camera to the lifeguards'},
+  beachNW:{n:'North beach · west',t:'Beach zone',d:'grounds',area:18725,c:[-65,-388],poly:[[-203,-510],[-210,-477],[-212,-451],[-211,-444],[-198,-419],[-132,-397],[-98,-376],[-62,-374],[3,-347],[86,-334],[137,-323],[226,-292],[280,-276],[300,-271],[300,-314],[264,-326],[105,-357],[34,-380],[-63,-398],[-80,-403],[-111,-423],[-170,-449],[-203,-493]],rule:'Sifts the top sand layer · strips along the shore · closed section first, then opens it to guests'},
+  beachNE:{n:'North beach · east',t:'Beach zone',d:'grounds',area:15761,c:[445,-268],poly:[[344,-261],[415,-257],[514,-244],[602,-228],[664,-225],[698,-232],[752,-253],[834,-266],[751,-262],[712,-256],[632,-259],[545,-275],[455,-284],[378,-303],[306,-312],[300,-314],[300,-271]],rule:'Sifts the top sand layer · strips along the shore · closed section first, then opens it to guests'},
+  beachS:{n:'South beach',t:'Beach zone',d:'grounds',area:8686,c:[-44,396],poly:[[-15,356],[-41,376],[-89,429],[-62,420],[3,372],[28,359],[55,351],[83,348],[97,349],[133,356],[177,379],[196,414],[205,437],[213,444],[222,449],[232,451],[242,451],[220,424],[195,366],[174,348],[145,329],[84,323],[33,332],[9,341]],rule:'Sifts the top sand layer · strips along the shore · closed section first, then opens it to guests'},
+  loopN:{n:'North beach loop',t:'Flight zone',d:'security',loop:loop([[-205,-470],...NB,[834,-266]],-180),rule:'35 m up · over all the swimming water, from the beach line to 180 m out · camera feed to the security control room'},
   walkW:{n:'Footpaths · marina and arrivals',t:'Footpath sector',d:'grounds',rule:'Pedestrian zones only · gives way to guests · bin emptied at the Fleet Hub'},
   walkC:{n:'Footpaths · hill and promenade',t:'Footpath sector',d:'grounds',rule:'Pedestrian zones only · gives way to guests · bin emptied at the Fleet Hub'},
   walkE:{n:'Footpaths · beach hotel and residences',t:'Footpath sector',d:'grounds',rule:'Pedestrian zones only · gives way to guests · bin emptied at the Fleet Hub'},
   walkS:{n:'Footpaths · south beach and villas',t:'Footpath sector',d:'grounds',rule:'Pedestrian zones only · gives way to guests · bin emptied at the Fleet Hub'},
-  loopS:{n:'South beach loop',t:'Flight zone',d:'aerial',loop:[[-89,429],...SB,[242,451],[242,600],[-89,600]],rule:'35 m up · over all the water of the bay, from the beach line to 180 m out · camera to the lifeguards'}
+  loopS:{n:'South beach loop',t:'Flight zone',d:'security',loop:[[-89,429],...SB,[242,451],[242,600],[-89,600]],rule:'35 m up · over all the water of the bay, from the beach line to 180 m out · camera feed to the security control room'}
 };
 [['Marina stop',-1042,94],['Drop-off guest 1',-929,34],['Drop-off guest 2',-382,154],['Drop-off guest 3',186,-196],['Drop-off guest 4',-809,-441],['Drop-off guest 5',748,-119],['Drop-off guest 6',351,149],['Drop-off guest 7',-1167,-29],['Drop-off guest 8',-369,-454],['Drop-off guest 9',-309,-289],['Drop-off guest 10',563,-49],['Drop-off guest 11',156,256],['Drop-off guest 13',-624,64]]
   .forEach((s,i)=>SITES['stop'+i]={n:s[0],t:'Stop',d:'mobility',w:[s[1],s[2]],small:1});
@@ -200,10 +210,15 @@ const PLACES=[['Fleet Hub',-857,-56],['Marina Village',-395,165],['Hill Hotel',-
 const DOCKS=[
   {n:'Fleet Hub',type:'Charging bays',d:'mobility',w:[-857,-56]},
   {n:'Dark Store robot dock',type:'Charging dock',d:'logistics',w:[-468,99]},
-  {n:'Guest dock',type:'Berth',d:'marine',w:[-1067,307]},
-  {n:'Marina service pontoon',type:'Launch cradle · charging',d:'marine',w:[-730,188]},
-  {n:'Members Club drone dock',type:'Drone dock',d:'aerial',w:[-17,-216]},
-  {n:'Beach Club drone dock',type:'Drone dock',d:'aerial',w:[173,309]}
+  {n:'Guest dock',type:'Berth',d:'marina',w:[-1067,307]},
+  {n:'Marina service pontoon',type:'Launch cradle · charging',d:'marina',w:[-730,188]},
+  {n:'Members Club drone dock',type:'Drone dock',d:'security',w:[-17,-216]},
+  {n:'Beach Club drone dock',type:'Drone dock',d:'security',w:[173,309]},
+  {n:'In-building dock · delivery',type:'Charging docks · one per building',d:'logistics'},
+  {n:'Laundry',type:'Charging dock',d:'logistics',w:SITES.laundry.w},
+  {n:'In-building dock · cleaning',type:'Charging docks · one per building',d:'cleaning'},
+  {n:'Pool plant room',type:'Charging docks · one per pool',d:'grounds'},
+  {n:'Power plant',type:'Charging dock',d:'engineering',w:SITES.power.w}
 ];
 const RAW=`P4|L1|178|-189|74|22.0|Pod · 4 guests · Drop-off guest 5 → Drop-off guest 3|179,-190 180,-192 182,-193 183,-195 184,-196 186,-198
 P5|L1|128|-64|33|22.0|Pod · 3 guests · Drop-off guest 13 → Drop-off guest 3|129,-65 134,-82 139,-100 144,-117 151,-134 162,-147 171,-163 177,-180 184,-196 186,-198
@@ -271,14 +286,62 @@ ROBOTS.push(
   {id:'Hull3',m:'hullbot',w:[-909,301],bat:64,task:'Hull cleaner 3 · berth L07 · 68 m yacht',st:'active',speed:'0.3 m/s',site:'berthL',prog:23,dock:'Marina service pontoon'},
   {id:'Hull4',m:'hullbot',w:[-604,338],bat:80,task:'Hull cleaner 4 · berth S47 · 15 m yacht',st:'active',speed:'0.3 m/s',site:'berthS',prog:67,dock:'Marina service pontoon'},
   {id:'Hull5',m:'hullbot',w:[-730,188],bat:37,task:'Hull cleaner 5 · charging at the service pontoon',st:'charging',speed:'0',site:'berthS',prog:100,dock:'Marina service pontoon'},
-  {id:'Drone1',m:'drone',w:SHARK,bat:54,task:'Patrol drone 1 · object in the water · holds over it',st:'active',speed:'hover',head:'25 m',site:'loopN',dock:'Members Club drone dock'},
+  {id:'Drone1',m:'drone',w:SHARK,bat:54,task:'Patrol drone 1 · object in the water · holds over it · alert sent',st:'active',speed:'hover',head:'25 m',site:'loopN',dock:'Members Club drone dock'},
   {id:'Drone2',m:'drone',w:[98,394],bat:78,task:'Patrol drone 2 · south beach loop · camera on',st:'active',speed:'on loop',head:'35 m',site:'loopS',dock:'Beach Club drone dock'}
 );
+/* Fleet after the domain decision of 2026-12-03 (vault: 5. Research/Fleet Domains Decision 2026-12-03): 33 units of six new types, 63 + 33 = 96.
+   A robot that works inside a building has no recorded track: it stands as one dot on that building. Unit counts are demo estimates, not a calculation.
+   Plant, laundry and three pool positions are measured in the 3D model (Beach Hotel, Members Club, Spa); the other four pools are not in the model (assumption).
+   Row: id | type | place | status | battery | speed | task | progress (coverage types) | zone (when it is not the place). */
+const SPOT={...Object.fromEntries(PLACES.map(p=>[p[0],[p[1],p[2]]])),...Object.fromEntries(Object.values(SITES).filter(q=>q.w).map(q=>[q.n,q.w])),
+  'Beach Hotel pool':[242,-229],'Members Club pool':[-34,-299],'Spa pool':[-854,-481],'Hill Hotel pool':[-120,-70],'Beach Club pool':[150,280],'Residences pool':[690,-105],'Apart Hotel pool':[-745,75],'Marina basin':[-770,225],'Marina service pontoon':[-722,194]};
+const ZONE_OF={scrubber:['Public floors · ','Indoor zone','Shared areas only, no guest rooms · works when the area is closed or empty · stops for people'],
+  poolbot:['','Pool','Runs when the pool is closed to guests · floor, walls and waterline · charges in the pool plant room'],
+  skimmer:['','Water zone','Gives way to every vessel · stops when a yacht moves in the fairway · basket emptied at the service pontoon']};
+const NEW_UNITS=`Indoor1|indoor|Beach Hotel|active|72|0.9 m/s|Order 5127 · amenities · to the door of room 214
+Indoor2|indoor|Beach Hotel|waiting|100|0|Waiting for the next order · Beach Hotel
+Indoor3|indoor|Hill Hotel|active|58|0.9 m/s|Order 5131 · pressed laundry · to the door of room 108
+Indoor4|indoor|Hill Hotel|charging|41|0|Charging at the in-building dock · Hill Hotel · 41 %
+Indoor5|indoor|Apart Hotel|active|64|0.9 m/s|Order 5133 · grocery box · to the door of apartment 32
+Indoor6|indoor|Branded Residences|active|80|0.9 m/s|Order 5136 · parcel · to the door of residence 407
+Indoor7|indoor|Branded Residences|waiting|96|0|Waiting for the next order · Branded Residences
+Indoor8|indoor|Longevity Clinic|active|67|0.9 m/s|Order 5140 · clinic supplies · store room to the treatment floor
+Linen1|linen|Beach Hotel|active|66|5 km/h|Used linen · 6 carts · Beach Hotel → Laundry
+Linen2|linen|Hill Hotel|active|52|5 km/h|Clean linen · 4 carts · Laundry → Hill Hotel
+Linen3|linen|Laundry|charging|38|0|Charging at the Laundry · 38 %
+Scrub1|scrubber|Beach Hotel|active|61|0.8 m/s|Floor cleaner 1 · lobby and corridors · on demand|46
+Scrub2|scrubber|Beach Hotel|charging|35|0|Floor cleaner 2 · charging at the in-building dock|100
+Scrub3|scrubber|Hill Hotel|active|74|0.8 m/s|Floor cleaner 3 · lobby and lift halls · on demand|28
+Scrub4|scrubber|Apart Hotel|waiting|100|0|Floor cleaner 4 · waiting for the night run|100
+Scrub5|scrubber|Branded Residences|active|55|0.8 m/s|Floor cleaner 5 · entrance halls and corridors · on demand|63
+Scrub6|scrubber|Spa|waiting|100|0|Floor cleaner 6 · waiting for the night run|100
+Scrub7|scrubber|Event Hall|active|69|0.8 m/s|Floor cleaner 7 · foyer after the morning event|82
+Scrub8|scrubber|Members Club|charging|47|0|Floor cleaner 8 · charging at the in-building dock|100
+Scrub9|scrubber|Arrivals|active|78|0.8 m/s|Floor cleaner 9 · arrivals hall · between boats|37
+Scrub10|scrubber|Marina Village|waiting|100|0|Floor cleaner 10 · waiting for the night run|100
+Pool1|poolbot|Beach Hotel pool|charging|62|0|Pool cleaner 1 · charging in the pool plant room|100
+Pool2|poolbot|Beach Hotel pool|waiting|100|0|Pool cleaner 2 · waiting for the night run|100
+Pool3|poolbot|Members Club pool|waiting|100|0|Pool cleaner 3 · waiting for the night run|100
+Pool4|poolbot|Spa pool|active|71|0.2 m/s|Pool cleaner 4 · Spa pool closed for the midday clean · floor and walls|52
+Pool5|poolbot|Hill Hotel pool|charging|48|0|Pool cleaner 5 · charging in the pool plant room|100
+Pool6|poolbot|Beach Club pool|waiting|100|0|Pool cleaner 6 · waiting for the night run|100
+Pool7|poolbot|Residences pool|active|66|0.2 m/s|Pool cleaner 7 · Residences pool closed for the midday clean · waterline|77
+Pool8|poolbot|Apart Hotel pool|waiting|100|0|Pool cleaner 8 · waiting for the night run|100
+Skim1|skimmer|Marina basin|active|63|3 km/h|Surface cleaner 1 · marina basin · lanes between the piers|58
+Skim2|skimmer|Marina service pontoon|charging|44|0|Surface cleaner 2 · charging at the service pontoon|100|Marina basin
+Inspect1|inspect|Power plant|active|81|1.0 m/s|Plant round 3 · Power plant · thermal scan of the switchboards
+Inspect2|inspect|Water production|active|59|1.0 m/s|Plant round 2 · Water production · pump skid, sound check · next: Sewage treatment`;
+{const ring=[[0,0],[26,10],[-26,10],[0,-26],[26,-16],[-26,-16]], used={};
+ for(const l of NEW_UNITS.split('\n')){const [id,m,spot,st,bat,speed,task,prog,zone]=l.split('|'), M=MODELS[m], c=SPOT[spot];
+  if(!M||!c) throw new Error('NEW_UNITS: unknown type or place in '+id);
+  const o=ring[(used[spot]=(used[spot]||0)+1)-1]||[0,0]; let site;
+  if(M.task==='coverage'){const z=zone||spot, Z=ZONE_OF[m]; site='z_'+z; if(!SITES[site]) SITES[site]={n:Z[0]+z,t:Z[1],d:M.d,w:SPOT[z],rule:Z[2]};}
+  ROBOTS.push({id,m,w:[c[0]+o[0],c[1]+o[1]],bat:+bat,task,st,speed,site,prog:prog?+prog:undefined,dock:M.dock});}}
 const ST={active:['var(--orange)'],charging:['var(--blue)','Charging'],waiting:['var(--green)','Waiting'],paused:['var(--grey)','Paused · rule'],returning:['var(--teal)','Returning to base']};
 const MISSIONS=ROBOTS.filter(r=>r.st==='active'||r.st==='returning').map((r,i)=>({id:'T-'+(2301+i),type:MODELS[r.m].task,site:r.task,robot:r.id,sched:MODELS[r.m].sched,
   rule:r.site?SITES[r.site].rule:/^Battery/.test(r.task)?'Battery rule: charge before the next task':'—',st:r.st==='active'?'In progress':'Returning',prog:r.prog}));
 const ALERTS=[
-  {sev:'var(--red)',robot:'Drone1',when:'now',t:'Object in the water · about 120 m off North beach 3',x:'Detection · camera',chain:'Patrol drone 1 leaves its loop and holds over the object → lifeguards close the beach, red flag → guest app warns the people on that beach → all clear when it leaves'},
+  {sev:'var(--red)',robot:'Drone1',when:'now',t:'Object in the water · about 120 m off North beach 3',x:'Detection · camera',chain:'Patrol drone 1 leaves its loop and holds over the object → alert with live video goes to the duty officer → people decide and respond → the drone reports when the object leaves'},
   ...ROBOTS.filter(r=>/^Battery/.test(r.task)).map(r=>({sev:'var(--orange)',robot:r.id,when:'now',t:r.task,x:'Battery rule',chain:'Unit leaves the queue and drives to '+r.dock})),
   ...ROBOTS.filter(r=>r.bat<30&&r.st==='active'&&!/^Battery/.test(r.task)).map(r=>({sev:'var(--blue)',robot:r.id,when:'now',t:'Battery '+r.bat+'% · charge after the current task',x:'Battery',chain:''}))
 ];
@@ -286,9 +349,11 @@ const USERS=[
   {n:'Maria Santos',role:'Shift supervisor',dom:'all'},
   {n:'Tom Becker',role:'Dispatcher',dom:['mobility']},
   {n:'Luca Moretti',role:'Fleet lead',dom:['logistics']},
-  {n:'Aisha Rahman',role:'Harbour master',dom:['marine']},
-  {n:'Pedro Alves',role:'Engineering lead',dom:['logistics','grounds']},
-  {n:'Kenji Ito',role:'Remote pilot · lifeguard liaison',dom:['aerial']}
+  {n:'Aisha Rahman',role:'Harbour master',dom:['marina']},
+  {n:'Pedro Alves',role:'Engineering lead',dom:['engineering']},
+  {n:'Sam Okoye',role:'Grounds lead',dom:['grounds']},
+  {n:'Nora Lind',role:'Public-area cleaning lead',dom:['cleaning']},
+  {n:'Kenji Ito',role:'Security duty officer · remote pilot',dom:['security']}
 ];
 
 /* ---------- helpers ---------- */
@@ -373,15 +438,16 @@ function drawMap(){
   }
 }
 requestAnimationFrame(drawMap);
+const ZONE='#5f6873';   // zones, routes and site points: one neutral outline, no fill. The domain colour is for robot dots only (founder 2026-12-03)
 function overlay(){
   const sel=S.page==='robot'?byId(S.robot):null, all=allOn(), show=d=>sel?true:inDom(d), shapes=[], units=[];
-  for(const k in SITES){const s=SITES[k]; if(!show(s.d)) continue; const c=s.zc||HEX[s.d], on=sel&&sel.site===k;
-    if(s.poly) shapes.push({k:'poly',p:s.poly,c,fill:on?.26:.1,dash:on?'':'6 4',w:on?2.4:1.6,ground:true,at:s.c,label:(sel?on:!all)?s.n:''});
+  for(const k in SITES){const s=SITES[k]; if(!show(s.d)) continue; const c=ZONE, on=sel&&sel.site===k;
+    if(s.poly) shapes.push({k:'poly',p:s.poly,c,dash:on?'':'6 4',w:on?2.6:1.4,ground:true,at:s.c,label:(sel?on:!all)?s.n:''});
     if(s.loop) shapes.push({k:'poly',p:s.loop,c,dash:'7 6',w:on?2.6:1.5});
     if(s.w) shapes.push({k:'dot',p:s.w,c,r:s.small?3:4.5,w:s.small?1.3:2,label:!s.small&&!all&&!sel?s.n:''});
   }
   for(const d of DOCKS) if(d.w&&show(d.d)) shapes.push({k:'dot',p:d.w,c:'#555',r:4,w:1.6});
-  if((sel&&sel.id==='Drone1')||(!sel&&S.dom==='aerial')) shapes.push({k:'dot',p:SHARK,c:'#d9483b',r:15,w:2,label:'Object in the water'});
+  if((sel&&sel.id==='Drone1')||(!sel&&S.dom===dom(byId('Drone1')))) shapes.push({k:'dot',p:SHARK,c:'#d9483b',r:15,w:2,label:'Object in the water'});
   for(const r of ROBOTS){ if(sel? r.id!==sel.id : !inDom(dom(r))) continue;
     units.push({id:r.id,x:r.w[0],z:r.w[1],c:HEX[dom(r)],sel:!!sel,label:!!sel||!all,dim:!sel&&r.st!=='active',tip:`${r.id} · ${model(r).n} · ${r.task}`});}
   return {shapes,units,focus:sel?sel.id:null};
@@ -432,7 +498,7 @@ function taskPanel(r){
     <div class="kvs"><div class="kv"><label>Progress</label><span>${p}%</span></div><div class="kv"><label>Pattern</label><span>${COV[r.m][0]}</span></div><div class="kv"><label>Working speed</label><span>${COV[r.m][1]}</span></div><div class="kv"><label>State</label><span>${r.st==='active'?m.verb:'Zone done · back to charge'}</span></div></div>
     <div style="margin:16px 0 4px">${bar(p,col(dom(r)))}</div><div class="lab">Zone rule</div>${s.rule}</div></div>`;
   if(m.task==='patrol') return `<div class="card"><h3>Patrol flight · ${s.n}</h3><div class="body">
-    <div class="kvs"><div class="kv"><label>Altitude</label><span>${r.head}</span></div><div class="kv"><label>Camera</label><span>To the lifeguards</span></div><div class="kv"><label>Take-off</label><span>${r.dock}</span></div></div>
+    <div class="kvs"><div class="kv"><label>Altitude</label><span>${r.head}</span></div><div class="kv"><label>Camera</label><span>To the security control room</span></div><div class="kv"><label>Take-off</label><span>${r.dock}</span></div></div>
     <div class="lab">Flight rule</div>${s.rule}${r.id==='Drone1'?'<div class="note" style="margin:12px 0 0;background:#fdecea;border-color:#f3c3bd">Loop interrupted: the drone holds 25 m over an object in the water.</div>':''}</div></div>`;
   return `<div class="card"><h3>${TASKT[m.task]}</h3><div class="body"><ul class="stops">${parts.map((x,i)=>`<li class="${i===0?'now':''}"><i class="dot" style="background:${i===0?'#7a5fd0':'#cfd2d6'}"></i><span>${x}</span><span></span></li>`).join('')}</ul>
     <div class="kvs"><div class="kv"><label>Home dock</label><span>${r.dock}</span></div><div class="kv"><label>Dispatch</label><span>${m.sched}</span></div></div></div></div>`;
@@ -452,8 +518,8 @@ function commands(r){
 }
 function events(r){
   const t=model(r).task, now=r.task.split(' · ')[0];
-  const E=t==='coverage'?(r.st==='active'?['Pass completed','Pass completed','Zone entered from the service road','Left the Fleet Hub','Task started']:['Charging at the Fleet Hub','Back at the Fleet Hub','Zone completed','Pass completed','Pass completed'])
-    :t==='patrol'?(r.id==='Drone1'?['Holds over the object','Object in the water · camera zoom','Lifeguards notified','Loop started','Take-off']:['Lap completed · no alerts','Lap completed · no alerts','Loop started','Take-off','Pre-flight check passed'])
+  const E=t==='coverage'?(r.st==='active'?['Pass completed','Pass completed','Zone entered','Left the dock · '+r.dock,'Task started']:['At the dock · '+r.dock,'Back at the dock · '+r.dock,'Zone completed','Pass completed','Pass completed'])
+    :t==='patrol'?(r.id==='Drone1'?['Holds over the object','Object in the water · camera zoom','Alert sent to the duty officer','Loop started','Take-off']:['Lap completed · no alerts','Lap completed · no alerts','Loop started','Take-off','Pre-flight check passed'])
     :[now,r.st==='charging'?'Docked':r.st==='waiting'?'Task queue empty':'Route planned','Task assigned by dispatch','Self-check passed','Shift started'];
   const c=['var(--teal)','var(--green)','var(--blue)','var(--grey)','var(--blue)'];
   return `<ul class="ev">${E.map((e,i)=>`<li><i class="dot" style="background:${c[i]}"></i>${e}<span>${i<1?'now':'earlier'}</span></li>`).join('')}</ul>`;
