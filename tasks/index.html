@@ -89,7 +89,7 @@ tr.click:hover td{background:#fafbfb}
 #map2d .utip b{margin-bottom:3px}
 #map2d .utip div{display:flex;gap:8px}
 #map2d .utip label{flex:none;width:50px;color:#8a8f98}
-.tm{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr) minmax(0,1.05fr) minmax(0,1.6fr);gap:16px;align-items:start;min-height:700px}   /* minmax(0,…): a card in flight must not widen its column */
+.tm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start;min-height:700px}   /* minmax(0,…): a card in flight must not widen its column */
 .tm .colh{display:flex;gap:10px;align-items:center;margin-bottom:6px;height:24px}
 .tm .colh>b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--text);color:#fff;font-size:12px;font-weight:500;display:grid;place-items:center}
 .tm .colh>div{min-width:0}
@@ -101,9 +101,9 @@ tr.click:hover td{background:#fafbfb}
 .tm .n{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px;white-space:nowrap}
 .tm .n b{margin-left:auto;flex:none;font-weight:500;font-size:11.5px;padding:0 7px;border-radius:9px;background:#f0f1f3;color:#6b7480;transition:background .3s,color .3s}
 .tm .n i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c)}
-.tm .rb{position:relative;min-height:84px}
-.tm .rb:has(>img){padding-left:116px}
-.tm .rb>img{position:absolute;left:0;top:0;width:104px;height:100%;object-fit:cover;background:#fff;border-right:1px solid var(--line);border-radius:6px 0 0 6px}   /* who executes the task: the model selected for this robot type on the Robotic Fleet tab; full height of the card */
+.tm .rb{position:relative}
+.tm .rb:has(>img){padding-left:64px}
+.tm .rb>img{position:absolute;left:9px;top:8px;width:46px;height:34px;object-fit:cover;background:#fff;border:1px solid var(--line);border-radius:5px}   /* who executes the task: the model selected for this robot type on the Robotic Fleet tab; a small picture (founder 2026-12-04) */
 .tm .n span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:400;font-size:11.5px;color:var(--muted)}
 .tm .src .d{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tm .lane,.tm .rb{border-left:4px solid var(--c)}
