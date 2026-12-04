@@ -57,7 +57,10 @@ body.site .frame iframe { width: 100%; height: 78vh; min-height: 540px; border: 
 body.site .note { background: var(--panel); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #2b3542; }
 @media (max-width: 720px) { .hero { padding: 34px 0 20px; } }
 /* «More» dropdown at the right end of the header (founder 2026-12-03) */
-.sitenav details.more { margin-left: auto; position: relative; flex: none; }
+.sitenav details.more { margin: 0 0 0 auto; padding: 0; position: relative; flex: none; height: 29px; }
+.sitenav details.more summary, .sitenav nav a { line-height: 17px; }   /* full margin: a page's own rule for details must not move the button */
+.sitenav details.more:not([open]) > div { display: none; }
+body > .sitenav { margin-left: calc(-1 * var(--navpad, 0px)); margin-right: calc(-1 * var(--navpad, 0px)); }   /* a page with side padding on body sets --navpad, so the header still starts at the window edge */
 .sitenav details.more summary { list-style: none; cursor: pointer; font: 500 13px "DM Sans", "Inter", system-ui, sans-serif; color: var(--navy, #0A1220); padding: 6px 12px; border-radius: 8px; white-space: nowrap; user-select: none; }
 .sitenav details.more summary::-webkit-details-marker { display: none; }
 .sitenav details.more summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }

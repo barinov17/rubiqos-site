@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/site.css?v=20261204b">
+<link rel="stylesheet" href="/site.css?v=20261204d">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RubiqOS · Task Manager</title>
@@ -88,32 +88,47 @@ tr.click:hover td{background:#fafbfb}
 #map2d .utip b{margin-bottom:3px}
 #map2d .utip div{display:flex;gap:8px}
 #map2d .utip label{flex:none;width:50px;color:#8a8f98}
-.tm{display:grid;grid-template-columns:1fr 1.2fr 1.1fr 1.2fr;gap:16px;align-items:start}
-.tm .colh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;min-height:44px}
+.tm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,1.35fr);gap:16px;align-items:start;min-height:700px}   /* minmax(0,…): a card in flight must not widen its column */
+.tm .colh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;height:42px;overflow:hidden}
 .tm .colh>b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--text);color:#fff;font-size:12px;font-weight:500;display:grid;place-items:center}
+.tm .colh>div{min-width:0}
 .tm .ct{font-weight:500;font-size:15px}
-.tm .cc{color:var(--muted);font-size:12px;line-height:1.35}
-.tm .src,.tm .lane{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;transition:border-color .3s,box-shadow .3s}
+.tm .cc{color:var(--muted);font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .src,.tm .lane,.tm .rb{box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:8px;transition:border-color .3s,box-shadow .3s}
 .tm .src.on{border-color:var(--green);box-shadow:0 0 0 3px var(--green-bg)}
-.tm .n{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px}
-.tm .n b{margin-left:auto;font-weight:500;font-size:11.5px;padding:0 7px;border-radius:9px;background:#f0f1f3;color:#6b7480}
-.tm .n i{width:10px;height:10px;border-radius:3px;background:var(--c)}
-.tm .src .d{color:var(--muted);font-size:12px}
-.tm .lane{border-left:4px solid var(--c)}
-.tm .pool{min-height:300px;border:1.5px dashed #d5d9de;border-radius:10px;padding:8px 8px 0}
-.tk{position:relative;background:#fff;border:1px solid var(--line);border-left:4px solid #c9ced4;border-radius:8px;padding:7px 10px;margin:8px 0;font-size:12px;line-height:1.4;box-shadow:0 1px 3px rgba(20,30,50,.08);transition:border-color .4s}
-.tm .pool .tk{margin:0 0 8px}
+.tm .n{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px;white-space:nowrap}
+.tm .n b{margin-left:auto;flex:none;font-weight:500;font-size:11.5px;padding:0 7px;border-radius:9px;background:#f0f1f3;color:#6b7480;transition:background .3s,color .3s}
+.tm .n i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c)}
+.tm .n span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:400;font-size:11.5px;color:var(--muted)}
+.tm .src .d{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .lane,.tm .rb{border-left:4px solid var(--c)}
+.tm .slot{min-height:38px;margin-top:6px;border-radius:8px}
+.tm .lane .slot{display:grid;gap:4px}
+.tm .rb{cursor:pointer}
+.tm .rb .slot{box-shadow:inset 0 0 0 1px #dfe3e8;background:#f7f8fa}                                      /* the empty place for the task in the unit */
+.tm .rb.run .n b{background:#e6effb;color:var(--blue)}
+.tm .rb.ok{border-color:var(--green)}
+.tm .rb.ok .n b{background:var(--green-bg);color:var(--green-d)}
+.tm .rb.out{overflow:hidden;pointer-events:none}
+.tm .up{position:relative;z-index:5}
+.tm .pool{min-height:220px;border:1.5px dashed #d5d9de;border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start}
+.tk{position:relative;box-sizing:border-box;height:38px;overflow:hidden;background:#fff;border:1px solid var(--line);border-left:4px solid #c9ced4;border-radius:8px;padding:3px 9px;font-size:11px;line-height:15px;box-shadow:0 1px 3px rgba(20,30,50,.08);transition:border-color .4s,background .4s}
 .tk.fly{z-index:5;box-shadow:0 6px 18px rgba(20,30,50,.2)}
-.tk .h{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted)}
-.tk .h strong{display:inline-flex;align-items:center;font-weight:600;font-size:12.5px;color:var(--text)}
-.tk .h em{margin-left:auto;font-style:normal;font-weight:500}
-.tk .t{font-weight:500;font-size:12.5px;color:var(--text);margin:1px 0}
-.tk .s{color:var(--muted);font-size:11.5px}
+.tk .t{font-weight:500;font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk .s{display:flex;gap:8px;color:var(--muted)}
+.tk .s span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk .s em{flex:none;font-style:normal;font-weight:500;transition:opacity .2s}
+.tk u{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--green)}
+.tk .ck{position:absolute;right:8px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--green);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
+.tk .ck svg{display:block;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .35s .25s}
+.tk.done{background:var(--green-bg);border-color:var(--green)}
+.tk.done .t,.tk.done .s{padding-right:26px}
+.tk.done .ck{transform:scale(1)}
+.tk.done .ck svg{stroke-dashoffset:0}
+.tk.done em,.tk.done u{opacity:0}
 .tk.scan{background:linear-gradient(90deg,#fff 0,#e8eef5 50%,#fff 100%);background-size:200% 100%;animation:tmscan 1.1s linear infinite}
-.tk.click{cursor:pointer}
-.tk.click:hover{border-color:#b9bfc7}
 @keyframes tmscan{from{background-position:200% 0}to{background-position:0 0}}
-@media(max-width:900px){.tm{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.tm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .cmd{display:flex;gap:10px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:#f6f7f8;border-radius:6px;padding:11px 16px;font:inherit;font-size:13px;color:#555;cursor:pointer}
 .btn.pri{background:#fff;color:var(--text);font-weight:500;border-color:#cfd2d6}
@@ -149,7 +164,7 @@ tr.click:hover td{background:#fafbfb}
 </style>
 <style>.app{min-height:calc(100vh - 48px)}</style>
 </head>
-<body><div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/">Fleet Manager</a><a href="/tasks/" class="on">Task Manager</a><a href="/robots/">Robotic Fleet</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary>More</summary><div><a href="/catalog/">Robot Coverage</a><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false})</script>
+<body><div class="sitenav"><div class="in"><a class="brand" href="/">RubiqOS</a><nav><a href="/">Fleet Manager</a><a href="/tasks/" class="on">Task Manager</a><a href="/robots/">Robotic Fleet</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a></nav><details class="more"><summary>More</summary><div><a href="/catalog/">Robot Coverage</a><a href="/home/">Landing</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a><a href="/market/">Market Overview</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false});fetch('/nav.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(n){var s=document.querySelector('.sitenav'),on=s.querySelector('a.on'),p=on?on.getAttribute('href'):'',h=function(l){return l.map(function(x){return '<a href="'+x[0]+'"'+(x[0]===p?' class="on"':'')+'>'+x[1]+'</a>'}).join('')},a=h(n.items),b=h(n.more),e=s.querySelector('nav'),m=s.querySelector('details>div');if(e.innerHTML!==a)e.innerHTML=a;if(m.innerHTML!==b)m.innerHTML=b;s.querySelector('summary').className=n.more.some(function(x){return x[0]===p})?'on':''}).catch(function(){})</script>
 <div class="app">
   <nav class="rail" id="rail"></nav>
   <main>
@@ -157,7 +172,7 @@ tr.click:hover td{background:#fafbfb}
     <div id="view"></div>
   </main>
 </div>
-<script src="/domains.js?v=20261204b"></script>
+<script src="/domains.js?v=20261204d"></script>
 <script>
 /* ---------- registers ---------- */
 /* Source: the live demo (prototype/resort-glb). The map is 2D (2026-12-03; it was the 3D demo in a frame, ~11 MB): fleet-map.webp = one top-down render of the demo
@@ -701,39 +716,55 @@ const TM={gen:0,paused:false};
 function vTasks(){
   const n=ORCH.filter(t=>inDom(dom(t.robot))).length;
   const h=(i,t,c)=>`<div class="colh"><b>${i}</b><div><div class="ct">${t}</div><div class="cc">${c}</div></div></div>`;
-  return `<div class="rh" style="justify-content:space-between"><h1>Task Manager</h1><button class="btn pri" data-a="tmpause">Pause</button></div>
-  <div class="sub">${scope()} · ${n} tasks · the same tasks that the robots run on the Fleet map · shown slowly, one by one</div>
+  return `<div class="rh" style="justify-content:space-between"><h1>Task Manager</h1><button class="btn pri" data-a="tmpause" style="min-width:76px">Pause</button></div>
+  <div class="sub">${scope()} · ${n} tasks · the same tasks that the robots run on the Fleet map</div>
   <div class="tm">
    <div>${h(1,'Sources','The operator’s systems raise tasks')}<div id="tm-src">${SOURCES.map(s=>`<div class="src" data-s="${s.id}"><div class="n">${s.n}<b>0</b></div><div class="d">${s.does}</div></div>`).join('')}</div></div>
    <div>${h(2,'Task feed','One queue · each task is read and sorted')}<div class="pool" id="tm-feed"></div></div>
    <div>${h(3,'Domains','The domain selects the unit')}<div id="tm-dom">${DOMAIN_REGISTER.filter(d=>inDom(d.id)).map(d=>`<div class="lane" data-d="${d.id}" style="--c:${d.color}"><div class="n"><i></i>${d.name}<b>0</b></div><div class="slot"></div></div>`).join('')}</div></div>
-   <div>${h(4,'Robots','The task is on the unit · click a card to open it on the map')}<div class="pool" id="tm-rob"></div></div>
+   <div>${h(4,'Robots','The task goes into the unit · click to open it on the map')}<div id="tm-rob"></div></div>
   </div>`;
 }
 function mountTasks(){
   const gen=++TM.gen; TM.paused=false; if(S.page!=='tasks') return;
-  const q=s=>document.querySelector(s), list=ORCH.filter(t=>inDom(dom(t.robot))); if(!list.length) return;
+  const q=s=>document.querySelector(s), box=q('.tm'), list=ORCH.filter(t=>inDom(dom(t.robot))); if(!list.length) return;
+  const SEL='.tk,.rb,.lane', EASE='cubic-bezier(.4,0,.2,1)', live=new Map();
   const wait=ms=>new Promise(res=>{let left=ms,last=performance.now(); const tick=()=>{ if(TM.gen!==gen) return; const now=performance.now(); if(!TM.paused) left-=now-last; last=now; left<=0?res():setTimeout(tick,60); }; tick();});
-  const move=(el,box,top)=>{const a=el.getBoundingClientRect(); top?box.prepend(el):box.appendChild(el); const b=el.getBoundingClientRect();   // the same card moves to the next column
-    el.classList.add('fly'); el.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`,width:a.width+'px'},{transform:'none',width:b.width+'px'}],{duration:950,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>el.classList.remove('fly');};
+  /* One layout change, all cards move smoothly: take the place of each card on the screen, change the page, then move each card from the old place to the new one.
+     A card inside a lane or a unit that moves too: its own shift = its shift minus the shift of that parent. */
+  const flip=(fn,from)=>{
+    const a=new Map([...box.querySelectorAll(SEL)].filter(e=>!e.classList.contains('out')).map(e=>[e,e.getBoundingClientRect()])); if(from) a.set(from[0],from[1]);
+    for(const [e,x] of live){x.cancel(); e.classList.remove('fly','up');} live.clear();
+    fn();
+    const d=new Map(); for(const [e,o] of a) if(e.isConnected){const b=e.getBoundingClientRect(); d.set(e,{x:o.left-b.left,y:o.top-b.top,w0:o.width,w1:b.width});}
+    for(const [e,v] of d){const p=e.parentElement.closest(SEL), pv=p&&d.get(p), x=v.x-(pv?pv.x:0), y=v.y-(pv?pv.y:0), tk=e.classList.contains('tk'), w=tk&&Math.abs(v.w0-v.w1)>.5;
+      if(Math.abs(x)<.5&&Math.abs(y)<.5&&!w) continue;
+      if(tk&&Math.abs(x)>40){e.classList.add('fly'); if(p){p.classList.add('up'); live.set(p,{cancel(){}});}}
+      const an=e.animate([{transform:`translate(${x}px,${y}px)`,...(w?{width:v.w0+'px'}:{})},{transform:'none',...(w?{width:v.w1+'px'}:{})}],{duration:800,easing:EASE});
+      live.set(e,an); an.onfinish=()=>{ if(live.get(e)===an){live.delete(e); e.classList.remove('fly'); if(p) p.classList.remove('up');} };}
+  };
   const bump=el=>{const b=el.querySelector('.n b'); b.textContent=+b.textContent+1;};
   async function run(t){
-    const r=t.robot, d=DOMAIN_REGISTER.find(x=>x.id===dom(r)), src=SOURCES.find(x=>x.id===t.src), s=q(`#tm-src [data-s="${t.src}"]`);
+    const r=t.robot, m=model(r), d=DOMAIN_REGISTER.find(x=>x.id===dom(r)), src=SOURCES.find(x=>x.id===t.src), s=q(`#tm-src [data-s="${t.src}"]`);
     const el=document.createElement('div'); el.className='tk';
-    el.innerHTML=`<div class="h"><span>${t.id}</span><span>${TASKT[model(r).task]}</span><em style="color:${KIND[t.kind]}">${t.kind}</em></div><div class="t">${t.title}</div><div class="s">New task</div>`;
-    const st=x=>{el.querySelector('.s').innerHTML=x;};
-    s.classList.add('on'); bump(s); s.appendChild(el); el.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:500});
-    await wait(1400); s.classList.remove('on'); move(el,q('#tm-feed')); st('Received from: '+src.n);
-    await wait(2200); el.classList.add('scan'); st('Reading the task: type, place, load');
-    await wait(2000); el.classList.remove('scan'); el.style.borderLeftColor=d.color; st(`Domain: <b style="color:${d.color}">${d.name}</b>`);
-    await wait(1500); const lane=q(`#tm-dom [data-d="${d.id}"]`); bump(lane); move(el,lane.querySelector('.slot'));
-    st(t.src==='rules'?'The unit is known: '+r.id:`Selecting a unit · 1 of ${ROBOTS.filter(x=>x.m===r.m).length} · ${model(r).n}`);
-    await wait(2400); const rob=q('#tm-rob'); move(el,rob,true); el.classList.add('click'); el.dataset.a='robot'; el.dataset.v=r.id;
-    el.querySelector('.h').insertAdjacentHTML('afterbegin',`<strong><i class="dot" style="background:${d.color}"></i>${r.id}</strong>`); st(model(r).n+' · assigned · open on the map →');
-    while(rob.children.length>7) rob.lastElementChild.remove();
+    el.innerHTML=`<div class="t">${t.title}</div><div class="s"><span>Received · ${src.n}</span><em style="color:${KIND[t.kind]}">${t.kind}</em></div><i class="ck"><svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-6.500"/></svg></i><u></u>`;
+    const st=x=>{el.querySelector('.s span').innerHTML=x;};
+    s.classList.add('on'); bump(s); flip(()=>q('#tm-feed').appendChild(el),[el,s.getBoundingClientRect()]); el.animate([{opacity:0},{opacity:1}],{duration:350});   // the task leaves its source
+    await wait(1500); s.classList.remove('on'); el.classList.add('scan'); st('Reading: type, place, load');
+    await wait(1500); el.classList.remove('scan'); el.style.borderLeftColor=d.color; st(`Domain: <b style="color:${d.color}">${d.name}</b>`);
+    await wait(900); const lane=q(`#tm-dom [data-d="${d.id}"]`); bump(lane); flip(()=>lane.querySelector('.slot').appendChild(el));
+    st(t.src==='rules'?'The unit is known':`Selecting a unit · 1 of ${ROBOTS.filter(x=>x.m===r.m).length}`);
+    await wait(1700); const rb=document.createElement('div'); rb.className='rb'; rb.style.setProperty('--c',d.color); rb.dataset.a='robot'; rb.dataset.v=r.id;   // the unit: the main thing of column 4
+    rb.innerHTML=`<div class="n"><i></i>${r.id}<span>${m.n}</span><b>Selected</b></div><div class="slot"></div>`;
+    const rs=x=>{rb.querySelector('.n b').textContent=x;};
+    q('#tm-rob').appendChild(rb); rb.animate([{opacity:0,transform:'translateX(14px)'},{opacity:1,transform:'none'}],{duration:400,easing:EASE}); st(`Unit: <b>${r.id}</b>`);
+    await wait(800); flip(()=>rb.querySelector('.slot').appendChild(el)); st(t.id+' · '+TASKT[m.task]); rs('Task received');                     // the task goes into the unit
+    await wait(1000); rs('In progress'); rb.classList.add('run'); el.querySelector('u').animate([{width:'0'},{width:'100%'}],{duration:4200,fill:'forwards'});
+    await wait(4200); el.classList.add('done'); rb.classList.remove('run'); rb.classList.add('ok'); rs('Done');
+    await wait(1400); rb.classList.add('out'); const hh=rb.offsetHeight+'px', k={opacity:0,transform:'translateX(28px)'};
+    rb.animate([{opacity:1,height:hh},{...k,height:hh,marginBottom:'8px',paddingTop:'7px',paddingBottom:'7px',offset:.5},{...k,height:0,marginBottom:0,paddingTop:0,paddingBottom:0}],{duration:800,easing:EASE}).onfinish=()=>rb.remove();
   }
-  (async()=>{for(let i=0;i<list.length;i++){run(list[i]); await wait(3600); if(TM.gen!==gen) return;}
-    await wait(12000); if(TM.gen===gen) render();})();                                                                        // all tasks shown: start again
+  (async()=>{const gap=Math.max(1500,Math.ceil(16000/list.length)); for(let i=0;;i=(i+1)%list.length){run(list[i]); await wait(gap);}})();   // a continuous stream; a unit is free again before its next task
 }
 function render(){
   shell();
