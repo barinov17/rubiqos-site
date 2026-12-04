@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/site.css?v=20261204g">
+<link rel="stylesheet" href="/site.css?v=20261204h">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RubiqOS · Fleet Manager</title>
@@ -12,7 +12,7 @@
 :root{
   /* Palette = the company site rubiqos.com. text, muted, line, bg, card, ink, panel, plate, body come from /site.css (build_site.py loads it
      before this block); the values after the comma are for this file opened alone. Green, orange, red, blue = status colours only. */
-  --text:var(--ink,#151414); --muted:rgba(21,20,20,.6); --line:rgba(21,20,20,.16); --bg:#f8f6f5; --card:#fff;
+  --text:var(--ink,#151414); --muted:rgba(21,20,20,.6); --line:rgba(21,20,20,.16); --bg:#fff; --card:#fff;
   --sel:var(--ink,#151414); --sel-bg:rgba(21,20,20,.07); --plate:#f2edeb; --panel:#e2d9d6;
   --green:#15803d; --green-d:#116932; --green-bg:#e1eee4;
   --orange:#c2780a; --blue:#4a78e0; --teal:#3f8f86; --red:#c2410c; --grey:#a39f9d;
@@ -168,6 +168,10 @@ tr.click:hover td{background:#f7f4f3}
 .alert .when{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
 .note{background:#fff8e6;border:1px solid #f1dfae;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:16px}
 .toolbar{display:flex;justify-content:flex-end;gap:10px;margin-bottom:14px}
+td .rule{color:var(--muted);font-size:12px;line-height:1.4;margin-top:3px}  /* the rule of a task: second line of its cell */
+td.nw{white-space:nowrap}                                  /* short values: one line, the long text columns take the rest */
+.narrow{max-width:920px}                                   /* a table of few short columns does not stretch over the whole page */
+.occ{display:flex;align-items:center;gap:12px}.occ>div{flex:1}.occ>span{min-width:44px;text-align:right;white-space:nowrap}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}#view{padding:16px}.top{padding:10px 16px}}
 </style>
 <style>.app{min-height:calc(100vh - 48px)}</style>
@@ -181,7 +185,7 @@ tr.click:hover td{background:#f7f4f3}
     <div id="view"></div>
   </main>
 </div>
-<script src="/domains.js?v=20261204g"></script>
+<script src="/domains.js?v=20261204h"></script>
 <script>
 /* ---------- registers ---------- */
 /* Source: the live demo (prototype/resort-glb). The map is 2D (2026-12-03; it was the 3D demo in a frame, ~11 MB): fleet-map.webp = one top-down render of the demo
@@ -650,8 +654,8 @@ function events(r){
   return `<ul class="ev">${E.map((e,i)=>`<li><i class="dot" style="background:${c[i]}"></i>${e}<span>${i<1?'now':'earlier'}</span></li>`).join('')}</ul>`;
 }
 function missionTable(list){
-  return `<div class="card"><table><tr><th>ID</th><th>Task type</th><th>Domain</th><th>Target site</th><th>Robot</th><th>Schedule</th><th>Start / hold rule</th><th>Progress</th><th>Status</th></tr>
-  ${list.map(m=>{const r=byId(m.robot);return `<tr class="click" data-a="robot" data-v="${m.robot}"><td>${m.id}</td><td>${TASKT[m.type]}</td><td>${domPill(dom(r))}</td><td>${m.site}</td><td>${m.robot}</td><td>${m.sched}</td><td class="muted" style="font-size:12px">${m.rule}</td><td>${m.prog!=null?bar(m.prog,col(dom(r))):'<span class="muted">—</span>'}</td><td>${m.st}</td></tr>`}).join('')}</table></div>`;
+  return `<div class="card"><table><tr><th>ID</th><th>Target site · start / hold rule</th><th>Task type</th><th>Domain</th><th>Robot</th><th style="width:190px">Schedule</th><th style="width:120px">Progress</th><th>Status</th></tr>
+  ${list.map(m=>{const r=byId(m.robot);return `<tr class="click" data-a="robot" data-v="${m.robot}"><td class="nw">${m.id}</td><td>${m.site}${m.rule&&m.rule!=='—'?`<div class="rule">${m.rule}</div>`:''}</td><td class="nw">${TASKT[m.type]}</td><td>${domPill(dom(r))}</td><td class="nw">${m.robot}</td><td>${m.sched}</td><td>${m.prog!=null?bar(m.prog,col(dom(r))):'<span class="muted">—</span>'}</td><td class="nw">${m.st}</td></tr>`}).join('')}</table></div>`;
 }
 function alertList(list){
   return list.length?`<div class="card">${list.map(a=>{const r=byId(a.robot);return `<div class="alert" data-a="robot" data-v="${a.robot}"><div class="sev" style="background:${a.sev}"></div><div><div class="t">${a.t}</div><div>${domPill(dom(r))} <span class="muted">&nbsp;${a.robot} · ${model(r).n} · ${a.x}</span></div>${a.chain?`<div class="chain">${a.chain}</div>`:''}</div><div class="when">${a.when}</div></div>`}).join('')}</div>`:'<div class="card"><div class="body muted">No alerts.</div></div>';
@@ -694,8 +698,8 @@ function vAdmin(){
   if(S.admin==='robots') b=`<div class="toolbar"><button class="btn green">+ Add robot</button></div>`+robotTable();
   else if(S.admin==='models') b=`<div class="note">The model sets the domain, the task type, the module block and the telemetry profile. A new domain is a new row here; the robot card and the lists need no new code.</div><div class="toolbar"><button class="btn green">+ Add model</button></div>
     <div class="card"><table><tr><th>Model</th><th>Domain</th><th>Task type</th><th>Module block</th><th>Telemetry profile</th><th>Robots</th></tr>${Object.entries(MODELS).filter(([k,m])=>inDom(m.d)).map(([k,m])=>`<tr><td>${m.n}</td><td>${domPill(m.d)}</td><td>${TASKT[m.task]}</td><td>${m.module}</td><td class="muted" style="font-size:12px">${m.tele.map(t=>t[0].split(',')[0]).join(' · ')}</td><td>${ROBOTS.filter(r=>r.m===k).length}</td></tr>`).join('')}</table></div>`;
-  else if(S.admin==='docks') b=`<div class="toolbar"><button class="btn green">+ Add dock station</button></div><div class="card"><table><tr><th>Name</th><th>Type</th><th>Domain</th><th>Occupancy</th><th>Status</th></tr>${DOCKS.filter(d=>inDom(d.d)).map(d=>`<tr><td>${d.n}</td><td>${d.type}</td><td>${domPill(d.d)}</td><td><div style="display:flex;align-items:center;gap:12px"><div style="flex:1;max-width:260px">${bar(occ(d)/(cap(d)||1)*100)}</div>${occ(d)}/${cap(d)}</div></td><td><span class="st"><i class="dot" style="background:var(--green)"></i>Active</span></td></tr>`).join('')}</table></div>`;
-  else b=`<div class="toolbar"><button class="btn green">+ Add user</button></div><div class="card"><table><tr><th>Name</th><th>Role</th><th>Domain access</th></tr>${USERS.map(u=>`<tr><td>${u.n}</td><td>${u.role}</td><td>${u.dom==='all'?'All domains':u.dom.map(d=>DOMAINS[d]).join(' · ')}</td></tr>`).join('')}</table></div>`;
+  else if(S.admin==='docks') b=`<div class="toolbar"><button class="btn green">+ Add dock station</button></div><div class="card"><table><tr><th style="width:24%">Name</th><th style="width:24%">Type</th><th style="width:150px">Domain</th><th>Occupancy</th><th style="width:120px">Status</th></tr>${DOCKS.filter(d=>inDom(d.d)).map(d=>`<tr><td>${d.n}</td><td>${d.type}</td><td>${domPill(d.d)}</td><td><div class="occ"><div>${bar(occ(d)/(cap(d)||1)*100)}</div><span>${occ(d)}/${cap(d)}</span></div></td><td><span class="st"><i class="dot" style="background:var(--green)"></i>Active</span></td></tr>`).join('')}</table></div>`;
+  else b=`<div class="toolbar narrow"><button class="btn green">+ Add user</button></div><div class="card narrow"><table><tr><th style="width:26%">Name</th><th>Role</th><th style="width:34%">Domain access</th></tr>${USERS.map(u=>`<tr><td>${u.n}</td><td>${u.role}</td><td>${u.dom==='all'?'All domains':u.dom.map(d=>DOMAINS[d]).join(' · ')}</td></tr>`).join('')}</table></div>`;
   return `<h1>Administration</h1><div class="sub">${scope()}</div><div class="tabs">${tabs.map(([k,t])=>k[0]==='x'?`<button class="off">${t}</button>`:`<button data-a="admin" data-v="${k}" class="${S.admin===k?'on':''}">${t}</button>`).join('')}</div>${b}`;
 }
 /* ---------- Task Manager: concept prototype of task orchestration (founder 2026-12-04) ----------
