@@ -624,20 +624,20 @@ requestAnimationFrame(drawMap);
 const ZONE='#5c5a5a';   // zones, routes and site points: one neutral outline, no fill. The domain colour is for robot dots only (founder 2026-12-03)
 function overlay(){
   const sel=S.page==='robot'?byId(S.robot):null, all=allOn(), show=d=>sel?true:inDom(d), shapes=[], units=[];
-  // Fleet page = problems only (founder 2026-12-08): units in the exception queue or under a hold keep their domain colour and label,
-  // every other unit is a grey dot; only the zones with a hold are drawn. Other pages show everything of the selected domain.
+  // Fleet page shows the whole selected domain like every other page (founder 2026-12-08, second pass): all robots in the domain colour, all zones.
+  // Units in the exception queue or under a hold get a ring and a label; a zone with a hold gets a solid outline and its name.
   const fm=S.page==='fleet', q=fm?new Set(queue().map(a=>a.robot)):null, prob=r=>q.has(r.id)||held(r);
   for(const k in SITES){const s=SITES[k]; if(!show(s.d)) continue; const c=ZONE, on=sel&&sel.site===k;
-    if(fm){ if(s.poly&&ROBOTS.some(r=>r.site===k&&inDom(dom(r))&&held(r))) shapes.push({k:'poly',p:s.poly,c,w:2,ground:true,at:s.c,label:s.n}); continue; }
-    if(s.poly) shapes.push({k:'poly',p:s.poly,c,dash:on?'':'6 4',w:on?2.6:1.4,ground:true,at:s.c,label:(sel?on:!all)?s.n:''});
+    const hold=fm&&s.poly&&ROBOTS.some(r=>r.site===k&&inDom(dom(r))&&held(r));
+    if(s.poly) shapes.push({k:'poly',p:s.poly,c,dash:on||hold?'':'6 4',w:on||hold?2.6:1.4,ground:true,at:s.c,label:(hold||(sel?on:!all))?s.n:''});
     if(s.loop) shapes.push({k:'poly',p:s.loop,c,dash:'7 6',w:on?2.6:1.5});
     if(s.w) shapes.push({k:'dot',p:s.w,c,r:s.small?3:4.5,w:s.small?1.3:2,label:!s.small&&!all&&!sel?s.n:''});
   }
-  if(!fm) for(const d of DOCKS) if(d.w&&show(d.d)) shapes.push({k:'dot',p:d.w,c:'#555',r:4,w:1.6});
+  for(const d of DOCKS) if(d.w&&show(d.d)) shapes.push({k:'dot',p:d.w,c:'#555',r:4,w:1.6});
   if((sel&&sel.id==='Drone1')||(fm&&q.has('Drone1'))||(!sel&&!fm&&S.dom===dom(byId('Drone1')))) shapes.push({k:'dot',p:SHARK,c:'#d9483b',r:15,w:2,label:'Object in the water'});
   for(const r of ROBOTS){ if(sel? r.id!==sel.id : !inDom(dom(r))) continue;
     const p=fm&&prob(r);
-    units.push({id:r.id,x:r.w[0],z:r.w[1],c:fm&&!p?'#c6c1bf':HEX[dom(r)],sel:!!sel,ring:p,label:!!sel||p||(!fm&&!all),dim:!sel&&(fm?!p:r.st!=='active'),tip:sel?'':`<b>${r.id}</b><div><label>Type</label>${model(r).n}</div><div><label>Domain</label>${DOMAINS[dom(r)]}</div><div><label>Mission</label>${mission(r)}</div>`});}
+    units.push({id:r.id,x:r.w[0],z:r.w[1],c:HEX[dom(r)],sel:!!sel,ring:p,label:!!sel||p||!all,dim:!sel&&!p&&r.st!=='active',tip:sel?'':`<b>${r.id}</b><div><label>Type</label>${model(r).n}</div><div><label>Domain</label>${DOMAINS[dom(r)]}</div><div><label>Mission</label>${mission(r)}</div>`});}
   return {shapes,units,focus:sel?sel.id:null};
 }
 function mountMap(){
@@ -715,7 +715,7 @@ function vFleet(){
     :`<div class="line"><i class="dot" style="background:var(--green)"></i><span>All domains on target</span>${MOD}</div>`;
   const held_=rs.filter(held).length;
   return `<h1>Fleet</h1><div class="sub">${scope()} · ${rs.length} robots · ${q.length?q.length+' open exception'+(q.length>1?'s':''):'no open exceptions'}${held_?` · ${held_} under a closure or hold`:''}</div>
-  <div class="mapbox"></div><div class="maphint">Coloured: units in the queue or under a hold, and the zones they work in. Grey: the rest of the fleet.</div>
+  <div class="mapbox"></div><div class="maphint">Dot colour: operating domain. Ring and label: a unit in the queue or under a hold. Solid outline: a zone under a closure.</div>
   <div class="card xq"><label class="hd">Needs a person · oldest first</label>${q.length
     ?`<table><tr><th>Open for</th><th>Unit</th><th>Domain</th><th>What happened</th><th>Owner</th><th></th></tr>${rows}</table>`
     :'<div class="empty">Nothing waits for a person. The fleet runs by its rules.</div>'}</div>
