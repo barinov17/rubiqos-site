@@ -715,10 +715,10 @@ function vFleet(){
     :`<div class="line"><i class="dot" style="background:var(--green)"></i><span>All domains on target</span>${MOD}</div>`;
   const held_=rs.filter(held).length;
   return `<h1>Fleet</h1><div class="sub">${scope()} · ${rs.length} robots · ${q.length?q.length+' open exception'+(q.length>1?'s':''):'no open exceptions'}${held_?` · ${held_} under a closure or hold`:''}</div>
+  <div class="mapbox"></div><div class="maphint">Coloured: units in the queue or under a hold, and the zones they work in. Grey: the rest of the fleet.</div>
   <div class="card xq"><label class="hd">Needs a person · oldest first</label>${q.length
     ?`<table><tr><th>Open for</th><th>Unit</th><th>Domain</th><th>What happened</th><th>Owner</th><th></th></tr>${rows}</table>`
     :'<div class="empty">Nothing waits for a person. The fleet runs by its rules.</div>'}</div>
-  <div class="mapbox"></div><div class="maphint">Coloured: units in the queue or under a hold, and the zones they work in. Grey: the rest of the fleet.</div>
   <div class="card watch">${capLine}${slLines}</div>`;
 }
 /* Fleet list page: the 96-row table with a status filter; the domain filter is the top bar. */
