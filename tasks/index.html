@@ -174,6 +174,31 @@ tr.click:hover td{background:#f7f4f3}
 .dash .leg{font-size:12px}
 .dash .leg li{padding:1px 0}
 .dash .leg li>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Fleet page (2026-12-08): the duty operator's screen. Exception queue, map of problems only, two watch lines. Reports and the robot list are own pages. */
+.card>label.hd{display:block;padding:12px 18px 0;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#555}
+.xq{margin-bottom:14px}
+.xq table{margin-top:8px}
+.xq th{padding:8px 14px;background:none}
+.xq td{padding:9px 14px;font-size:13px}
+.xq .age{white-space:nowrap;font-weight:500;width:70px}
+.xq .u{white-space:nowrap;font-weight:500}
+.xq .u .muted{font-weight:400}
+.xq .who{color:var(--muted);white-space:nowrap}
+.xq .act{display:flex;gap:6px;justify-content:flex-end}
+.xq .act .btn{padding:6px 10px;font-size:12px;white-space:nowrap}
+.xq td{vertical-align:middle}
+.xq .empty{padding:14px 18px 16px;color:var(--muted)}
+.maphint{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.watch{padding:0 18px 10px;margin-top:14px}
+.watch .line{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px}
+.watch .line+.line{border-top:1px solid var(--line)}
+.watch .line b{font-weight:500}
+.watch .line .dot{margin:0}
+.watch .line .mdl{font-style:normal;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11px;margin-left:auto;white-space:nowrap}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filt button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;color:#555;cursor:pointer}
+.filt button b{font-weight:500}
+.filt button.on{background:var(--text);color:#fff;border-color:var(--text)}
 .kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
 .charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .chart{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
@@ -442,7 +467,8 @@ const USERS=[
 ];
 
 /* ---------- helpers ---------- */
-const S={page:'tasks',dom:'all',robot:null,tab:'overview',admin:'models'};
+const S={page:'tasks',dom:'all',robot:null,tab:'overview',admin:'models',lst:'all'};   // lst: status filter of the Fleet list page
+const ACK=new Set();                                                           // exceptions the operator acknowledged in this session (prototype state, not saved)
 const model=r=>MODELS[r.m], dom=r=>model(r).d;
 // the selected catalogue model of a robot type. ROBOT_PIC: put in by the site build from robot-catalog/platform.txt; rq-pick: the choice made on the Robotic Fleet tab
 const pic=k=>{const pa=(window.ROBOT_PIC||{})[k]||[]; let pk; try{pk=JSON.parse(localStorage.getItem('rq-pick')||'{}')[k];}catch(e){} return pa.find(x=>x.k===pk)||pa[0];};
@@ -461,7 +487,9 @@ const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;${c?`background:${c}`:'
 const pts=a=>a.map(p=>p.join(',')).join(' ');
 const ICON={
   fleet:'<rect x="4" y="9" width="16" height="10" rx="2"/><path d="M12 9V5M8 5h8M9 14h.01M15 14h.01"/>',
+  list:'<path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11"/>',
   tasks:'<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="3" y="15" width="6" height="5" rx="1"/><rect x="15" y="9.500" width="6" height="5" rx="1"/><path d="M9 6.500h3v11H9M12 12h3"/>',
+  reports:'<path d="M4 20h16M6 20V11M11 20V6M16 20v-8M21 20V9"/>',
   missions:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h6"/>',
   sites:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
   alerts:'<path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"/><path d="M12 8v5M12 16h.01"/>',
@@ -563,7 +591,7 @@ function buildMap(m){
   for(const it of items) if(it.label){const t=sv('text',{'font-size':11,'font-weight':500,fill:it.c,'text-anchor':'middle',stroke:'#fff','stroke-width':3,'paint-order':'stroke'}); t.textContent=it.label; ov.appendChild(t); it.t=t;}
   for(const u of m.units){
     const g=sv('g',{class:'u'});
-    if(u.sel) g.appendChild(sv('circle',{r:17,fill:u.c,opacity:.25}));
+    if(u.sel||u.ring) g.appendChild(sv('circle',{r:u.sel?17:12,fill:u.c,opacity:.25}));
     g.appendChild(sv('circle',{r:u.sel?8:5.5,fill:u.c,stroke:'#fff','stroke-width':1.8,opacity:u.dim?.6:1}));
     if(u.label){const t=sv('text',{x:9,y:-7,'font-size':10.5,'font-weight':500,fill:'#222',stroke:'#fff','stroke-width':2.6,'paint-order':'stroke'}); t.textContent=u.id; g.appendChild(t);}
     if(u.tip){g.addEventListener('pointerenter',()=>{hov=g; tipEl.innerHTML=u.tip; tipEl.hidden=false;}); g.addEventListener('pointerleave',()=>{if(hov===g){hov=null; tipEl.hidden=true;}});}
@@ -596,15 +624,20 @@ requestAnimationFrame(drawMap);
 const ZONE='#5c5a5a';   // zones, routes and site points: one neutral outline, no fill. The domain colour is for robot dots only (founder 2026-12-03)
 function overlay(){
   const sel=S.page==='robot'?byId(S.robot):null, all=allOn(), show=d=>sel?true:inDom(d), shapes=[], units=[];
+  // Fleet page = problems only (founder 2026-12-08): units in the exception queue or under a hold keep their domain colour and label,
+  // every other unit is a grey dot; only the zones with a hold are drawn. Other pages show everything of the selected domain.
+  const fm=S.page==='fleet', q=fm?new Set(queue().map(a=>a.robot)):null, prob=r=>q.has(r.id)||held(r);
   for(const k in SITES){const s=SITES[k]; if(!show(s.d)) continue; const c=ZONE, on=sel&&sel.site===k;
+    if(fm){ if(s.poly&&ROBOTS.some(r=>r.site===k&&inDom(dom(r))&&held(r))) shapes.push({k:'poly',p:s.poly,c,w:2,ground:true,at:s.c,label:s.n}); continue; }
     if(s.poly) shapes.push({k:'poly',p:s.poly,c,dash:on?'':'6 4',w:on?2.6:1.4,ground:true,at:s.c,label:(sel?on:!all)?s.n:''});
     if(s.loop) shapes.push({k:'poly',p:s.loop,c,dash:'7 6',w:on?2.6:1.5});
     if(s.w) shapes.push({k:'dot',p:s.w,c,r:s.small?3:4.5,w:s.small?1.3:2,label:!s.small&&!all&&!sel?s.n:''});
   }
-  for(const d of DOCKS) if(d.w&&show(d.d)) shapes.push({k:'dot',p:d.w,c:'#555',r:4,w:1.6});
-  if((sel&&sel.id==='Drone1')||(!sel&&S.dom===dom(byId('Drone1')))) shapes.push({k:'dot',p:SHARK,c:'#d9483b',r:15,w:2,label:'Object in the water'});
+  if(!fm) for(const d of DOCKS) if(d.w&&show(d.d)) shapes.push({k:'dot',p:d.w,c:'#555',r:4,w:1.6});
+  if((sel&&sel.id==='Drone1')||(fm&&q.has('Drone1'))||(!sel&&!fm&&S.dom===dom(byId('Drone1')))) shapes.push({k:'dot',p:SHARK,c:'#d9483b',r:15,w:2,label:'Object in the water'});
   for(const r of ROBOTS){ if(sel? r.id!==sel.id : !inDom(dom(r))) continue;
-    units.push({id:r.id,x:r.w[0],z:r.w[1],c:HEX[dom(r)],sel:!!sel,label:!!sel||!all,dim:!sel&&r.st!=='active',tip:sel?'':`<b>${r.id}</b><div><label>Type</label>${model(r).n}</div><div><label>Domain</label>${DOMAINS[dom(r)]}</div><div><label>Mission</label>${mission(r)}</div>`});}
+    const p=fm&&prob(r);
+    units.push({id:r.id,x:r.w[0],z:r.w[1],c:fm&&!p?'#c6c1bf':HEX[dom(r)],sel:!!sel,ring:p,label:!!sel||p||(!fm&&!all),dim:!sel&&(fm?!p:r.st!=='active'),tip:sel?'':`<b>${r.id}</b><div><label>Type</label>${model(r).n}</div><div><label>Domain</label>${DOMAINS[dom(r)]}</div><div><label>Mission</label>${mission(r)}</div>`});}
   return {shapes,units,focus:sel?sel.id:null};
 }
 function mountMap(){
@@ -628,17 +661,17 @@ function chart(t,min,max,kind,c,seed){
 
 /* ---------- views ---------- */
 function shell(){
-  const nav=[['fleet','Fleet'],['tasks','Task Manager'],['missions','Missions'],['sites','Sites'],['alerts','Alerts'],['admin','Administration']];
-  document.getElementById('rail').innerHTML=nav.map(([k,t])=>`<button title="${t}" data-a="page" data-v="${k}" class="${S.page===k||(k==='fleet'&&S.page==='robot')?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${k==='alerts'?'<span class="badge">'+ALERTS.filter(a=>inDom(dom(byId(a.robot)))).length+'</span>':''}</button>`).join('');
+  const nav=[['fleet','Fleet'],['list','Fleet list'],['tasks','Task Manager'],['missions','Missions'],['sites','Sites'],['alerts','Alerts'],['reports','Reports'],['admin','Administration']];
+  document.getElementById('rail').innerHTML=nav.map(([k,t])=>`<button title="${t}" data-a="page" data-v="${k}" class="${S.page===k||(k==='fleet'&&S.page==='robot')?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${k==='alerts'?'<span class="badge">'+queue().length+'</span>':''}</button>`).join('');
   const cnt=d=>ROBOTS.filter(r=>d==='all'||dom(r)===d).length;
   document.getElementById('top').innerHTML=`<div class="dom"><button data-a="domain" data-v="all" aria-pressed="${allOn()}" class="dchip ${allOn()?'on':''}" style="--c:#151414">All <b>${cnt('all')}</b></button>${Object.keys(DOMAINS).map(d=>`<button data-a="domain" data-v="${d}" aria-pressed="${inDom(d)}" class="dchip ${inDom(d)?'on':''}" style="--c:${col(d)}">${DOMAINS[d]} <b>${cnt(d)}</b></button>`).join('')}</div>
   <div class="clock">Simulation snapshot</div>`;
 }
 const scope=()=>allOn()?'All domains':DOMAINS[S.dom];
 
-function robotTable(){
+function robotTable(list){
   return `<div class="card"><table><tr><th>ID</th><th>Domain</th><th>Model</th><th>Current task</th><th>Home dock station</th><th>Battery</th><th>Status</th></tr>
-  ${robots().map(r=>{const s=SITES[r.site];return `<tr class="click" data-a="robot" data-v="${r.id}"><td>${r.id}</td><td>${domPill(dom(r))}</td><td>${picImg(r.m,'th')}${model(r).n}</td>
+  ${list.map(r=>{const s=SITES[r.site];return `<tr class="click" data-a="robot" data-v="${r.id}"><td>${r.id}</td><td>${domPill(dom(r))}</td><td>${picImg(r.m,'th')}${model(r).n}</td>
   <td style="max-width:420px">${r.st==='active'?r.task:`<span class="muted">${r.task}</span>`}</td>
   <td>${r.dock}</td><td>${r.bat}%</td><td>${stHtml(r)}</td></tr>`}).join('')}</table></div>`;
 }
@@ -656,45 +689,68 @@ const DASH={
   engineering:{kpi:'Inspection rounds done',a:8,t:8,of:1,done:8,help:0,prev:2,need:[6,6,7,5]}
 };
 const LVL=p=>p>=100?'var(--green)':p>=85?'var(--orange)':'var(--red)';
-/* Dashboard of the Fleet page: between the map and the robot table, for the selected domain. Blocks marked "Modelled" read DASH;
-   the other numbers are counted from ROBOTS and ALERTS of the map snapshot. */
-function dash(){
-  const rs=robots(),n=rs.length,cnt=k=>rs.filter(r=>r.st===k).length,doms=DOMAIN_REGISTER.filter(d=>inDom(d.id));
-  const low=rs.filter(r=>r.bat<30).length,avg=n?Math.round(rs.reduce((s,r)=>s+r.bat,0)/n):0,mod='<em class="mdl">Modelled</em>';
-  const kv=(l,v)=>`<div class="drow2"><span>${l}</span><b>${v}</b></div>`;
-  // 1 service level
-  const sl=doms.map(d=>{const k=DASH[d.id],p=Math.min(100,Math.round(100*(k.low?k.t/k.a:k.a/k.t)));
-    return `<tr><td><i class="dot" style="background:${LVL(p)}"></i>${domPill(d.id)}</td><td>${k.kpi}</td><td class="num">${k.of?k.a+' of '+k.t:k.a+k.u}</td><td class="num muted">${k.of?k.t:k.t+k.u}</td><td style="width:26%">${bar(p,LVL(p))}</td></tr>`}).join('');
-  // 2 exceptions: the open alerts, oldest first. Age in minutes = ASSUMPTION (the snapshot has no clock).
-  const al=ALERTS.map((a,i)=>({...a,min:2+(i*7)%19,d:dom(byId(a.robot))})).filter(a=>inDom(a.d)).sort((x,y)=>y.min-x.min);
-  const owner=d=>(USERS.find(u=>u.dom!=='all'&&u.dom.includes(d))||USERS[0]).role;
-  // 3 capacity: units of the domain with 30% charge or more, against the need of DASH
-  const cap=d=>ROBOTS.filter(r=>dom(r)===d&&r.bat>=30).length;
-  const short=[];
-  const fc=doms.map(d=>`<tr><td>${domPill(d.id)}</td>${DASH[d.id].need.map((x,h)=>{const c=cap(d.id),p=Math.round(100*x/c);if(x>c)short.push(`${d.name} +${h+1} h: ${x-c} short`);
-    return `<td class="cell" style="background:color-mix(in srgb,${p>100?'var(--red)':p>=85?'var(--orange)':'var(--green)'} ${p>100?30:p>=85?24:12}%,#fff)" title="needs ${x} · has ${c}">${x} / ${c}</td>`}).join('')}</tr>`).join('');
-  // 4 autonomy
-  const done=doms.reduce((s,d)=>s+DASH[d.id].done,0),help=doms.reduce((s,d)=>s+DASH[d.id].help,0),rate=(100*help/done).toFixed(1),prev=(doms.reduce((s,d)=>s+DASH[d.id].prev*DASH[d.id].done,0)/done).toFixed(1);
-  // 5 readiness: counted from the snapshot
-  const ready=rs.filter(r=>r.bat>=30&&r.st!=='charging'&&r.st!=='paused').length;
-  // 6 restrictions: the robots that work in a closed place or hold by a rule, read from their task
-  const res=rs.filter(r=>/ closed for |holds over/i.test(r.task)||r.st==='paused').map(r=>`<li class="click" data-a="robot" data-v="${r.id}" title="${r.task}"><span><em>${r.id}</em> · ${r.task}</span></li>`);
-  return `<div class="ref"><span><b>${n}</b> robots</span><span><b>${cnt('active')+cnt('returning')}</b> on a mission</span><span><b>${cnt('waiting')}</b> waiting</span><span><b>${cnt('charging')}</b> charging</span><span>average charge <b>${avg}%</b></span><span><b>${low}</b> below 30%</span></div>
-  <div class="dash">
-   <div class="card w4"><label>Service level today · actual against target ${mod}</label><table class="sl"><tr><th>Domain</th><th>Measure</th><th class="num">Actual</th><th class="num">Target</th><th>Share of target</th></tr>${sl}</table></div>
-   <div class="card w2"><label>Next four hours · units needed / units with charge ${mod}</label><table class="fc"><tr><th></th><th>+1 h</th><th>+2 h</th><th>+3 h</th><th>+4 h</th></tr>${fc}</table>
-     <div class="hint">${short.length?short.join(' · '):'Every domain has enough units for the next four hours'}</div></div>
-   <div class="card w3"><label>Needs a person now</label><div class="big"${al.length?' style="color:var(--red)"':''}>${al.length}<small>${al.length?`open · oldest ${al[0].min} min`:'no open alerts'}</small></div>
-     <ul class="leg al">${al.slice(0,4).map(a=>`<li class="click" data-a="robot" data-v="${a.robot}" title="${a.x}"><i class="dot" style="background:${a.sev}"></i><span><em>${a.robot}</em> · ${a.x}</span><span class="muted">${owner(a.d)}</span><b>${a.min} min</b></li>`).join('')}${al.length>4?`<li class="muted">and ${al.length-4} more in Alerts</li>`:''}</ul></div>
-   <div class="card w3"><label>Restrictions in force</label><div class="big">${res.length}<small>${res.length?'units work under a closure or a hold':'no closure or hold'}</small></div><ul class="leg al">${res.slice(0,4).join('')}</ul></div>
-   <div class="card w3"><label>Autonomy ${mod}</label><div class="big">${rate}<small>interventions per 100 missions · ${prev} last week</small></div>${kv('Missions closed today',done)}${kv('Operator stepped in',help)}</div>
-   <div class="card w3"><label>Fleet readiness</label><div class="big">${n?Math.round(100*ready/n):0}%<small>${ready} of ${n} fit for service · charge 30% or more, not charging</small></div>${kv('At a charger',cnt('charging'))}${kv('Below 30% charge',low)}${kv('Paused by a rule',cnt('paused'))}</div>
-  </div>`;
+const MOD='<em class="mdl">Modelled</em>';
+/* Shared readings of the Fleet page and the Reports page. "Modelled" blocks read DASH; the rest is counted from ROBOTS and ALERTS of the snapshot. */
+const held=r=>/ closed for |holds over/i.test(r.task)||r.st==='paused';             // works in a closed place or holds by a rule
+const owner=d=>(USERS.find(u=>u.dom!=='all'&&u.dom.includes(d))||USERS[0]).role;    // the role that owns the domain's exceptions
+const fit=d=>ROBOTS.filter(r=>dom(r)===d&&r.bat>=30).length;                          // units of the domain with 30% charge or more
+// Exception queue: the open alerts of the selected domains that nobody acknowledged, oldest first. Age in minutes = ASSUMPTION (the snapshot has no clock).
+function queue(){
+  return ALERTS.map((a,i)=>({...a,key:a.robot+'|'+a.x,min:2+(i*7)%19,d:dom(byId(a.robot))})).filter(a=>inDom(a.d)&&!ACK.has(a.key)).sort((x,y)=>y.min-x.min);
 }
+function level(id){const k=DASH[id];return Math.min(100,Math.round(100*(k.low?k.t/k.a:k.a/k.t)));}
+function shortfall(doms){const out=[];for(const d of doms){const c=fit(d.id);DASH[d.id].need.forEach((x,h)=>{if(x>c)out.push({d,h:h+1,n:x-c});});}return out;}
+/* Fleet page = the duty operator's screen, one goal: miss nothing. Only what changes the operator's action in the next hour stays here (founder, 2026-12-08). */
 function vFleet(){
-  const rs=robots(),n=k=>rs.filter(r=>r.st===k).length;
-  return `<h1>Fleet</h1><div class="sub">${scope()} · ${rs.length} robots ·${n('active')} working · ${n('returning')} returning · ${n('charging')} charging · ${n('waiting')} waiting</div>
-  <div class="mapbox" style="margin-bottom:18px"></div>${dash()}${robotTable()}`;
+  const rs=robots(),doms=DOMAIN_REGISTER.filter(d=>inDom(d.id)),q=queue();
+  const rows=q.map(a=>`<tr><td class="age">${a.min} min</td><td class="u">${a.robot} <span class="muted">· ${model(byId(a.robot)).n}</span></td><td>${domPill(a.d)}</td><td>${a.t}</td><td class="who">${owner(a.d)}</td>
+    <td><div class="act"><button class="btn pri" data-a="robot" data-v="${a.robot}">${/^Detection/.test(a.x)?'Open camera':'Open robot'}</button><button class="btn" data-a="ack" data-v="${a.key}">Acknowledge</button></div></td></tr>`).join('');
+  const sh=shortfall(doms);
+  const capLine=sh.length
+    ?`<div class="line"><i class="dot" style="background:var(--red)"></i><span>${sh.map(s=>`<b>${s.d.name}</b>: ${s.n} unit${s.n>1?'s':''} short at +${s.h} h`).join(' · ')}</span>${MOD}</div>`
+    :`<div class="line"><i class="dot" style="background:var(--green)"></i><span>Enough units for the next four hours</span>${MOD}</div>`;
+  const below=doms.filter(d=>level(d.id)<100);
+  const slLines=below.length
+    ?below.map(d=>{const k=DASH[d.id],p=level(d.id);return `<div class="line"><i class="dot" style="background:${LVL(p)}"></i><span><b>${d.name}</b>: ${k.kpi.toLowerCase()} ${k.of?k.a+' of '+k.t:k.a+k.u+' against '+k.t+k.u}</span>${MOD}</div>`}).join('')
+    :`<div class="line"><i class="dot" style="background:var(--green)"></i><span>All domains on target</span>${MOD}</div>`;
+  const held_=rs.filter(held).length;
+  return `<h1>Fleet</h1><div class="sub">${scope()} · ${rs.length} robots · ${q.length?q.length+' open exception'+(q.length>1?'s':''):'no open exceptions'}${held_?` · ${held_} under a closure or hold`:''}</div>
+  <div class="card xq"><label class="hd">Needs a person · oldest first</label>${q.length
+    ?`<table><tr><th>Open for</th><th>Unit</th><th>Domain</th><th>What happened</th><th>Owner</th><th></th></tr>${rows}</table>`
+    :'<div class="empty">Nothing waits for a person. The fleet runs by its rules.</div>'}</div>
+  <div class="mapbox"></div><div class="maphint">Coloured: units in the queue or under a hold, and the zones they work in. Grey: the rest of the fleet.</div>
+  <div class="card watch">${capLine}${slLines}</div>`;
+}
+/* Fleet list page: the 96-row table with a status filter; the domain filter is the top bar. */
+function vList(){
+  const rs=robots(),n=k=>k==='all'?rs.length:rs.filter(r=>r.st===k).length,F=[['all','All'],['active','Working'],['returning','Returning'],['charging','Charging'],['waiting','Waiting'],['paused','Paused']];
+  const list=S.lst==='all'?rs:rs.filter(r=>r.st===S.lst);
+  return `<h1>Fleet list</h1><div class="sub">${scope()} · ${rs.length} robots</div>
+  <div class="filt">${F.map(([k,t])=>`<button data-a="lst" data-v="${k}" class="${S.lst===k?'on':''}">${t} <b>${n(k)}</b></button>`).join('')}</div>${robotTable(list)}`;
+}
+/* Reports page: service level, four-hour forecast, autonomy, readiness and restrictions. Not for the duty operator; for the shift review. */
+function vReports(){
+  const rs=robots(),n=rs.length,cnt=k=>rs.filter(r=>r.st===k).length,doms=DOMAIN_REGISTER.filter(d=>inDom(d.id));
+  const low=rs.filter(r=>r.bat<30).length,avg=n?Math.round(rs.reduce((s,r)=>s+r.bat,0)/n):0;
+  const kv=(l,v)=>`<div class="drow2"><span>${l}</span><b>${v}</b></div>`;
+  const sl=doms.map(d=>{const k=DASH[d.id],p=level(d.id);
+    return `<tr><td><i class="dot" style="background:${LVL(p)}"></i>${domPill(d.id)}</td><td>${k.kpi}</td><td class="num">${k.of?k.a+' of '+k.t:k.a+k.u}</td><td class="num muted">${k.of?k.t:k.t+k.u}</td><td style="width:26%">${bar(p,LVL(p))}</td></tr>`}).join('');
+  const sh=shortfall(doms);
+  const fc=doms.map(d=>`<tr><td>${domPill(d.id)}</td>${DASH[d.id].need.map(x=>{const c=fit(d.id),p=Math.round(100*x/c);
+    return `<td class="cell" style="background:color-mix(in srgb,${p>100?'var(--red)':p>=85?'var(--orange)':'var(--green)'} ${p>100?30:p>=85?24:12}%,#fff)" title="needs ${x} · has ${c}">${x} / ${c}</td>`}).join('')}</tr>`).join('');
+  const done=doms.reduce((s,d)=>s+DASH[d.id].done,0),help=doms.reduce((s,d)=>s+DASH[d.id].help,0),rate=done?(100*help/done).toFixed(1):'0.0',prev=done?(doms.reduce((s,d)=>s+DASH[d.id].prev*DASH[d.id].done,0)/done).toFixed(1):'0.0';
+  const ready=rs.filter(r=>r.bat>=30&&r.st!=='charging'&&r.st!=='paused').length;
+  const res=rs.filter(held).map(r=>`<li class="click" data-a="robot" data-v="${r.id}" title="${r.task}"><span><em>${r.id}</em> · ${r.task}</span></li>`);
+  return `<h1>Reports</h1><div class="sub">${scope()} · shift to date · snapshot</div>
+  <div class="ref"><span><b>${n}</b> robots</span><span><b>${cnt('active')+cnt('returning')}</b> on a mission</span><span><b>${cnt('waiting')}</b> waiting</span><span><b>${cnt('charging')}</b> charging</span><span>average charge <b>${avg}%</b></span><span><b>${low}</b> below 30%</span></div>
+  <div class="dash">
+   <div class="card w4"><label>Service level today · actual against target ${MOD}</label><table class="sl"><tr><th>Domain</th><th>Measure</th><th class="num">Actual</th><th class="num">Target</th><th>Share of target</th></tr>${sl}</table></div>
+   <div class="card w2"><label>Next four hours · units needed / units with charge ${MOD}</label><table class="fc"><tr><th></th><th>+1 h</th><th>+2 h</th><th>+3 h</th><th>+4 h</th></tr>${fc}</table>
+     <div class="hint">${sh.length?sh.map(s=>`${s.d.name} +${s.h} h: ${s.n} short`).join(' · '):'Every domain has enough units for the next four hours'}</div></div>
+   <div class="card w2"><label>Autonomy ${MOD}</label><div class="big">${rate}<small>interventions per 100 missions · ${prev} last week</small></div>${kv('Missions closed today',done)}${kv('Operator stepped in',help)}</div>
+   <div class="card w2"><label>Fleet readiness</label><div class="big">${n?Math.round(100*ready/n):0}%<small>${ready} of ${n} fit for service · charge 30% or more, not charging</small></div>${kv('At a charger',cnt('charging'))}${kv('Below 30% charge',low)}${kv('Paused by a rule',cnt('paused'))}</div>
+   <div class="card w2"><label>Restrictions in force</label><div class="big">${res.length}<small>${res.length?'units work under a closure or a hold':'no closure or hold'}</small></div><ul class="leg al">${res.slice(0,4).join('')}</ul></div>
+  </div>`;
 }
 function taskPanel(r){
   const m=model(r),s=SITES[r.site],p=r.prog||0,parts=r.task.split(' · ');
@@ -861,7 +917,7 @@ function mountTasks(){
 }
 function render(){
   shell();
-  document.getElementById('view').innerHTML={fleet:vFleet,robot:vRobot,tasks:vTasks,missions:vMissions,sites:vSites,alerts:vAlerts,admin:vAdmin}[S.page]();
+  document.getElementById('view').innerHTML={fleet:vFleet,list:vList,reports:vReports,robot:vRobot,tasks:vTasks,missions:vMissions,sites:vSites,alerts:vAlerts,admin:vAdmin}[S.page]();
   mountMap(); mountTasks();
 }
 document.addEventListener('click',e=>{
@@ -873,6 +929,8 @@ document.addEventListener('click',e=>{
   else if(a==='robot'){S.robot=v;S.page='robot';S.tab='overview';window.scrollTo(0,0);}
   else if(a==='tab') S.tab=v;
   else if(a==='admin') S.admin=v;
+  else if(a==='lst') S.lst=v;
+  else if(a==='ack') ACK.add(v);
   render();
 });
 render();
