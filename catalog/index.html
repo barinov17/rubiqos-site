@@ -17,22 +17,24 @@ body{margin:0;background:var(--bg);color:var(--navy);font:15px/1.45 var(--body)}
 .top .r{margin-left:auto;display:flex;align-items:center;gap:14px}
 #q{width:280px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:14px var(--body);background:var(--card)}
 #lmk{color:var(--accent);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}#lmk.on{color:var(--navy)}
-.nv{position:sticky;top:var(--navh,0px);z-index:5;margin:0 -28px;padding:0 28px;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs{display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid var(--line)}
-.tabs a{padding:9px 11px 8px;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--text);text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap}
-.tabs a:hover{color:var(--accent)}.tabs a.on{color:var(--navy);border-bottom-color:var(--navy);font-weight:600}
-.row{display:flex;align-items:flex-start;gap:16px;padding:10px 0}
+.nv{position:sticky;top:var(--navh,0px);z-index:5;margin:0 -28px;padding:6px 28px 0;background:var(--bg)}
+.tabs{display:flex;gap:3px;border-bottom:2px solid var(--navy)}
+.tabs a{flex:1 1 auto;padding:8px 6px 7px;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;background:var(--card);color:var(--navy);text-decoration:none;text-align:center;font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap}
+.tabs a span{display:block;margin-top:1px;font-size:11.5px;font-weight:400;color:var(--muted)}
+.tabs a:hover{border-color:var(--navy)}
+.tabs a.on{background:var(--navy);border-color:var(--navy);color:#fff}.tabs a.on span{color:rgba(255,255,255,.7)}
+.row{display:flex;align-items:flex-start;gap:16px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;box-shadow:0 6px 14px -10px rgba(0,0,0,.25)}
 .ch{display:none;flex:1;flex-wrap:wrap;gap:6px}.ch.on{display:flex}
-.ch a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--navy);text-decoration:none;font-size:13px;white-space:nowrap}
-.ch a span{margin-left:3px;color:var(--muted)}.ch a:hover{border-color:var(--accent);color:var(--accent)}
-.ch a.on{background:var(--navy);border-color:var(--navy);color:#fff}.ch a.on span{color:rgba(255,255,255,.7)}
+.ch a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--navy);text-decoration:none;font-size:13px;white-space:nowrap}
+.ch a span{margin-left:4px;color:var(--muted)}.ch a:hover{border-color:var(--navy)}
+.ch a.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}.ch a.on span{color:rgba(255,255,255,.75)}
 #cnt{flex:1;padding-top:6px;font-size:13.5px;color:var(--text)}
 #bar{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
 #bar select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--navy);font:500 13px var(--body);cursor:pointer}
 #bar .vw{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 #bar .vw button{padding:6px 12px;border:0;background:var(--card);color:var(--navy);font:500 13px var(--body);cursor:pointer}
 #bar .vw button.on{background:var(--navy);color:#fff}
-body.home .row,body.ix .row{display:none}body.home .nv,body.ix .nv{border-bottom:0}
+body.home .row,body.ix .row{display:none}
 body:not(.find):not(.mk) #cnt{display:none}
 #over{display:none;columns:3 300px;column-gap:28px;padding-top:26px}body.home #over{display:block}
 .og{break-inside:avoid;margin-bottom:26px}
@@ -72,7 +74,7 @@ body.ix #makers{display:block}
 footer{margin-top:40px;color:var(--muted);font-size:12px}
 [hidden]{display:none!important}
 @media(max-width:820px){.rw{padding:0 16px 40px}.top{padding-top:20px}.top h1{font-size:28px}.top .r{margin-left:0;width:100%}#q{flex:1;width:auto}
-.nv{margin:0 -16px;padding:0 16px}.tabs,.ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.row{flex-direction:column;gap:8px}.ch{width:100%}#bar{margin-left:0}
+.nv{margin:0 -16px;padding:0 16px}.tabs,.ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs a{flex:none;padding:8px 12px 7px}.row{flex-direction:column;gap:8px}.ch{width:100%}#bar{margin-left:0}
 body.ls .tx{display:block}body.ls a.mk{margin:1px 0 4px}}
 </style>
 </head>
@@ -81,7 +83,7 @@ body.ls .tx{display:block}body.ls a.mk{margin:1px 0 4px}}
 <div class="rw">
 <div class="top"><div><h1>Robotic Market Overview</h1><p>430 robots · 38 operations · 345 manufacturers</p></div>
 <div class="r"><input id="q" type="search" placeholder="Search model or manufacturer" aria-label="Search"><a href="#makers" id="lmk">Manufacturers A–Z</a></div></div>
-<div class="nv"><nav class="tabs"><a href="#" id="lall">All operations</a><a href="#d1">Guest services</a><a href="#d2">Food &amp; beverage</a><a href="#d3">Housekeeping &amp; cleaning</a><a href="#d4">Grounds &amp; pools</a><a href="#d5">Water &amp; marina</a><a href="#d6">Transport &amp; delivery</a><a href="#d7">Back of house &amp; logistics</a><a href="#d8">Security &amp; maintenance</a><a href="#d9">General-purpose humanoids</a></nav>
+<div class="nv"><nav class="tabs"><a href="#" id="lall" title="All operations">All<span>430</span></a><a href="#d1" title="Guest services">Guest<span>52</span></a><a href="#d2" title="Food &amp; beverage">F&amp;B<span>69</span></a><a href="#d3" title="Housekeeping &amp; cleaning">Housekeeping<span>57</span></a><a href="#d4" title="Grounds &amp; pools">Grounds<span>67</span></a><a href="#d5" title="Water &amp; marina">Marina<span>74</span></a><a href="#d6" title="Transport &amp; delivery">Transport<span>47</span></a><a href="#d7" title="Back of house &amp; logistics">Back of house<span>25</span></a><a href="#d8" title="Security &amp; maintenance">Security<span>28</span></a><a href="#d9" title="General-purpose humanoids">Humanoids<span>11</span></a></nav>
 <div class="row"><div class="ch" data-d="d1"><a href="#d1">All <span>52</span></a><a href="#c1">Reception &amp; concierge <span>16</span></a><a href="#c2">In-room &amp; in-villa delivery <span>14</span></a><a href="#c3">Wellness &amp; spa <span>10</span></a><a href="#c4">Clinic &amp; longevity <span>3</span></a><a href="#c5">Sports, entertainment &amp; events <span>9</span></a></div><div class="ch" data-d="d2"><a href="#d2">All <span>69</span></a><a href="#c6">Restaurant floor: serving &amp; bussing <span>18</span></a><a href="#c7">Kitchen: cooking <span>22</span></a><a href="#c8">Bar, coffee &amp; drinks <span>18</span></a><a href="#c9">Automated food kiosks <span>8</span></a><a href="#c10">Dishwashing <span>3</span></a></div><div class="ch" data-d="d3"><a href="#d3">All <span>57</span></a><a href="#c11">Room &amp; restroom cleaning <span>8</span></a><a href="#c12">Public-area floor cleaning <span>28</span></a><a href="#c13">Windows &amp; facades <span>11</span></a><a href="#c14">Disinfection <span>5</span></a><a href="#c15">Laundry &amp; linen <span>5</span></a></div><div class="ch" data-d="d4"><a href="#d4">All <span>67</span></a><a href="#c16">Lawns, golf &amp; landscaping <span>28</span></a><a href="#c17">Pest &amp; bird control <span>4</span></a><a href="#c18">Resort garden &amp; farm-to-table <span>2</span></a><a href="#c19">Outdoor sweeping &amp; litter <span>12</span></a><a href="#c20">Pools <span>17</span></a><a href="#c21">Beach cleaning <span>4</span></a></div><div class="ch" data-d="d5"><a href="#d5">All <span>74</span></a><a href="#c22">Marina &amp; water-surface cleaning <span>7</span></a><a href="#c23">Hull cleaning <span>9</span></a><a href="#c24">Underwater inspection &amp; maintenance <span>14</span></a><a href="#c25">Survey, patrol &amp; water-quality vessels <span>14</span></a><a href="#c26">Docking, mooring &amp; boat handling <span>8</span></a><a href="#c27">Autonomous passenger boats <span>6</span></a><a href="#c28">Guest water experiences <span>3</span></a><a href="#c29">Water safety &amp; rescue <span>13</span></a></div><div class="ch" data-d="d6"><a href="#d6">All <span>47</span></a><a href="#c30">Guest transport <span>23</span></a><a href="#c31">Parking &amp; EV charging <span>5</span></a><a href="#c32">Outdoor delivery (ground) <span>11</span></a><a href="#c33">Drone delivery <span>8</span></a></div><div class="ch" data-d="d7"><a href="#d7">All <span>25</span></a><a href="#c34">Warehouse &amp; service corridors <span>19</span></a><a href="#c35">Waste sorting &amp; processing <span>6</span></a></div><div class="ch" data-d="d8"><a href="#d8">All <span>28</span></a><a href="#c36">Security &amp; patrol <span>19</span></a><a href="#c37">Inspection &amp; technical maintenance <span>9</span></a></div><div class="ch" data-d="d9"><a href="#d9">All <span>11</span></a><a href="#c38">Humanoids &amp; mobile manipulators (pilot stage) <span>11</span></a></div><span id="cnt"></span>
 <div id="bar"><select id="srt" aria-label="Sort"><option value="">Catalogue order</option><option value="mk">Manufacturer A–Z</option><option value="md">Model A–Z</option><option value="ph">With photo first</option></select>
 <div class="vw"><button type="button" data-v="">Cards</button><button type="button" data-v="ls">List</button></div></div></div></div>
@@ -659,8 +661,8 @@ function route(){
     head.querySelector('p').textContent=n+(n===1?' robot':' robots')+' in '+ops+(ops===1?' operation':' operations');
     document.title=head.querySelector('h1').textContent+' · '+T0;
   }
-  if(d){var tb=tabs.filter(function(a){return a.classList.contains('on');})[0];if(tb)document.title=(c?$(c).querySelector('h3').firstChild.textContent.trim():tb.textContent)+' · '+T0;}
-  window.scrollTo(0,0);
+  if(d){var tb=tabs.filter(function(a){return a.classList.contains('on');})[0];if(tb)document.title=(c?$(c).querySelector('h3').firstChild.textContent.trim():tb.title)+' · '+T0;}
+  window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0);},0);
 }
 q.addEventListener('input',function(){if(location.hash.length>1)history.replaceState(null,'',location.pathname+location.search);route();});
 $('srt').addEventListener('change',function(){st.s=this.value;save();sort();});
