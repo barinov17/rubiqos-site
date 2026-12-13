@@ -107,12 +107,9 @@
   .how svg text.m { font-family: var(--mono); }
   .how .mob { display: none; }
   .how .ben { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: clamp(56px, 7vw, 104px); }
-  .how .ben > div { border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 20px; display: grid; grid-template-rows: subgrid; grid-row: span 4; align-content: start; }
-  /* card rows are shared across the three cards (subgrid), so the three results start on one line */
+  .how .ben > div { border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 20px; display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; }
+  /* card rows are shared across the three cards (subgrid), so the three texts start on one line; one heading and one text per card (founder 2026-12-13) */
   .how .ben { row-gap: 0; }
-  .how .ben .res::before { content: ""; display: block; border-top: 1px solid rgba(255, 255, 255, 0.22); margin: 24px 0 18px; }
-  .how .ben .res b { display: flex; align-items: baseline; gap: 10px; font: 500 16px/1.3 var(--display); letter-spacing: -0.01em; color: #fff; margin-bottom: 8px; }
-  .how .ben .res b::before { content: ""; width: 6px; height: 6px; background: var(--lite); flex: none; transform: translateY(-2px); }
   .how .ben span { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--lite); }
   .how .ben h3 { font: 500 20px/1.25 var(--display); letter-spacing: -0.02em; margin: 16px 0 10px; text-wrap: balance; }
   .how .ben p { font: 400 15.5px/1.55 var(--body); color: rgba(255, 255, 255, 0.66); margin: 0; text-wrap: pretty; }
@@ -373,9 +370,9 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     </div>
     <div class="flow rv" id="flow" role="img" aria-label="Diagram: the hotel, warehouse, marina, restaurant and other operators send tasks to RubiqOS. RubiqOS, a platform of nine modules (schedule, allocate, navigation, execute, fleet state, traffic, work log, performance, site use), assigns them to shuttles, mobile robots, boats, drones and cleaning robots."></div>
     <div class="ben">
-      <div class="rv"><span>01 / INTEGRATION</span><h3>Connects your systems</h3><p>RubiqOS integrates every operator system (PMS, ERP, POS, MMS, BMS) and every robot fleet across the resort into one platform through open APIs.</p><div class="res"><b>Single control tower</b><p>One platform to monitor and manage the whole fleet, across all operators and vendors.</p></div></div>
-      <div class="rv"><span>02 / ORCHESTRATION</span><h3>One shared fleet</h3><p>RubiqOS analyses incoming tasks from all operators and optimises their execution: priority, sequence, time window, routing and fleet allocation.</p><div class="res"><b>Shared fleet</b><p>One robot serves several operators, which raises utilisation and reduces the fleet size.</p></div></div>
-      <div class="rv"><span>03 / EXECUTION</span><h3>Gets the job done</h3><p>Each task is dispatched to a specific robot, tracked to completion and logged. Exceptions are escalated to staff.</p><div class="res"><b>Interchangeable, field-proven robots</b><p>We deploy only solutions proven in operation. Any robot can be replaced or upgraded with no vendor lock-in.</p></div></div>
+      <div class="rv"><span>01 / INTEGRATION</span><h3>Single control tower</h3><p>RubiqOS integrates every operator system (PMS, ERP, POS, MMS, BMS) and every robot fleet across the resort into one platform through open APIs. The result is a single control tower to monitor and manage the whole fleet, across all operators and vendors.</p></div>
+      <div class="rv"><span>02 / ORCHESTRATION</span><h3>Shared fleet</h3><p>RubiqOS analyses incoming tasks from all operators and optimises their execution: priority, sequence, time window, routing and fleet allocation. One robot serves several operators, which raises utilisation and reduces the fleet size.</p></div>
+      <div class="rv"><span>03 / EXECUTION</span><h3>Interchangeable, field-proven robots</h3><p>Each task is dispatched to a specific robot, tracked to completion and logged. Exceptions are escalated to staff. We deploy only solutions proven in operation. Any robot can be replaced or upgraded with no vendor lock-in.</p></div>
     </div>
   </div>
 </section>
