@@ -521,10 +521,10 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   s += '<g id="fdots"></g>';
   for (i = 0; i < 5; i++) {
     y = top + i * step + bh / 2;
-    s += item(1, y, LI[i], L[i], 1) + item(W - bw, y, RI[i], R[i]);
+    s += item(1, y, LI[i], L[i]) + item(W - bw, y, RI[i], R[i]);
   }
   s += '<text class="m" x="' + cx + '" y="' + (cy - hf - 16) + '" text-anchor="middle" font-size="12" letter-spacing="1" fill="' + DOT + '">' + T[1].toUpperCase() + '</text>';
-  s += '<text class="m" x="' + (bw - 21) + '" y="' + (top - 22) + '" text-anchor="end" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[0].toUpperCase() + '</text><text class="m" x="' + (W - bw + 20) + '" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[2].toUpperCase() + '</text>';
+  s += '<text class="m" x="21" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[0].toUpperCase() + '</text><text class="m" x="' + (W - bw + 20) + '" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[2].toUpperCase() + '</text>';
   s += '<rect x="' + (cx - hf) + '" y="' + (cy - hf) + '" width="' + 2 * hf + '" height="' + 2 * hf + '" rx="14" fill="#1F1D1C" stroke="' + DOT + '" stroke-width="1.5"/>';
   for (var k = 0; k < 9; k++) {
     var x0 = cx - hf + pad + (k % 3) * (cs + gap), y0 = cy - hf + pad + Math.floor(k / 3) * (cs + gap);
