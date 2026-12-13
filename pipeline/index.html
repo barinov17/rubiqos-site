@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>RubiqOS · Pipeline</title>
-<link rel="stylesheet" href="/site.css?v=20261213g">
+<link rel="stylesheet" href="/site.css?v=20261213h">
 <style>
   /* Sales pipeline: internal board. The deals live in this browser only (localStorage), nothing is in the repository.
      Layout: head with deadline and actions, funnel score strip, "Do now" list, six-column board that scrolls sideways. */
@@ -158,7 +158,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <label class="f" for="f-pipe"><span>Pipeline</span><select id="f-pipe"></select></label>
       <label class="f" for="f-stage"><span>Stage</span><select id="f-stage"></select></label>
       <label class="f wide" for="f-next"><span>Next action</span><input id="f-next" maxlength="200" placeholder="What you do next"></label>
-      <label class="f" for="f-date"><span>Action date</span><input id="f-date" type="date"></label>
+      <label class="f" for="f-date"><span>Action date</span><input id="f-date" inputmode="numeric" maxlength="10" placeholder="YYYY-MM-DD" autocomplete="off"></label>
       <label class="f" for="f-link"><span>Link (https://)</span><input id="f-link" maxlength="300" placeholder="LinkedIn, website"></label>
       <label class="f wide" for="f-notes"><span>Notes</span><textarea id="f-notes" maxlength="4000"></textarea></label>
       <label class="chk" for="f-lost"><input type="checkbox" id="f-lost"> Closed lost</label>
@@ -347,11 +347,13 @@ $("form").addEventListener("submit", function(e){
   if(!company){ $("f-err").textContent="Enter the name."; $("f-company").focus(); return; }
   var link = $("f-link").value.trim();
   if(link && link.indexOf("https://")!==0){ $("f-err").textContent="The link must start with https://"; $("f-link").focus(); return; }
+  var nd = $("f-date").value.trim();
+  if(nd && !(isDate(nd) && !isNaN(new Date(nd+"T00:00:00")))){ $("f-err").textContent="Enter the action date as YYYY-MM-DD."; $("f-date").focus(); return; }
   var now = new Date().toISOString();
   var prev = editId ? deals.find(function(x){ return x.id===editId; }) : null;
   var d = norm({
     id: prev ? prev.id : newId(), pipe:$("f-pipe").value, company:company, project:prev?prev.project:"", contact:$("f-contact").value.trim(), role:prev?prev.role:"",
-    stage:$("f-stage").value, lost:$("f-lost").checked, amount:prev?prev.amount:0, next:$("f-next").value.trim(), nextDate:$("f-date").value,
+    stage:$("f-stage").value, lost:$("f-lost").checked, amount:prev?prev.amount:0, next:$("f-next").value.trim(), nextDate:nd,
     link:link, notes:$("f-notes").value.trim(), created:(prev&&prev.created)||now, updated:now
   });
   if(prev) deals[deals.indexOf(prev)] = d; else deals.push(d);
