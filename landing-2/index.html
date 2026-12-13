@@ -6,148 +6,183 @@
 <meta name="robots" content="noindex, nofollow">
 <title>RubiqOS · Physical AI platform for resort operations</title>
 <link rel="stylesheet" href="/site.css?v=20261213a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Geist+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   /* Landing 2 (founder 2026-12-13): rebuilt from the founder's notes on rubiqos.com.
      Brief: scale, lightness, motion, open space; pictures run edge to edge with no frames; "we look into the future, we do not read a brochure".
      Seven blocks: hero (scene loop) · 14 % · six solution scenes · how it works (tasks -> RubiqOS -> robots) · partners · how we launch · contact form over a picture.
-     Pictures, the hero video and the partner logos are loaded from rubiqos.com (the company's own site): ASSET in the script is the one place for their addresses.
-     Colours and fonts come from /site.css (:root). */
-  body.lp { margin: 0; background: #fff; color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+     Pictures, the hero video, the process drawings and the partner logos are loaded from rubiqos.com (the company's own site): ASSET in the script is the one place for their addresses.
+     v2 (same day, founder: "scale, typography, colours; a modern site"). One type scale: h1 84 / h2 60 / h3 30 / lead 20 / body 15.5 / label 12 (max sizes), weight 500, Inter with its optical-size axis;
+     labels and step numbers in Geist Mono. Colours: warm paper, ink, one dark block, the accent only where it carries a meaning (the saving, the platform, progress).
+     A picture is never shown wider than its file: the 1254 px squares stay in the grid, the hero and the contact block use the 1536-2400 px files. */
+  body.lp { --paper: #F6F3F1; --soft: #5F5A58; --hair: rgba(21, 20, 20, 0.14); --dark: #141312; --lite: #8FAEFF; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  html { scroll-behavior: smooth; }
   body.lp * { box-sizing: border-box; }
-  body.lp .w { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
-  body.lp section { padding: clamp(88px, 11vw, 168px) 0; }
-  body.lp .eb { font: 600 12px var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 20px; }
-  body.lp h2 { font: 600 clamp(36px, 5vw, 72px)/1.02 var(--display); letter-spacing: -0.035em; margin: 0; max-width: 16ch; }
-  body.lp .lead { font: 400 clamp(17px, 1.5vw, 21px)/1.5 var(--body); color: var(--muted); max-width: 56ch; margin: 28px 0 0; }
+  body.lp .w { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  body.lp section { padding: clamp(72px, 9vw, 136px) 0; scroll-margin-top: var(--navh, 48px); }
+  body.lp .eb { display: flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin: 0 0 24px; }
+  body.lp .eb::before { content: ""; width: 6px; height: 6px; background: var(--accent); flex: none; }
+  body.lp h2 { font: 500 clamp(32px, 3.9vw, 60px)/1.04 var(--display); letter-spacing: -0.035em; margin: 0; max-width: 17ch; text-wrap: balance; }
+  body.lp .lead { font: 400 clamp(17px, 1.35vw, 20px)/1.5 var(--body); letter-spacing: -0.01em; color: var(--soft); max-width: 50ch; margin: 24px 0 0; text-wrap: pretty; }
+  body.lp .hd { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+  body.lp .hd .lead { margin: 0 0 4px; }
   body.lp :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  body.lp .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  body.lp .rv.in { opacity: 1; transform: none; }
+  .js body.lp .rv { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .js body.lp .rv.in { opacity: 1; transform: none; }
 
   /* 1. hero: scenes cross-fade, each one drifts slowly */
-  .hero { position: relative; height: calc(100svh - var(--navh, 48px)); min-height: 560px; overflow: hidden; background: #0d1622; color: #fff; }
+  .hero { position: relative; height: calc(100svh - var(--navh, 48px)); min-height: 560px; max-height: 1100px; overflow: hidden; background: var(--dark); color: #fff; }
   .hero .sl { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
   .hero .sl.on { opacity: 1; }
-  .hero .sl img, .hero .sl video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.02); }
+  .hero .sl img, .hero .sl video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .hero .sl.on img { animation: drift 9s linear forwards; }
-  @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.2%, -0.8%); } }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 24, 0.28) 0%, rgba(8, 14, 24, 0) 30%, rgba(8, 14, 24, 0) 45%, rgba(8, 14, 24, 0.62) 100%); pointer-events: none; }
-  .hero .tx { position: absolute; left: 0; right: 0; bottom: clamp(72px, 10vh, 120px); z-index: 2; }
-  .hero h1 { font: 600 clamp(42px, 7.2vw, 112px)/0.98 var(--display); letter-spacing: -0.04em; margin: 0; max-width: 13ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25); }
-  .hero p { font: 400 clamp(17px, 1.6vw, 22px)/1.45 var(--body); margin: 24px 0 0; max-width: 44ch; opacity: 0.92; }
-  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; padding: 15px 26px; border-radius: 999px; background: #fff; color: var(--ink); font: 600 15px var(--body); text-decoration: none; transition: background 0.2s, color 0.2s, transform 0.2s; }
-  .cta:hover { background: var(--accent); color: #fff; transform: translateY(-1px); }
-  .cta svg { width: 16px; height: 16px; }
-  .hero .ix { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 2; }
-  .hero .ix .w { display: flex; gap: 10px; }
-  .hero .ix button { flex: 1; max-width: 220px; background: none; border: 0; padding: 10px 0 0; color: #fff; font: 500 12px var(--body); letter-spacing: 0.04em; text-align: left; cursor: pointer; opacity: 0.6; border-top: 2px solid rgba(255, 255, 255, 0.3); position: relative; }
-  .hero .ix button.on { opacity: 1; }
-  .hero .ix button i { position: absolute; left: 0; top: -2px; height: 2px; width: 0; background: #fff; }
+  @keyframes drift { from { transform: none; } to { transform: scale(1.05) translate(-0.8%, -0.5%); } }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 11, 10, 0.3) 0%, rgba(12, 11, 10, 0) 26%, rgba(12, 11, 10, 0) 40%, rgba(12, 11, 10, 0.72) 100%); pointer-events: none; }
+  .hero .tx { position: absolute; left: 0; right: 0; bottom: clamp(84px, 11vh, 128px); z-index: 2; }
+  .hero h1 { font: 500 clamp(40px, 5.4vw, 84px)/1 var(--display); letter-spacing: -0.04em; margin: 0; max-width: 20ch; text-wrap: balance; text-shadow: 0 1px 24px rgba(0, 0, 0, 0.22); }
+  .hero p { font: 400 clamp(17px, 1.35vw, 20px)/1.45 var(--body); letter-spacing: -0.01em; margin: 22px 0 0; max-width: 46ch; color: rgba(255, 255, 255, 0.88); }
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; height: 48px; padding: 0 22px; border-radius: 999px; background: #fff; color: var(--ink); font: 500 15px/1 var(--body); text-decoration: none; transition: background 0.2s, color 0.2s; }
+  .cta:hover { background: var(--accent); color: #fff; }
+  .cta svg { width: 15px; height: 15px; transition: transform 0.2s; }
+  .cta:hover svg { transform: translateX(3px); }
+  .hero .ix { position: absolute; left: 0; right: 0; bottom: 30px; z-index: 2; }
+  .hero .ix .w { display: flex; gap: 12px; }
+  .hero .ix button { flex: 1; max-width: 200px; background: none; border: 0; padding: 12px 0 0; color: #fff; font: 400 11.5px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; text-align: left; cursor: pointer; opacity: 0.62; border-top: 1px solid rgba(255, 255, 255, 0.34); position: relative; }
+  .hero .ix button.on, .hero .ix button:hover { opacity: 1; }
+  .hero .ix button i { position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: #fff; }
   .hero .ix button.on i { animation: bar var(--t, 6s) linear forwards; }
   @keyframes bar { to { width: 100%; } }
 
   /* 2. the number */
-  .num .g { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-  .num .big { font: 600 clamp(150px, 27vw, 400px)/0.8 var(--display); letter-spacing: -0.07em; color: var(--accent); margin: 0 0 0 -0.04em; white-space: nowrap; }
-  .num .big sup { font-size: 0.34em; letter-spacing: -0.02em; vertical-align: top; position: relative; top: 0.12em; margin-left: 0.04em; }
-  .num .cmp { margin: 44px 0 0; display: grid; gap: 12px; max-width: 520px; }
-  .num .cmp div { display: grid; grid-template-columns: 108px 1fr 44px; gap: 14px; align-items: center; font: 500 13px var(--body); color: var(--muted); }
-  .num .cmp u { display: block; height: 10px; border-radius: 5px; background: var(--panel); position: relative; overflow: hidden; text-decoration: none; }
-  .num .cmp u b { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 5px; background: var(--ink); transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s; }
+  .num .g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .num .big { font: 500 clamp(132px, 21vw, 304px)/0.78 var(--display); letter-spacing: -0.065em; font-variant-numeric: tabular-nums; color: var(--ink); margin: 0 0 0 -0.05em; white-space: nowrap; }
+  .num .big sup { font-size: 0.3em; font-weight: 400; letter-spacing: -0.02em; vertical-align: top; position: relative; top: 0.08em; margin-left: 0.1em; color: var(--accent); }
+  .num .cmp { margin: 40px 0 0; display: grid; gap: 14px; max-width: 520px; }
+  .num .cmp div { display: grid; grid-template-columns: 116px 1fr 48px; gap: 16px; align-items: center; font: 400 12px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); }
+  .num .cmp span { text-align: right; color: var(--ink); }
+  .num .cmp u { display: block; height: 6px; background: var(--hair); position: relative; overflow: hidden; text-decoration: none; }
+  .num .cmp u b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s; }
   .num .cmp div + div u b { background: var(--accent); }
   .num.in .cmp div u b { width: var(--v); }
-  .num .dis { font: 400 15px/1.55 var(--body); color: var(--muted); max-width: 52ch; margin: 36px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+  .num .dis { font: 400 15.5px/1.55 var(--body); color: var(--soft); max-width: 50ch; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--hair); }
 
   /* 3. six scenes, edge to edge, no frames */
   .sol { padding-bottom: 0 !important; }
-  .sol .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-top: clamp(48px, 6vw, 88px); background: #fff; }
-  .sc { position: relative; overflow: hidden; height: 44vw; max-height: 900px; min-height: 380px; color: #fff; background: #0d1622; margin: 0; }
-  .sc.a { grid-column: span 4; } .sc.b { grid-column: span 2; } .sc.c { grid-column: span 3; height: 40vw; }
+  .sol .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin-top: clamp(40px, 5vw, 72px); background: var(--paper); }
+  .sc { position: relative; overflow: hidden; height: 38vw; max-height: 760px; min-height: 360px; color: #fff; background: var(--dark); margin: 0; }
+  .sc.a { grid-column: span 4; } .sc.b { grid-column: span 2; } .sc.c { grid-column: span 3; height: 34vw; }
   .sc img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 2.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .sc:hover img { transform: scale(1.06); }
-  .sc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 24, 0) 42%, rgba(8, 14, 24, 0.74) 100%); pointer-events: none; }
-  .sc figcaption { position: absolute; left: clamp(20px, 2.6vw, 44px); right: clamp(20px, 2.6vw, 44px); bottom: clamp(20px, 2.4vw, 40px); z-index: 2; }
-  .sc .k { font: 600 12px var(--body); letter-spacing: 0.14em; opacity: 0.8; }
-  .sc h3 { font: 600 clamp(24px, 2.6vw, 40px)/1.05 var(--display); letter-spacing: -0.03em; margin: 8px 0 10px; }
-  .sc p { font: 400 clamp(14px, 1.1vw, 16.5px)/1.45 var(--body); margin: 0; max-width: 46ch; opacity: 0.92; }
+  .sc:hover img { transform: scale(1.04); }
+  .sc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 11, 10, 0) 45%, rgba(12, 11, 10, 0.78) 100%); pointer-events: none; }
+  .sc figcaption { position: absolute; left: clamp(20px, 2.8vw, 40px); right: clamp(20px, 2.8vw, 40px); bottom: clamp(20px, 2.4vw, 36px); z-index: 2; }
+  .sc .k { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.72); }
+  .sc h3 { font: 500 clamp(22px, 2.1vw, 30px)/1.1 var(--display); letter-spacing: -0.025em; margin: 10px 0 8px; }
+  .sc p { font: 400 15px/1.45 var(--body); margin: 0; max-width: 42ch; color: rgba(255, 255, 255, 0.84); text-wrap: pretty; }
 
-  /* 4. how it works */
-  .how .flow { margin-top: clamp(40px, 5vw, 72px); }
+  /* 4. how it works: the one dark block */
+  .how { background: var(--dark); color: #fff; }
+  body.lp .how .eb, body.lp .how .lead { color: rgba(255, 255, 255, 0.66); }
+  .how .flow { margin-top: clamp(48px, 6vw, 88px); }
   .how svg { width: 100%; height: auto; display: block; overflow: visible; }
   .how svg text { font-family: var(--body); }
+  .how svg text.m { font-family: var(--mono); }
   .how .mob { display: none; }
   .how .ben { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: clamp(56px, 7vw, 104px); }
-  .how .ben div { border-top: 2px solid var(--ink); padding-top: 20px; }
-  .how .ben span { font: 600 12px var(--body); letter-spacing: 0.14em; color: var(--accent); }
-  .how .ben h3 { font: 600 21px/1.2 var(--display); letter-spacing: -0.02em; margin: 12px 0 10px; }
-  .how .ben p { font: 400 15.5px/1.55 var(--body); color: var(--muted); margin: 0; }
+  .how .ben div { border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 20px; }
+  .how .ben span { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--lite); }
+  .how .ben h3 { font: 500 20px/1.25 var(--display); letter-spacing: -0.02em; margin: 16px 0 10px; min-height: 2.5em; text-wrap: balance; }
+  .how .ben p { font: 400 15.5px/1.55 var(--body); color: rgba(255, 255, 255, 0.66); margin: 0; text-wrap: pretty; }
 
-  /* 5. partners */
-  .par { background: var(--plate); }
-  .par .gr { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(40px, 5vw, 72px); }
-  .par .gr > div { border-top: 1px solid var(--line); padding-top: 18px; }
-  .par .gr p { font: 600 12px var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 26px; }
-  .par .lg { display: flex; flex-wrap: wrap; gap: 28px 44px; align-items: center; min-height: 64px; }
-  .par .lg img { height: 40px; width: auto; max-width: 170px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1); opacity: 0.85; transition: filter 0.3s, opacity 0.3s; }
-  .par .lg img:hover { filter: none; opacity: 1; }
-  .par .lg img.sq { height: 64px; }
-  .par .lg em { font: 400 15px var(--body); font-style: normal; color: var(--muted); }
+  /* 5. partners: one row per group */
+  .par .g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .par .gr > div { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; min-height: 120px; padding: 20px 0; border-top: 1px solid var(--hair); }
+  .par .gr > div:last-child { border-bottom: 1px solid var(--hair); }
+  .par .gr p { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin: 0; }
+  .par .lg { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; }
+  .par .lg img { height: 36px; width: auto; max-width: 170px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
+  .par .lg img:hover { filter: none; }
+  .par .lg img.sq { height: 76px; }
+  .par .lg img.io { width: 132px; height: 60px; max-width: none; object-fit: cover; }   /* the file is a 570 px square with a small mark in the middle: crop to the mark */
+  .par .lg em { font: 400 15.5px var(--body); font-style: normal; color: var(--soft); }
 
   /* 6. how we launch */
-  .lau .st { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(48px, 6vw, 96px); position: relative; }
-  .lau .st::before { content: ""; position: absolute; left: 0; right: 0; top: 131px; height: 2px; background: var(--line); }
-  .lau .st::after { content: ""; position: absolute; left: 0; top: 131px; height: 2px; width: 0; background: var(--accent); transition: width 2.4s cubic-bezier(0.3, 0.6, 0.2, 1) 0.3s; }
-  .lau .st.in::after { width: 100%; }
-  .lau .s { padding-right: clamp(20px, 3vw, 48px); position: relative; }
-  .lau .s svg { height: 96px; width: auto; display: block; color: var(--ink); }
-  .lau .s svg .ac { stroke: var(--accent); } .lau .s svg .af { fill: var(--accent); stroke: none; }
-  .lau .s i { display: block; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); margin: 28px 0 28px; position: relative; z-index: 1; }
-  .lau .s span { font: 600 12px var(--body); letter-spacing: 0.14em; color: var(--accent); }
-  .lau .s h3 { font: 600 clamp(26px, 2.4vw, 36px)/1.05 var(--display); letter-spacing: -0.03em; margin: 8px 0 14px; }
-  .lau .s p { font: 400 15.5px/1.6 var(--body); color: var(--muted); margin: 0; }
+  .lau { border-top: 1px solid var(--hair); }
+  .lau .st { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(40px, 5vw, 72px); }
+  .lau .s > * { margin-right: clamp(20px, 2.6vw, 40px); }
+  .lau .s img { display: block; width: calc(100% - clamp(20px, 2.6vw, 40px)); aspect-ratio: 1200 / 805; object-fit: contain; }
+  .lau .s .tl { position: relative; height: 1px; background: var(--hair); margin: 28px 0 24px; }
+  .lau .s .tl::before { content: ""; position: absolute; left: 0; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px var(--paper); z-index: 1; }
+  .lau .s .tl::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--accent); transition: width 0.7s linear; }
+  .lau .st.in .s .tl::after { width: 100%; }
+  .lau .st.in .s:nth-child(2) .tl::after { transition-delay: 0.7s; } .lau .st.in .s:nth-child(3) .tl::after { transition-delay: 1.4s; } .lau .st.in .s:nth-child(4) .tl::after { transition-delay: 2.1s; }
+  .lau .s span { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--soft); }
+  .lau .s h3 { font: 500 clamp(24px, 2.1vw, 30px)/1.1 var(--display); letter-spacing: -0.025em; margin-top: 10px; margin-bottom: 18px; }
+  .lau .s ul { list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
+  .lau .s li { font: 400 15px/1.5 var(--body); color: var(--soft); padding: 11px 0; border-top: 1px solid var(--hair); text-wrap: pretty; }
 
   /* 7. contact: the form sits on the picture */
-  .end { position: relative; padding: 0 !important; min-height: 92svh; display: grid; align-items: center; overflow: hidden; color: #fff; background: #0d1622; }
-  .end > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: drift2 26s ease-in-out infinite alternate; }
-  @keyframes drift2 { from { transform: scale(1.04); } to { transform: scale(1.16) translate(1.5%, -1%); } }
-  .end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 14, 24, 0.66) 0%, rgba(8, 14, 24, 0.28) 60%, rgba(8, 14, 24, 0.1) 100%); }
+  .end { position: relative; padding: 0 !important; min-height: min(88svh, 900px); display: grid; align-items: center; overflow: hidden; color: #fff; background: var(--dark); }
+  .end > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; animation: drift2 26s ease-in-out infinite alternate; }
+  @keyframes drift2 { from { transform: none; } to { transform: scale(1.06) translate(1%, -0.6%); } }
+  .end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 11, 10, 0.72) 0%, rgba(12, 11, 10, 0.4) 55%, rgba(12, 11, 10, 0.12) 100%); }
   .end .w { position: relative; z-index: 2; width: 100%; padding-top: 96px; padding-bottom: 96px; }
-  .end h2 { max-width: 12ch; }
-  body.lp .end .lead { color: #fff; max-width: 44ch; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35); }
-  .end form { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 760px; }
-  .end input[type=email], .end select { flex: 1 1 220px; min-width: 0; height: 56px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; font: 400 16px var(--body); }
-  .end input::placeholder { color: rgba(255, 255, 255, 0.75); }
+  body.lp .end .eb { color: rgba(255, 255, 255, 0.8); }
+  body.lp .end .eb::before { background: #fff; }
+  .end h2 { max-width: 14ch; }
+  body.lp .end .lead { color: rgba(255, 255, 255, 0.88); max-width: 42ch; }
+  .end form { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 760px; }
+  .end input[type=email], .end select { flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.42); background-color: rgba(255, 255, 255, 0.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #fff; font: 400 15.5px var(--body); transition: border-color 0.2s, background-color 0.2s; }
+  .end input[type=email]:focus, .end select:focus { border-color: #fff; background-color: rgba(255, 255, 255, 0.2); outline: none; }
+  .end select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 20px center; background-size: 11px; cursor: pointer; }
+  .end input::placeholder { color: rgba(255, 255, 255, 0.7); }
   .end select option { color: #151414; }
-  .end button { height: 56px; padding: 0 30px; border-radius: 999px; border: 0; background: #fff; color: var(--ink); font: 600 16px var(--body); cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .end button { height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #fff; color: var(--ink); font: 500 15.5px var(--body); cursor: pointer; transition: background 0.2s, color 0.2s; }
   .end button:hover { background: var(--accent); color: #fff; }
   .end button[disabled] { opacity: 0.6; cursor: default; }
   .end .hp { position: absolute; left: -9999px; }
   .end .ms { flex-basis: 100%; font: 400 14.5px var(--body); margin: 6px 0 0 6px; min-height: 22px; }
   .end .ms a { color: #fff; }
-  .foot { padding: 28px 0; font: 400 13.5px var(--body); color: var(--muted); }
+  .foot { padding: 26px 0; background: var(--dark); border-top: 1px solid rgba(255, 255, 255, 0.12); font: 400 12px/1.4 var(--mono); letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.6); }
   .foot .w { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .foot a { color: inherit; }
+  .foot a { color: #fff; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
 
+  @media (min-width: 901px) { .hero h1 br { display: inline; } }
   @media (max-width: 900px) {
     body.lp .w { padding: 0 20px; }
-    .num .g { grid-template-columns: 1fr; align-items: start; }
+    .hero h1 br { display: none; }
+    body.lp .hd, .num .g, .par .g { grid-template-columns: 1fr; align-items: start; }
+    body.lp .hd { gap: 20px; }
+    .num .g { gap: 40px; }
     .sol .grid { grid-template-columns: 1fr; }
-    .sc.a, .sc.b, .sc.c { grid-column: auto; height: 108vw; max-height: 640px; }
+    .sc.a, .sc.b, .sc.c { grid-column: auto; height: 100vw; max-height: 560px; }
     .how svg { display: none; }
-    .how .mob { display: grid; gap: 14px; }
-    .how .mob div { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
-    .how .mob div.core { background: var(--accent); border-color: var(--accent); color: #fff; text-align: center; font: 600 20px var(--display); }
-    .how .mob b { display: block; font: 600 11px var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-    .how .mob span { font: 400 15px/1.5 var(--body); }
-    .how .mob s { text-decoration: none; text-align: center; color: var(--accent); font-size: 20px; line-height: 1; }
-    .how .ben, .par .gr { grid-template-columns: 1fr 1fr; }
-    .lau .st { grid-template-columns: 1fr; gap: 44px; }
-    .lau .st::before, .lau .st::after { display: none; }
-    .lau .s i { margin: 18px 0; }
-    .hero .ix button span { display: none; }
+    .how .mob { display: grid; gap: 12px; margin-top: 40px; }
+    .how .mob div { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 16px 18px; }
+    .how .mob div.core { background: var(--accent); border-color: var(--accent); color: #fff; text-align: center; font: 500 20px var(--display); letter-spacing: -0.02em; }
+    .how .mob b { display: block; font: 400 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lite); margin-bottom: 8px; }
+    .how .mob span { font: 400 15px/1.5 var(--body); color: rgba(255, 255, 255, 0.86); }
+    .how .mob s { text-decoration: none; text-align: center; color: var(--lite); font-size: 18px; line-height: 1; }
+    .how .ben { grid-template-columns: 1fr 1fr; }
+    .how .ben h3 { min-height: 0; }
+    .lau .st { grid-template-columns: 1fr 1fr; gap: 48px 0; }
+    .lau .st.in .s:nth-child(n) .tl::after { transition-delay: 0s; }
+    .end > img { object-position: 78% 50%; }
   }
-  @media (max-width: 560px) { .how .ben, .par .gr { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .how .ben, .lau .st { grid-template-columns: 1fr; }
+    .lau .s > *, .lau .s img { margin-right: 0; width: auto; }
+    .lau .s img { width: 100%; max-width: 320px; }
+    .par .gr > div { grid-template-columns: 1fr; gap: 18px; min-height: 0; padding: 22px 0; }
+    .num .cmp div { grid-template-columns: 104px 1fr 44px; gap: 12px; }
+    .end form > * { flex-basis: 100%; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    body.lp .rv { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+    .js body.lp .rv { opacity: 1; transform: none; transition: none; }
     .hero .sl.on img, .end > img { animation: none; }
     .how svg animateMotion { display: none; }
   }
@@ -159,18 +194,14 @@
 <header class="hero" id="top">
   <div class="sl on"><video muted playsinline preload="auto" data-a="video" data-poster="poster"></video></div>
   <div class="sl"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></div>
-  <div class="sl"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></div>
-  <div class="sl"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></div>
   <div class="tx"><div class="w">
-    <h1>Physical AI platform for resort operations</h1>
+    <h1>Physical AI platform <br>for resort operations</h1>
     <p>Every operator's tasks, one orchestration layer, one robot fleet across the whole property.</p>
-    <a class="cta" href="#contact">Request a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="cta" href="#contact">Request a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div></div>
   <div class="ix"><div class="w">
     <button type="button" class="on" aria-label="Scene 1: pool operations"><i></i><span>Pool operations</span></button>
     <button type="button" aria-label="Scene 2: guest mobility"><i></i><span>Guest mobility</span></button>
-    <button type="button" aria-label="Scene 3: logistics"><i></i><span>Logistics</span></button>
-    <button type="button" aria-label="Scene 4: aerial operations"><i></i><span>Aerial operations</span></button>
   </div></div>
 </header>
 
@@ -180,10 +211,10 @@
     <p class="big rv" aria-hidden="true"><span data-count="14">14</span><sup>%</sup></p>
     <div class="rv">
       <p class="eb">Opportunity</p>
-      <h2>Reduce your operating costs by up to 14&nbsp;%</h2>
-      <div class="cmp" aria-hidden="true">
-        <div>Today<u><b style="--v:100%"></b></u><span>100</span></div>
-        <div>With RubiqOS<u><b style="--v:86%"></b></u><span>86</span></div>
+      <h2>Reduce your operating costs by up to 14%</h2>
+      <div class="cmp" role="img" aria-label="Operating costs: 100% today, 86% with RubiqOS">
+        <div>Today<u><b style="--v:100%"></b></u><span>100%</span></div>
+        <div>With RubiqOS<u><b style="--v:86%"></b></u><span>86%</span></div>
       </div>
       <p class="dis">For a resort with $150M in annual operating costs, that is up to $21M a year when RubiqOS is designed in from the concept stage.</p>
     </div>
@@ -191,16 +222,15 @@
 </section>
 
 <section class="sol" id="solutions">
-  <div class="w rv">
-    <p class="eb">Solutions</p>
-    <h2>Integrated robotics solution for resorts</h2>
+  <div class="w hd rv">
+    <div><p class="eb">Solutions</p><h2>Integrated robotics solution for resorts</h2></div>
     <p class="lead">Six operating domains on one platform. From the guest's first ride to the last pallet in the back of house.</p>
   </div>
   <div class="grid">
     <figure class="sc a"><img data-a="mobility" loading="lazy" alt="Guests ride an autonomous shuttle through the resort"><figcaption><span class="k">01</span><h3>Guest mobility</h3><p>Autonomous buggies, shuttles and luggage carts for on-resort mobility.</p></figcaption></figure>
     <figure class="sc b"><img data-a="outdoor" loading="lazy" alt="An autonomous mower on the resort grounds"><figcaption><span class="k">02</span><h3>Grounds</h3><p>Autonomous lawn mowers, waste collection, outdoor area and beach cleaning.</p></figcaption></figure>
-    <figure class="sc a"><img data-a="logistics" loading="lazy" alt="Autonomous mobile robots carry crates across the service yard"><figcaption><span class="k">03</span><h3>Logistics</h3><p>Automated storage with picking robots and autonomous forklifts. Autonomous mobile robots (AMRs). Autonomous delivery bots.</p></figcaption></figure>
-    <figure class="sc b"><img data-a="marina" loading="lazy" alt="Autonomous electric boats at the resort marina"><figcaption><span class="k">04</span><h3>Marina operations</h3><p>Autonomous boats and berths. Cleaning and inspection drones. Power, water, fuel and provisions supplied to the berth.</p></figcaption></figure>
+    <figure class="sc b"><img data-a="marina" loading="lazy" alt="Autonomous electric boats at the resort marina"><figcaption><span class="k">03</span><h3>Marina operations</h3><p>Autonomous boats and berths. Cleaning and inspection drones. Power, water, fuel and provisions supplied to the berth.</p></figcaption></figure>
+    <figure class="sc a"><img data-a="logistics" loading="lazy" alt="Autonomous mobile robots carry crates across the service yard"><figcaption><span class="k">04</span><h3>Logistics</h3><p>Automated storage with picking robots and autonomous forklifts. Autonomous mobile robots (AMRs). Autonomous delivery bots.</p></figcaption></figure>
     <figure class="sc c"><img data-a="indoor" loading="lazy" alt="A cleaning robot in an open resort lobby"><figcaption><span class="k">05</span><h3>Buildings</h3><p>Automation for public-area cleaning, pool maintenance, laundry and room service.</p></figcaption></figure>
     <figure class="sc c"><img data-a="aerial" loading="lazy" alt="A drone washes the solar panels on a resort roof"><figcaption><span class="k">06</span><h3>Aerial operations</h3><p>Facade and solar panel cleaning. Safety drones: shark monitoring, lifeguard and surveillance drones.</p></figcaption></figure>
   </div>
@@ -208,9 +238,8 @@
 
 <section class="how" id="how">
   <div class="w">
-    <div class="rv">
-      <p class="eb">How it works</p>
-      <h2>Tasks. RubiqOS. Robots.</h2>
+    <div class="hd rv">
+      <div><p class="eb">How it works</p><h2>Tasks. RubiqOS. Robots.</h2></div>
       <p class="lead">Operators across the resort send tasks from the systems they already use. RubiqOS collects them in one place, plans the work and assigns each task to the right robot.</p>
     </div>
     <div class="flow rv" id="flow" role="img" aria-label="Diagram: the hotel, warehouse, marina, restaurant and other operators send tasks to RubiqOS. RubiqOS orchestrates the tasks and assigns them to shuttles, mobile robots, boats, drones and cleaning robots."></div>
@@ -229,12 +258,12 @@
 </section>
 
 <section class="par" id="partners">
-  <div class="w">
+  <div class="w g">
     <div class="rv"><p class="eb">Partners</p><h2>Work with leaders</h2></div>
     <div class="gr rv">
-      <div><p>Robots</p><div class="lg"><img data-a="robotcom" loading="lazy" alt="Robot.com"></div></div>
+      <div><p>Robots</p><div class="lg"><img data-a="robotcom" class="sq" loading="lazy" alt="Robot.com"></div></div>
+      <div><p>Software &amp; labs</p><div class="lg"><img data-a="inorbit" class="io" loading="lazy" alt="InOrbit"><img data-a="xlab" class="sq" loading="lazy" alt="X Lab"><img data-a="rayon" loading="lazy" alt="Rayon"></div></div>
       <div><p>Developers</p><div class="lg"><em>In discussion</em></div></div>
-      <div><p>Software &amp; labs</p><div class="lg"><img data-a="inorbit" class="sq" loading="lazy" alt="InOrbit"><img data-a="xlab" class="sq" loading="lazy" alt="X Lab"><img data-a="rayon" loading="lazy" alt="Rayon"></div></div>
     </div>
   </div>
 </section>
@@ -244,33 +273,33 @@
     <div class="rv"><p class="eb">Process</p><h2>How we launch</h2></div>
     <div class="st rv">
       <div class="s">
-        <svg viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="130" height="84" rx="4"/><path d="M2 27h130M2 48h130M2 69h130M46 6v84M96 6v84"/><path class="ac" stroke-width="2.4" d="M107 37l5 5 9-10M107 58l5 5 9-10"/><path d="M12 38h24M12 59h20M12 80h24M56 38h28M56 59h22M56 80h28M12 17h18M56 17h22M106 17h16"/></svg>
-        <i></i><span>01</span><h3>Plan</h3>
-        <p>Assessment of your operating plan, staffing and cost structure by department. Automation scope defined for each department. Cost-benefit analysis: capital and operating costs, savings, payback period.</p>
+        <img data-a="p1" loading="lazy" alt="">
+        <div class="tl"></div><span>01</span><h3>Plan</h3>
+        <ul><li>Assessment of your operating plan, staffing and cost structure by department.</li><li>Automation scope defined for each department.</li><li>Cost-benefit analysis: capital and operating costs, savings, payback period.</li></ul>
       </div>
       <div class="s">
-        <svg viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 60C10 30 34 8 66 8c30 0 44 10 58 24 14 14 18 34 4 46-16 14-52 14-78 10C24 84 4 80 6 60Z"/><rect x="34" y="26" width="20" height="14" rx="2"/><rect x="74" y="20" width="26" height="12" rx="2"/><rect x="92" y="54" width="18" height="16" rx="2"/><rect x="40" y="60" width="16" height="12" rx="2"/><path class="ac" stroke-width="2.2" stroke-dasharray="1 6" d="M44 44c12 8 26 4 40-6M88 38c8 6 10 10 12 14M56 66c12 2 24 0 34-4"/><circle class="af" cx="44" cy="44" r="3.4"/><circle class="af" cx="100" cy="52" r="3.4"/><circle class="af" cx="56" cy="66" r="3.4"/></svg>
-        <i></i><span>02</span><h3>Design</h3>
-        <p>Integration of the robotic solution into your master plan and software, alongside the design process: service routes, charging and docking infrastructure, systems integration, equipment specification. The earlier the entry stage, the simpler and less costly the integration.</p>
+        <img data-a="p2" loading="lazy" alt="">
+        <div class="tl"></div><span>02</span><h3>Design</h3>
+        <ul><li>Integration of the robotic solution into your master plan and software, alongside the design process.</li><li>Service routes, charging and docking infrastructure, systems integration, equipment specification.</li><li>The earlier the entry stage, the simpler and less costly the integration.</li></ul>
       </div>
       <div class="s">
-        <svg viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="48" r="18"/><circle cx="124" cy="48" r="18"/><path class="ac" stroke-width="2.4" d="M46 48h50M88 40l9 8-9 8"/><path stroke="none" fill="currentColor" d="M22 39.5l6.6 17h-3l-1.5-4.1h-4.3l-1.5 4.100h-3zm0 5.200l-1.400 5.200h2.800zM119.500 39.500h5.200c3.200 0 5 1.600 5 4.200 0 1.700-.9 3-2.300 3.600 1.900.5 3.100 2 3.100 4 0 3-2.100 5.200-5.600 5.200h-5.400zm2.800 6.900h2.100c1.500 0 2.300-.8 2.300-2.200s-.8-2.200-2.300-2.200h-2.100zm0 7.500h2.400c1.700 0 2.700-.9 2.700-2.500s-1-2.500-2.700-2.500h-2.400z"/></svg>
-        <i></i><span>03</span><h3>Pilot</h3>
-        <p>Automated operations launched in one department. Staff trained to work alongside the fleet. Performance measured against your baseline: cost, service time, incidents.</p>
+        <img data-a="p3" loading="lazy" alt="">
+        <div class="tl"></div><span>03</span><h3>Pilot</h3>
+        <ul><li>Automated operations launched in one department.</li><li>Staff trained to work alongside the fleet.</li><li>Performance measured against your baseline: cost, service time, incidents.</li></ul>
       </div>
       <div class="s">
-        <svg viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 48L70 20M30 48l40 28M70 20l48 6M70 76l48-6M70 20v56M70 48h48M118 26v44M30 48h40"/><circle class="af" cx="30" cy="48" r="7"/><circle cx="70" cy="20" r="6" fill="#fff"/><circle cx="70" cy="48" r="6" fill="#fff"/><circle cx="70" cy="76" r="6" fill="#fff"/><circle cx="118" cy="26" r="6" fill="#fff"/><circle cx="118" cy="48" r="6" fill="#fff"/><circle cx="118" cy="70" r="6" fill="#fff"/></svg>
-        <i></i><span>04</span><h3>Deploy</h3>
-        <p>Phased rollout to your other departments. Fleet supplied as a service, with no capital commitment. Ongoing operation, maintenance and monthly reporting.</p>
+        <img data-a="p4" loading="lazy" alt="">
+        <div class="tl"></div><span>04</span><h3>Deploy</h3>
+        <ul><li>Phased rollout to your other departments.</li><li>Fleet supplied as a service, with no capital commitment.</li><li>Ongoing operation, maintenance and monthly reporting.</li></ul>
       </div>
     </div>
   </div>
 </section>
 
 <section class="end" id="contact">
-  <img data-a="marina" loading="lazy" alt="">
+  <img data-a="coast" loading="lazy" alt="">
   <div class="w rv">
-    <p class="eb" style="color:#fff;opacity:.85">Let's talk</p>
+    <p class="eb">Let's talk</p>
     <h2>See it on your resort</h2>
     <p class="lead">Resort developers, robot makers and investors: leave your email and we will send what fits within a day.</p>
     <form id="lead" action="https://formsubmit.co/hello@rubiqos.com" method="POST" novalidate>
@@ -289,13 +318,15 @@
 <script>
 (function () {
   // The one place for the picture addresses (the company's own site rubiqos.com).
-  var B = 'https://rubiqos.com', ASSET = {
+  var B = 'https://rubiqos.com', A = B + '/_astro/', ASSET = {
     video: B + '/video/rubiqos-pool-1080p.mp4', poster: B + '/video/rubiqos-pool-poster.jpg',
-    mobility: B + '/_astro/solutions-mobility.Dozh_A9G_c3S1s.webp', outdoor: B + '/_astro/solutions-outdoor.B83TqUZ4_Z1aufYL.webp',
-    logistics: B + '/_astro/solutions-logistics.CcvWAMmP_Za0BTz.webp', marina: B + '/_astro/solutions-marina.oSxiyFJ4_Z9wyHG.webp',
-    indoor: B + '/_astro/solutions-indoor.CEr7gKGh_gc232.webp', aerial: B + '/_astro/solutions-aerial.B-tplHbY_1iBKii.webp',
-    robotcom: B + '/_astro/robot-com.Ccp2TYOn_fgw1R.webp', inorbit: B + '/_astro/inorbit.i2daRSyY_Zdm6UC.webp',
-    xlab: B + '/_astro/xlab.CBmt39vb_Z1n3iYE.webp', rayon: B + '/_astro/rayon.C7Mo2SwD_ZaRA51.webp'
+    mobility: A + 'solutions-mobility.Dozh_A9G_c3S1s.webp', outdoor: A + 'solutions-outdoor.B83TqUZ4_Z1aufYL.webp',
+    logistics: A + 'solutions-logistics.CcvWAMmP_Za0BTz.webp', marina: A + 'solutions-marina.oSxiyFJ4_Z9wyHG.webp',
+    indoor: A + 'solutions-indoor.CEr7gKGh_gc232.webp', aerial: A + 'solutions-aerial.B-tplHbY_1iBKii.webp',
+    coast: A + 'resort-coast-dusk.CKixjy1w_Z1GCUij.webp',
+    p1: A + 'process-planning.17IV1mcB.svg', p2: A + 'process-design.FriUz4Lk.svg', p3: A + 'process-development.B528i5BQ.svg', p4: A + 'process-execution.BS183efT.svg',
+    robotcom: A + 'robot-com.Ccp2TYOn_fgw1R.webp', inorbit: A + 'inorbit.i2daRSyY_Zdm6UC.webp',
+    xlab: A + 'xlab.CBmt39vb_Z1n3iYE.webp', rayon: A + 'rayon.C7Mo2SwD_ZaRA51.webp'
   };
   document.querySelectorAll('[data-a]').forEach(function (e) { if (e.dataset.poster) e.poster = ASSET[e.dataset.poster]; e.src = ASSET[e.dataset.a]; });
 
@@ -313,7 +344,7 @@
   show(0);
 
   // reveal on scroll
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); var s = e.target.closest('section'); if (s) s.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.18 });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); var s = e.target.closest('section'); if (s) s.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.15 });
   document.querySelectorAll('.rv').forEach(function (e) { io.observe(e); });
 
   // the 14 counts up once
@@ -323,21 +354,22 @@
     c.textContent = '0'; co.observe(c);
   }
 
-  // how it works: tasks -> RubiqOS -> robots, with task dots that travel along the lines
+  // how it works: tasks -> RubiqOS -> robots, with task dots that travel along the lines (drawn for the dark block)
   var L = ['Hotel', 'Warehouse', 'Marina', 'Restaurant', 'Other operators'], R = ['Buggies and shuttles', 'AMRs and delivery bots', 'Autonomous boats', 'Drones', 'Cleaning robots'];
-  var W = 1200, top = 56, step = 78, bh = 54, bw = 250, cx = 600, cy = top + 2 * step + bh / 2, cr = 96, s = '';
+  var W = 1200, top = 52, step = 76, bh = 52, bw = 250, cx = 600, cy = top + 2 * step + bh / 2, cr = 92, s = '';
+  var LN = 'rgba(255,255,255,.2)', DOT = '#8FAEFF', ACC = '#2457E6';
   s += '<svg viewBox="0 0 ' + W + ' ' + (top + 4 * step + bh + 8) + '" aria-hidden="true">';
-  [['Tasks', bw / 2], ['Orchestration', cx], ['Robots', W - bw / 2]].forEach(function (h) { s += '<text x="' + h[1] + '" y="20" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1.7" fill="#2457E6">' + h[0].toUpperCase() + '</text>'; });
+  [['Tasks', bw / 2], ['Orchestration', cx], ['Robots', W - bw / 2]].forEach(function (h) { s += '<text class="m" x="' + h[1] + '" y="16" text-anchor="middle" font-size="12" letter-spacing="1" fill="#fff" fill-opacity=".6">' + h[0].toUpperCase() + '</text>'; });
   for (var i = 0; i < 5; i++) {
     var y = top + i * step + bh / 2, a = 'M' + bw + ' ' + y + ' C ' + (bw + 150) + ' ' + y + ', ' + (cx - cr - 130) + ' ' + cy + ', ' + (cx - cr) + ' ' + cy, b = 'M' + (cx + cr) + ' ' + cy + ' C ' + (cx + cr + 130) + ' ' + cy + ', ' + (W - bw - 150) + ' ' + y + ', ' + (W - bw) + ' ' + y;
-    s += '<path id="fa' + i + '" d="' + a + '" fill="none" stroke="rgba(21,20,20,.18)" stroke-width="1.5"/><path id="fb' + i + '" d="' + b + '" fill="none" stroke="rgba(21,20,20,.18)" stroke-width="1.5"/>';
-    s += '<circle r="5" fill="#2457E6"><animateMotion dur="2.6s" begin="' + (i * 0.52) + 's" repeatCount="indefinite"><mpath href="#fa' + i + '"/></animateMotion></circle>';
-    s += '<circle r="5" fill="#2457E6"><animateMotion dur="2.6s" begin="' + (1.3 + ((i * 2) % 5) * 0.52) + 's" repeatCount="indefinite"><mpath href="#fb' + i + '"/></animateMotion></circle>';
-    s += '<rect x="1" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="27" fill="#fff" stroke="rgba(21,20,20,.22)"/><text x="' + bw / 2 + '" y="' + (y + 6) + '" text-anchor="middle" font-size="17" font-weight="500" fill="#151414">' + L[i] + '</text>';
-    s += '<rect x="' + (W - bw) + '" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="27" fill="#fff" stroke="rgba(21,20,20,.22)"/><text x="' + (W - bw / 2) + '" y="' + (y + 6) + '" text-anchor="middle" font-size="17" font-weight="500" fill="#151414">' + R[i] + '</text>';
+    s += '<path id="fa' + i + '" d="' + a + '" fill="none" stroke="' + LN + '" stroke-width="1"/><path id="fb' + i + '" d="' + b + '" fill="none" stroke="' + LN + '" stroke-width="1"/>';
+    s += '<circle r="4" fill="' + DOT + '"><animateMotion dur="2.6s" begin="' + (i * 0.52) + 's" repeatCount="indefinite"><mpath href="#fa' + i + '"/></animateMotion></circle>';
+    s += '<circle r="4" fill="' + DOT + '"><animateMotion dur="2.6s" begin="' + (1.3 + ((i * 2) % 5) * 0.52) + 's" repeatCount="indefinite"><mpath href="#fb' + i + '"/></animateMotion></circle>';
+    s += '<rect x="1" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="26" fill="#1F1D1C" stroke="rgba(255,255,255,.24)"/><text x="' + bw / 2 + '" y="' + (y + 5.5) + '" text-anchor="middle" font-size="16" font-weight="500" fill="#fff">' + L[i] + '</text>';
+    s += '<rect x="' + (W - bw) + '" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="26" fill="#1F1D1C" stroke="rgba(255,255,255,.24)"/><text x="' + (W - bw / 2) + '" y="' + (y + 5.5) + '" text-anchor="middle" font-size="16" font-weight="500" fill="#fff">' + R[i] + '</text>';
   }
-  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (cr + 22) + '" fill="none" stroke="#2457E6" stroke-opacity=".25"><animate attributeName="r" values="' + cr + ';' + (cr + 34) + '" dur="2.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".45;0" dur="2.6s" repeatCount="indefinite"/></circle>';
-  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + cr + '" fill="#2457E6"/><text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="30" font-weight="600" letter-spacing="-0.8" fill="#fff">RubiqOS</text><text x="' + cx + '" y="' + (cy + 28) + '" text-anchor="middle" font-size="12.5" fill="#fff" fill-opacity=".85">plans · assigns · tracks</text></svg>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (cr + 22) + '" fill="none" stroke="' + DOT + '" stroke-opacity=".3"><animate attributeName="r" values="' + cr + ';' + (cr + 36) + '" dur="2.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;0" dur="2.6s" repeatCount="indefinite"/></circle>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + cr + '" fill="' + ACC + '"/><text x="' + cx + '" y="' + (cy + 3) + '" text-anchor="middle" font-size="28" font-weight="500" letter-spacing="-0.8" fill="#fff">RubiqOS</text><text class="m" x="' + cx + '" y="' + (cy + 27) + '" text-anchor="middle" font-size="10.5" letter-spacing=".6" fill="#fff" fill-opacity=".8">PLANS · ASSIGNS · TRACKS</text></svg>';
   document.getElementById('flow').innerHTML = s;
 
   // contact form: FormSubmit AJAX to hello@rubiqos.com; the mail app opens only if the request fails
