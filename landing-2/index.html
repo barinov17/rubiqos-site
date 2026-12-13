@@ -17,7 +17,7 @@
      v2 (same day, founder: "scale, typography, colours; a modern site"). One type scale: h1 84 / h2 60 / h3 30 / lead 20 / body 15.5 / label 12 (max sizes), weight 500, Inter with its optical-size axis;
      labels and step numbers in Geist Mono. Colours: warm paper, ink, one dark block, the accent only where it carries a meaning (the saving, the platform, progress).
      A picture is never shown wider than its file: the 1254 px squares stay in the grid, the hero and the contact block use the 1536-2400 px files. */
-  body.lp { --paper: #F6F3F1; --soft: #5F5A58; --hair: rgba(21, 20, 20, 0.14); --dark: #141312; --lite: #8FAEFF; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  body.lp { --paper: #F6F3F1; --soft: #5F5A58; --hair: rgba(21, 20, 20, 0.14); --dark: #141312; --lite: #E3A58C; --accent: #B4573A; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
     margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   html { scroll-behavior: smooth; }
   body.lp * { box-sizing: border-box; }
@@ -334,7 +334,7 @@
   // how it works: tasks -> RubiqOS -> robots, with task dots that travel along the lines (drawn for the dark block)
   var L = ['Hotel', 'Warehouse', 'Marina', 'Restaurant', 'Other operators'], R = ['Buggies and shuttles', 'AMRs and delivery bots', 'Autonomous boats', 'Drones', 'Cleaning robots'];
   var W = 1200, top = 52, step = 76, bh = 52, bw = 250, cx = 600, cy = top + 2 * step + bh / 2, cr = 92, s = '';
-  var LN = 'rgba(255,255,255,.2)', DOT = '#8FAEFF', ACC = '#2457E6';
+  var LN = 'rgba(255,255,255,.2)', DOT = '#E3A58C', ACC = '#B4573A';
   s += '<svg viewBox="0 0 ' + W + ' ' + (top + 4 * step + bh + 8) + '" aria-hidden="true">';
   [['Tasks', bw / 2], ['Orchestration', cx], ['Robots', W - bw / 2]].forEach(function (h) { s += '<text class="m" x="' + h[1] + '" y="16" text-anchor="middle" font-size="12" letter-spacing="1" fill="#fff" fill-opacity=".6">' + h[0].toUpperCase() + '</text>'; });
   for (var i = 0; i < 5; i++) {
