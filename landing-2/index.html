@@ -92,10 +92,10 @@
   .how { background: var(--dark); color: #fff; }
   body.lp .how .eb, body.lp .how .lead { color: rgba(255, 255, 255, 0.66); }
   .how .flow { margin-top: clamp(48px, 6vw, 88px); }
-  .how .flow rect.c { transition: fill 1.6s ease; }   /* cells glow up and fade out: hard switching read as flicker (founder 2026-12-13) */
-  .how .flow rect.c.on { fill: #DE8762; transition-duration: 0.8s; }
-  .how .flow g.ic { transition: stroke 1.6s ease; }
-  .how .flow rect.c.on + g.ic { stroke: #fff; transition-duration: 0.8s; }   /* the icon brightens with its cell */
+  .how .flow rect.c { transition: fill 0.7s ease-out; }   /* cells glow up and fade out: hard switching read as flicker (founder 2026-12-13) */
+  .how .flow rect.c.on { fill: #DE8762; transition-duration: 0.12s; }   /* quick pop, soft decay: lively without flicker */
+  .how .flow g.ic { transition: stroke 0.7s ease-out; }
+  .how .flow rect.c.on + g.ic { stroke: #fff; transition-duration: 0.12s; }   /* the icon brightens with its cell */
   .how .flow .ic { fill: none; stroke: rgba(255, 255, 255, 0.62); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .how svg { width: 100%; height: auto; display: block; overflow: visible; }
   .how svg text { font-family: var(--body); }
@@ -204,10 +204,10 @@
     .how .mob div { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 16px 18px; }
     .how .mob div.core { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px; border-color: var(--lite); width: 200px; justify-self: center; }
     .how .mob .core i { aspect-ratio: 1; display: grid; place-items: center; background: var(--accent); border-radius: 8px; }
-    .how .mob .core i { transition: background-color 1.6s ease; }
-    .how .mob .core i.on { background: #DE8762; transition-duration: 0.8s; }
-    .how .mob .core i .ic { transition: stroke 1.6s ease; }
-    .how .mob .core i.on .ic { stroke: #fff; transition-duration: 0.8s; }
+    .how .mob .core i { transition: background-color 0.7s ease-out; }
+    .how .mob .core i.on { background: #DE8762; transition-duration: 0.12s; }
+    .how .mob .core i .ic { transition: stroke 0.7s ease-out; }
+    .how .mob .core i.on .ic { stroke: #fff; transition-duration: 0.12s; }
     .how .mob .core svg { width: 22px; height: 22px; }
     .how .mob b { display: block; font: 400 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lite); margin-bottom: 8px; }
     .how .mob span { font: 400 15px/1.5 var(--body); color: rgba(255, 255, 255, 0.86); }
@@ -522,7 +522,8 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   document.getElementById('flow').innerHTML = s;
   // the block works like the engine: a task comes in from an operator, the cells Schedule -> Allocate -> Navigation or Traffic -> Execute
   // switch on one after another, the job leaves to a robot, and on arrival Work log, Performance, Site use record it. Fleet state ticks as telemetry.
-  // Rhythm: one task per steady beat, dots ease in and out, cells glow up and fade (CSS), the centre cell breathes slowly.
+  // Rhythm: a task flies in on a steady beat (accelerating), four cells pop in a quick cascade, the job fans out to one to three robots (decelerating),
+  // each arrival ticks Fleet state and the records. Cells pop fast and fade soft (CSS).
   if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     var svg = document.querySelector('#flow svg'), dg = svg.querySelector('#fdots'), cells = svg.querySelectorAll('rect.c'), mc = document.querySelectorAll('#flow .core i'), cnt = [0, 0, 0, 0, 0, 0, 0, 0, 0], live = 0;
     var rnd = function (n) { return Math.floor(Math.random() * n); };
@@ -531,25 +532,29 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       cnt[n]++; set(); setTimeout(function () { cnt[n]--; set(); }, ms);
     };
     var seq = function (list, gapMs, ms, cb) { list.forEach(function (n, q) { setTimeout(function () { lit(n, ms); }, q * gapMs); }); if (cb) setTimeout(cb, list.length * gapMs); };
-    var travel = function (id, dur, cb) {
+    var travel = function (id, dur, cb, out) {
       var path = svg.querySelector(id);
       if (!svg.getBoundingClientRect().width) return setTimeout(cb, dur);
       var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), len = path.getTotalLength(), t0 = performance.now();
       if (!len) return setTimeout(cb, dur); // path not laid out yet: no dot at the svg origin
       c.setAttribute('r', 4); c.setAttribute('fill', DOT); c.style.display = 'none'; dg.appendChild(c);
-      (function f(t) { var q = Math.min(1, Math.max(0, (t - t0) / dur)), pt = path.getPointAtLength(len * q * q * (3 - 2 * q)); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.display = pt.x > 1 ? '' : 'none'; if (q < 1) requestAnimationFrame(f); else { c.remove(); cb(); } })(t0);
+      (function f(t) { var q = Math.min(1, Math.max(0, (t - t0) / dur)), pt = path.getPointAtLength(len * (out ? 1 - (1 - q) * (1 - q) : q * q)); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.display = pt.x > 1 ? '' : 'none'; if (q < 1) requestAnimationFrame(f); else { c.remove(); cb(); } })(t0);
     };
     var task = function () {
-      if (live >= 2) return; // no pile-up when the browser holds animation frames back
-      var from = rnd(5), to = rnd(5); live++;
-      travel('#fa' + from, 2400, function () {
-        seq([0, 1, Math.random() < 0.5 ? 2 : 5, 3], 600, 1000, function () {
-          travel('#fb' + to, 2400, function () { live--; seq([6, 7, 8].slice(0, 1 + rnd(3)), 600, 1000); });
+      if (live >= 4) return; // no pile-up when the browser holds animation frames back
+      live++;
+      travel('#fa' + rnd(5), 900, function () {
+        seq([0, 1, Math.random() < 0.5 ? 2 : 5, 3], 130, 170, function () {
+          var n = 1 + rnd(3), first = rnd(5), left = n;
+          for (var k = 0; k < n; k++) (function (k) {
+            setTimeout(function () {
+              travel('#fb' + (first + k * 2) % 5, 1000, function () { if (!--left) live--; lit(4, 170); if (!k) seq([6, 7, 8].slice(0, 1 + rnd(3)), 130, 170); }, true);
+            }, k * 150);
+          })(k);
         });
       });
     };
-    (function loop() { if (!document.hidden) task(); setTimeout(loop, 3600); })();
-    (function beat() { if (!document.hidden) lit(4, 1400); setTimeout(beat, 5400); })();
+    (function loop() { if (!document.hidden) task(); setTimeout(loop, 1500); })();
   }
 
   // contact form: FormSubmit AJAX to hello@rubiqos.com; the mail app opens only if the request fails
