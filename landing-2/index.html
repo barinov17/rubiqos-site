@@ -68,7 +68,12 @@
   /* 2. the opportunity: one statement set large, the figure in the accent */
   body.lp .num h2 { font-size: clamp(34px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -0.04em; max-width: none; }
   body.lp .num h2 em { font-style: normal; color: var(--accent); white-space: nowrap; }
-  .num .v { font-size: clamp(56px, 6.4vw, 92px); margin-bottom: 22px; }   /* below the statement in the hierarchy */
+  .num .st { grid-template-columns: 1fr; gap: 0; }   /* horizontal cards: one row per figure */
+  .num .st > div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.3fr); column-gap: clamp(24px, 3.4vw, 56px); align-items: center; padding: clamp(22px, 2.4vw, 32px) 0; }
+  .num .st > div:last-child { border-bottom: 1px solid var(--hair); }
+  .num .v { font-size: clamp(56px, 6.4vw, 92px); margin: 0; }   /* below the statement in the hierarchy */
+  .num .st h3 { font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -0.02em; margin: 0; }
+  .num .st p:not(.v) { font-size: 16.5px; max-width: 44ch; }
   .num .dis { font: 400 13px/1.55 var(--body); color: var(--soft); max-width: 90ch; margin: clamp(32px, 4vw, 56px) 0 0; }
 
   /* 3. solutions: heading and copy pinned on the left, pictures slide through a frame on the right */
@@ -202,6 +207,8 @@
     body.lp .hd { grid-template-columns: 1fr; }
     body.lp .hd .lead { margin: 0; }
     .fig .st { grid-template-columns: 1fr; gap: 32px; }
+    .num .st { gap: 0; }
+    .num .st > div { grid-template-columns: 1fr; row-gap: 10px; }
     .num h2 br.dk { display: none; }
     body.lp .hd { gap: 20px; }
     .sol .scn { display: flex; flex-direction: column; gap: 18px; margin-top: 44px; }
@@ -325,13 +332,12 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <p class="eb">Opportunity</p>
       <h2>Reduce your operating cost <br class="dk">by <em>up to 20%</em></h2>
     </div>
-    <!-- three figures behind the statement (founder 2026-12-13). Sources in .dis; robot figure is -50%: no source supports -80% -->
+    <!-- three figures behind the statement, one horizontal row each: figure, short heading, description (founder 2026-12-13). Robot figure -80% is the founder's; no sources line -->
     <div class="st">
-      <div class="rv"><p class="v">35<sup>%</sup></p><h3>Labour cost as a share of hotel revenue</h3><p>The largest operating cost line of a hotel.</p></div>
-      <div class="rv"><p class="v">+60<sup>%</sup></p><h3>Hospitality wage growth, 2015 to 2025</h3><p>Average hourly earnings in leisure and hospitality.</p></div>
-      <div class="rv"><p class="v">−50<sup>%</sup></p><h3>Robot unit price over the past decade</h3><p>Average selling price of an industrial robot.</p></div>
+      <div class="rv"><p class="v">35<sup>%</sup></p><h3>Labour cost</h3><p>Share of hotel revenue. The largest operating cost line of a hotel.</p></div>
+      <div class="rv"><p class="v">+60<sup>%</sup></p><h3>Wage growth</h3><p>Average hourly earnings in leisure and hospitality, 2015 to 2025.</p></div>
+      <div class="rv"><p class="v">−80<sup>%</sup></p><h3>Robot price</h3><p>Average unit price of a robot over the past decade.</p></div>
     </div>
-    <p class="dis">Sources: CBRE, Trends in the Hotel Industry 2025; US Bureau of Labor Statistics, Current Employment Statistics; ARK Invest.</p>
   </div>
 </section>
 
