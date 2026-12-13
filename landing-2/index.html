@@ -43,6 +43,7 @@
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 11, 10, 0.62) 0%, rgba(12, 11, 10, 0.3) 55%, rgba(12, 11, 10, 0.12) 100%); pointer-events: none; }
   .hero .tx { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 2; }
   .hero h1 { font: 500 clamp(40px, 5.4vw, 84px)/1 var(--display); letter-spacing: -0.04em; margin: 0; max-width: 20ch; text-wrap: balance; text-shadow: 0 1px 24px rgba(0, 0, 0, 0.22); }
+  .hero h1 span { display: block; margin-top: 0.22em; font-size: 0.6em; line-height: 1.08; letter-spacing: -0.03em; }
   .hero p { font: 400 clamp(17px, 1.35vw, 20px)/1.45 var(--body); letter-spacing: -0.01em; margin: 22px 0 0; max-width: 46ch; color: rgba(255, 255, 255, 0.88); }
   .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; height: 48px; padding: 0 22px; border-radius: 999px; background: #fff; color: var(--ink); font: 500 15px/1 var(--body); text-decoration: none; transition: background 0.2s, color 0.2s; }
   .cta:hover { background: var(--accent); color: #fff; }
@@ -246,7 +247,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   <div class="sl"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></div>
   <div class="sl"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></div>
   <div class="tx"><div class="w">
-    <h1>Robotics solutions <br>for hospitality operations</h1>
+    <h1>Robotics solution <span>for hospitality operations</span></h1>
     <p>Every operator's tasks, one orchestration layer, one robot fleet across the whole property.</p>
     <a class="cta" href="#contact">Request a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div></div>
