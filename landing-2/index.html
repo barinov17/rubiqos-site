@@ -68,6 +68,7 @@
   /* 2. the opportunity: one statement set large, the figure in the accent */
   body.lp .num h2 { font-size: clamp(34px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -0.04em; max-width: none; }
   body.lp .num h2 em { font-style: normal; color: var(--accent); white-space: nowrap; }
+  .num .v { font-size: clamp(56px, 6.4vw, 92px); margin-bottom: 22px; }   /* below the statement in the hierarchy */
   .num .dis { font: 400 13px/1.55 var(--body); color: var(--soft); max-width: 90ch; margin: clamp(32px, 4vw, 56px) 0 0; }
 
   /* 3. solutions: heading and copy pinned on the left, pictures slide through a frame on the right */
@@ -324,6 +325,13 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <p class="eb">Opportunity</p>
       <h2>Reduce your operating cost <br class="dk">by <em>up to 20%</em></h2>
     </div>
+    <!-- three figures behind the statement (founder 2026-12-13). Sources in .dis; robot figure is -50%: no source supports -80% -->
+    <div class="st">
+      <div class="rv"><p class="v">35<sup>%</sup></p><h3>Labour cost as a share of hotel revenue</h3><p>The largest operating cost line of a hotel.</p></div>
+      <div class="rv"><p class="v">+60<sup>%</sup></p><h3>Hospitality wage growth, 2015 to 2025</h3><p>Average hourly earnings in leisure and hospitality.</p></div>
+      <div class="rv"><p class="v">−50<sup>%</sup></p><h3>Robot unit price over the past decade</h3><p>Average selling price of an industrial robot.</p></div>
+    </div>
+    <p class="dis">Sources: CBRE, Trends in the Hotel Industry 2025; US Bureau of Labor Statistics, Current Employment Statistics; ARK Invest.</p>
   </div>
 </section>
 
@@ -340,26 +348,6 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <div class="scn rv"><figure class="sh"><img data-a="safety" alt="A surveillance drone over the resort beach and a patrol robot on the promenade"></figure><div class="cp"><h3>Safety and security</h3><p>Autonomous monitoring of beaches, water and the resort perimeter.</p><ul><li>Lifeguard and surveillance drones</li><li>Shark monitoring</li><li>Perimeter patrol robots</li></ul></div></div>
     </div>
   </div></div>
-</section>
-
-<section class="par" id="partners">
-  <div class="w rv">
-    <h2>Partners</h2>
-    <div class="lg">
-      <div>
-        <span style="--nw:350;--x:1;--y:59;--w:347;--h:57;--s:0.528"><img data-a="robotcom" loading="lazy" alt="Robot.com"></span>
-        <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
-        <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
-        <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
-      </div>
-      <!-- second row (founder 2026-12-13): two robot makers from the catalogue and Toyota -->
-      <div>
-        <span style="--nw:98;--x:0;--y:0;--w:98;--h:26;--s:1.47"><img data-a="pudu" loading="lazy" alt="Pudu Robotics"></span>
-        <span style="--nw:1920;--x:37;--y:53;--w:1845;--h:433;--s:0.083"><img data-a="keenon" loading="lazy" alt="Keenon Robotics"></span>
-        <span style="--nw:950;--x:0;--y:0;--w:950;--h:157;--s:0.18"><img data-a="toyota" loading="lazy" alt="Toyota"></span>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section class="how" id="how">
@@ -430,6 +418,27 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
         <dl><div><dt>Guests</dt><dd>1,500</dd></div><div><dt>Operating expenditure</dt><dd>$140M</dd></div><div><dt>Saving identified</dt><dd class="hi">$27M</dd></div></dl></div>
       <div class="rv"><span>Hotel</span><h3>City hotel</h3><p>Automation audit and business case: operations to automate and the net saving.</p>
         <dl><div><dt>Rooms</dt><dd>270</dd></div><div><dt>Operating expenditure</dt><dd>£10M</dd></div><div><dt>Saving identified</dt><dd class="hi">£900K</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- partners sit after the case studies: both are proof (founder 2026-12-13) -->
+<section class="par" id="partners">
+  <div class="w rv">
+    <h2>Partners</h2>
+    <div class="lg">
+      <div>
+        <span style="--nw:350;--x:1;--y:59;--w:347;--h:57;--s:0.528"><img data-a="robotcom" loading="lazy" alt="Robot.com"></span>
+        <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
+        <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
+        <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
+      </div>
+      <!-- second row (founder 2026-12-13): two robot makers from the catalogue and Toyota -->
+      <div>
+        <span style="--nw:98;--x:0;--y:0;--w:98;--h:26;--s:1.47"><img data-a="pudu" loading="lazy" alt="Pudu Robotics"></span>
+        <span style="--nw:1920;--x:37;--y:53;--w:1845;--h:433;--s:0.083"><img data-a="keenon" loading="lazy" alt="Keenon Robotics"></span>
+        <span style="--nw:950;--x:0;--y:0;--w:950;--h:157;--s:0.18"><img data-a="toyota" loading="lazy" alt="Toyota"></span>
+      </div>
     </div>
   </div>
 </section>
