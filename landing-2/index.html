@@ -66,18 +66,20 @@
   .fig .st p:not(.v) { font: 400 15.5px/1.55 var(--body); color: var(--soft); margin: 0; max-width: 34ch; }
   .num .dis { font: 400 13px/1.55 var(--body); color: var(--soft); max-width: 90ch; margin: clamp(32px, 4vw, 56px) 0 0; }
 
-  /* 3. six scenes, edge to edge, no frames */
-  .sol { padding-bottom: 0 !important; }
-  .sol .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin-top: clamp(40px, 5vw, 72px); background: var(--paper); }
-  .sc { position: relative; overflow: hidden; height: 38vw; max-height: 760px; min-height: 360px; color: #fff; background: var(--dark); margin: 0; }
-  .sc.a { grid-column: span 4; } .sc.b { grid-column: span 2; } .sc.c { grid-column: span 3; height: 34vw; }
-  .sc img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 2.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .sc:hover img { transform: scale(1.04); }
-  .sc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 11, 10, 0) 45%, rgba(12, 11, 10, 0.78) 100%); pointer-events: none; }
-  .sc figcaption { position: absolute; left: clamp(20px, 2.8vw, 40px); right: clamp(20px, 2.8vw, 40px); bottom: clamp(20px, 2.4vw, 36px); z-index: 2; }
-  .sc .k { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.72); }
-  .sc h3 { font: 500 clamp(22px, 2.1vw, 30px)/1.1 var(--display); letter-spacing: -0.025em; margin: 10px 0 8px; }
-  .sc p { font: 400 15px/1.45 var(--body); margin: 0; max-width: 42ch; color: rgba(255, 255, 255, 0.84); text-wrap: pretty; }
+  /* 3. solutions: heading and copy pinned on the left, pictures slide through a frame on the right */
+  .sol { --n: 6; --step: 480px; --top: calc(var(--navh, 48px) + 40px); --frame: max(420px, calc(100svh - var(--top) - 56px)); --gap: 6px; --peek: 18px; --card: calc(var(--frame) - var(--gap) - var(--peek)); }
+  .sol .pin { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 100%; column-gap: clamp(32px, 6vw, 96px); height: calc(var(--frame) + (var(--n) - 1) * var(--step)); }
+  .sol .scn { display: contents; }
+  .sol .hdx { grid-area: 1 / 1; align-self: start; position: sticky; top: var(--top); }
+  .sol .hdx .lead { margin-top: 20px; }
+  .sol .cp { grid-area: 1 / 1; align-self: start; position: sticky; top: calc(var(--top) + var(--card) - 230px); height: 230px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sol .scn + .scn .cp { opacity: 0; }
+  .sol .cp .k { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--accent); }
+  .sol .cp h3 { font: 500 clamp(26px, 2.6vw, 38px)/1.08 var(--display); letter-spacing: -0.03em; margin: 14px 0 12px; }
+  .sol .cp p { font: 400 17px/1.5 var(--body); color: var(--soft); margin: 0; max-width: 44ch; text-wrap: pretty; }
+  .sol .sh { grid-area: 1 / 2; align-self: start; position: sticky; top: var(--top); height: var(--card); margin: 0; border-radius: 6px; overflow: hidden; background: var(--dark); will-change: transform; }
+  .sol .scn + .scn .sh { visibility: hidden; }
+  .sol .sh img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   /* 4. how it works: the one dark block */
   .how { background: var(--dark); color: #fff; }
@@ -99,10 +101,10 @@
   /* 5. partners: one row per group */
   body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }
   .par .lg { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; margin-top: clamp(28px, 3vw, 44px); }
-  .par .lg img { height: 44px; width: auto; max-width: 208px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
+  /* each file has different padding around its mark: crop to the mark (--x --y --w --h in file px) and scale it (--s) so all four marks cover the same area */
+  .par .lg span { --m: 1; display: block; overflow: hidden; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
+  .par .lg img { display: block; max-width: none; height: auto; width: calc(var(--nw) * var(--s) * var(--m) * 1px); margin: calc(var(--y) * var(--s) * var(--m) * -1px) 0 0 calc(var(--x) * var(--s) * var(--m) * -1px); mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
   .par .lg img:hover { filter: none; }
-  .par .lg img.sq { height: 92px; }
-  .par .lg img.io { width: 160px; height: 73px; max-width: none; object-fit: cover; }   /* the file is a 570 px square with a small mark in the middle: crop to the mark */
 
   /* 6. how we launch */
   .lau { border-top: 1px solid var(--hair); }
@@ -164,8 +166,11 @@
     body.lp .hd { grid-template-columns: 1fr; align-items: start; }
     .fig .st { grid-template-columns: 1fr; gap: 32px; }
     body.lp .hd { gap: 20px; }
-    .sol .grid { grid-template-columns: 1fr; }
-    .sc.a, .sc.b, .sc.c { grid-column: auto; height: 100vw; max-height: 560px; }
+    .sol .pin { display: block; height: auto; }
+    .sol .hdx, .sol .cp, .sol .sh { position: static; }
+    .sol .scn { display: flex; flex-direction: column; gap: 18px; margin-top: 44px; }
+    .sol .cp { height: auto; opacity: 1 !important; transform: none !important; }
+    .sol .sh { height: auto; aspect-ratio: 4 / 3; visibility: visible !important; transform: none !important; clip-path: none !important; }
     .how svg { display: none; }
     .how .mob { display: grid; gap: 12px; margin-top: 40px; }
     .how .mob div { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 16px 18px; }
@@ -183,7 +188,7 @@
     .how .ben, .lau .st { grid-template-columns: 1fr; }
     .lau .s > * { margin-right: 0; }
     .par .lg { justify-content: flex-start; gap: 8px 28px; }
-    .par .lg img { height: 30px; max-width: 140px; } .par .lg img.sq { height: 62px; } .par .lg img.io { width: 108px; height: 49px; }
+    .par .lg span { --m: 0.66; }
         .end form > * { flex-basis: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -285,17 +290,15 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
 </section>
 
 <section class="sol" id="solutions">
-  <div class="w hd rv">
-    <div><p class="eb">Solutions</p><h2>Integrated robotics solution for resorts</h2></div>
-    <p class="lead">We do not manufacture robots. We select, integrate and manage proven robots across six operating domains on one platform.</p>
-  </div>
-  <div class="grid">
-    <figure class="sc a"><img data-a="mobility" loading="lazy" alt="Guests ride an autonomous shuttle through the resort"><figcaption><span class="k">01</span><h3>Guest mobility</h3><p>Autonomous buggies, shuttles and luggage carts for on-resort mobility.</p></figcaption></figure>
-    <figure class="sc b"><img data-a="outdoor" loading="lazy" alt="An autonomous mower on the resort grounds"><figcaption><span class="k">02</span><h3>Grounds</h3><p>Autonomous lawn mowers, waste collection, outdoor area and beach cleaning.</p></figcaption></figure>
-    <figure class="sc b"><img data-a="marina" loading="lazy" alt="Autonomous electric boats at the resort marina"><figcaption><span class="k">03</span><h3>Marina operations</h3><p>Autonomous boats and berths. Cleaning and inspection drones. Power, water, fuel and provisions supplied to the berth.</p></figcaption></figure>
-    <figure class="sc a"><img data-a="logistics" loading="lazy" alt="Autonomous mobile robots carry crates across the service yard"><figcaption><span class="k">04</span><h3>Logistics</h3><p>Automated storage with picking robots and autonomous forklifts. Autonomous mobile robots (AMRs). Autonomous delivery bots.</p></figcaption></figure>
-    <figure class="sc c"><img data-a="indoor" loading="lazy" alt="A cleaning robot in an open resort lobby"><figcaption><span class="k">05</span><h3>Buildings</h3><p>Automation for public-area cleaning, pool maintenance, laundry and room service.</p></figcaption></figure>
-    <figure class="sc c"><img data-a="aerial" loading="lazy" alt="A drone washes the solar panels on a resort roof"><figcaption><span class="k">06</span><h3>Aerial operations</h3><p>Facade and solar panel cleaning. Safety drones: shark monitoring, lifeguard and surveillance drones.</p></figcaption></figure>
+  <div class="w pin">
+    <div class="hdx rv"><p class="eb">Solutions</p><h2>Integrated robotics solution for resorts</h2>
+      <p class="lead">We do not manufacture robots. We select, integrate and manage proven robots across six operating domains on one platform.</p></div>
+    <div class="scn"><figure class="sh"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></figure><div class="cp"><span class="k">01 / 06</span><h3>Guest mobility</h3><p>Autonomous buggies, shuttles and luggage carts for on-resort mobility.</p></div></div>
+    <div class="scn"><figure class="sh"><img data-a="outdoor" alt="An autonomous mower on the resort grounds"></figure><div class="cp"><span class="k">02 / 06</span><h3>Grounds</h3><p>Autonomous lawn mowers, waste collection, outdoor area and beach cleaning.</p></div></div>
+    <div class="scn"><figure class="sh"><img data-a="marina" alt="Autonomous electric boats at the resort marina"></figure><div class="cp"><span class="k">03 / 06</span><h3>Marina operations</h3><p>Autonomous boats and berths. Cleaning and inspection drones. Power, water, fuel and provisions supplied to the berth.</p></div></div>
+    <div class="scn"><figure class="sh"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></figure><div class="cp"><span class="k">04 / 06</span><h3>Logistics</h3><p>Automated storage with picking robots and autonomous forklifts. Autonomous mobile robots (AMRs). Autonomous delivery bots.</p></div></div>
+    <div class="scn"><figure class="sh"><img data-a="indoor" alt="A cleaning robot in an open resort lobby"></figure><div class="cp"><span class="k">05 / 06</span><h3>Buildings</h3><p>Automation for public-area cleaning, pool maintenance, laundry and room service.</p></div></div>
+    <div class="scn"><figure class="sh"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></figure><div class="cp"><span class="k">06 / 06</span><h3>Aerial operations</h3><p>Facade and solar panel cleaning. Safety drones: shark monitoring, lifeguard and surveillance drones.</p></div></div>
   </div>
 </section>
 
@@ -366,10 +369,10 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   <div class="w rv">
     <h2>Partners</h2>
     <div class="lg">
-      <img data-a="robotcom" class="sq" loading="lazy" alt="Robot.com">
-      <img data-a="inorbit" class="io" loading="lazy" alt="InOrbit">
-      <img data-a="xlab" class="sq" loading="lazy" alt="X Lab">
-      <img data-a="rayon" loading="lazy" alt="Rayon">
+      <span style="--nw:350;--x:1;--y:59;--w:347;--h:57;--s:0.528"><img data-a="robotcom" loading="lazy" alt="Robot.com"></span>
+      <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
+      <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
+      <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
     </div>
   </div>
 </section>
@@ -428,6 +431,33 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   document.querySelectorAll('.rv').forEach(function (e) { io.observe(e); });
 
   // the 14 counts up once
+  /* solutions: scroll position drives the picture slide and the copy cross-fade */
+  (function () {
+    var sol = document.querySelector('.sol'); if (!sol) return;
+    var pin = sol.querySelector('.pin'), sh = [].slice.call(sol.querySelectorAll('.sh')), cp = [].slice.call(sol.querySelectorAll('.cp'));
+    var mq = matchMedia('(max-width: 900px)'), STEP = 480, GAP = 6, PEEK = 18, raf = 0;
+    function draw() {
+      raf = 0;
+      if (mq.matches) { sh.concat(cp).forEach(function (e) { e.style.cssText = ''; }); return; }
+      var top = parseFloat(getComputedStyle(sh[0]).top) || 88, card = sh[0].offsetHeight, frame = card + GAP + PEEK;
+      var pos = Math.max(0, Math.min(sh.length - 1, (top - pin.getBoundingClientRect().top) / STEP));
+      sh.forEach(function (e, k) {
+        var y = (k - pos) * (card + GAP), ct = Math.max(0, -y), cb = Math.max(0, y + card - frame);
+        if (ct >= card || cb >= card) { e.style.visibility = 'hidden'; return; }
+        e.style.visibility = 'visible';
+        e.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+        e.style.clipPath = 'inset(' + ct.toFixed(1) + 'px 0 ' + cb.toFixed(1) + 'px 0 round 6px)';
+      });
+      cp.forEach(function (e, k) {
+        var d = k - pos;
+        e.style.opacity = Math.max(0, 1 - Math.abs(d) * 2.4).toFixed(3);
+        e.style.transform = 'translate3d(0,' + (d * 56).toFixed(1) + 'px,0)';
+      });
+    }
+    function req() { if (!raf) raf = requestAnimationFrame(draw); }
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); draw();
+  })();
+
   var c = document.querySelector('[data-count]');
   if (c && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var done = false, co = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !done) { done = true; var n = +c.dataset.count, t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / 1300); c.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); } }, { threshold: 0.4 });
