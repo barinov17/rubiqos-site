@@ -84,11 +84,14 @@
   .how .ben p { font: 400 15.5px/1.55 var(--body); color: rgba(255, 255, 255, 0.66); margin: 0; text-wrap: pretty; }
 
   /* 5. partners: one row per group */
-  .par .lg { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; margin-top: clamp(36px, 4.5vw, 64px); padding: 28px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
-  .par .lg img { height: 36px; width: auto; max-width: 170px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
+  body.lp .par { padding: 28px 0; background: #E9E2DF; }
+  .par .w { display: flex; align-items: center; gap: 24px clamp(32px, 6vw, 96px); }
+  body.lp .par .eb { margin: 0; flex: none; }
+  .par .lg { flex: 1; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: center; justify-content: space-between; }
+  .par .lg img { height: 26px; width: auto; max-width: 124px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
   .par .lg img:hover { filter: none; }
-  .par .lg img.sq { height: 76px; }
-  .par .lg img.io { width: 132px; height: 60px; max-width: none; object-fit: cover; }   /* the file is a 570 px square with a small mark in the middle: crop to the mark */
+  .par .lg img.sq { height: 56px; }
+  .par .lg img.io { width: 97px; height: 44px; max-width: none; object-fit: cover; }   /* the file is a 570 px square with a small mark in the middle: crop to the mark */
 
   /* 6. how we launch */
   .lau { border-top: 1px solid var(--hair); }
@@ -158,7 +161,8 @@
   @media (max-width: 560px) {
     .how .ben, .lau .st { grid-template-columns: 1fr; }
     .lau .s > * { margin-right: 0; }
-    .par .lg { justify-content: flex-start; gap: 12px 28px; }
+    .par .w { flex-direction: column; align-items: flex-start; }
+    .par .lg { justify-content: flex-start; gap: 8px 28px; }
         .end form > * { flex-basis: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -232,18 +236,6 @@
   </div>
 </section>
 
-<section class="par" id="partners">
-  <div class="w">
-    <div class="rv"><p class="eb">Partners</p><h2>Work with leaders</h2></div>
-    <div class="lg rv">
-      <img data-a="robotcom" class="sq" loading="lazy" alt="Robot.com">
-      <img data-a="inorbit" class="io" loading="lazy" alt="InOrbit">
-      <img data-a="xlab" class="sq" loading="lazy" alt="X Lab">
-      <img data-a="rayon" loading="lazy" alt="Rayon">
-    </div>
-  </div>
-</section>
-
 <section class="lau" id="launch">
   <div class="w">
     <div class="rv"><p class="eb">Process</p><h2>How we launch</h2></div>
@@ -268,6 +260,18 @@
         <div class="tl"></div><span>04</span><h3>Deploy</h3>
         <ul><li>Phased rollout to your other departments.</li><li>Fleet supplied as a service, with no capital commitment.</li><li>Ongoing operation, maintenance and monthly reporting.</li></ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="par" id="partners">
+  <div class="w rv">
+    <p class="eb">Partners</p>
+    <div class="lg">
+      <img data-a="robotcom" class="sq" loading="lazy" alt="Robot.com">
+      <img data-a="inorbit" class="io" loading="lazy" alt="InOrbit">
+      <img data-a="xlab" class="sq" loading="lazy" alt="X Lab">
+      <img data-a="rayon" loading="lazy" alt="Rayon">
     </div>
   </div>
 </section>
