@@ -69,10 +69,12 @@
   body.lp .num h2 { font-size: clamp(34px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -0.04em; max-width: none; }
   body.lp .num h2 em { font-style: normal; color: var(--accent); white-space: nowrap; }
   /* three cards in one line under the statement; each card is horizontal: figure left, heading and description right (founder 2026-12-13) */
-  .num .st > div { padding-top: 16px; display: grid; grid-template-columns: 2.9em minmax(0, 1fr); column-gap: clamp(14px, 1.5vw, 22px); align-items: start; font-size: clamp(34px, 3.4vw, 48px); }   /* figure column of one width, so the text of the three cards starts at one level */
-  .num .v { grid-row: 1 / span 2; font-size: 1em; line-height: 0.9; margin: 0; }   /* below the statement in the hierarchy */
-  .num .st h3 { margin: 0 0 2px; line-height: 1.2; }   /* cards compressed vertically (founder 2026-12-13) */
-  .num .st p:not(.v) { font-size: 14.5px; line-height: 1.4; max-width: none; }
+  .num .st > div { padding-top: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(16px, 1.5vw, 22px); align-items: center; }   /* the text starts one gap after its figure: no empty field between them (founder 2026-12-13) */
+  .num .st { column-gap: clamp(24px, 2.4vw, 36px); }
+  .num .v { grid-row: 1 / span 2; font-size: clamp(44px, 4.2vw, 60px); line-height: 1; letter-spacing: -0.045em; margin: 0; }
+  .num .v sup { font-size: 0.56em; font-weight: 500; top: 0.12em; margin-left: 0.06em; letter-spacing: 0; }   /* a percent sign that reads as part of the figure */   /* below the statement in the hierarchy */
+  .num .st h3 { margin: 0 0 4px; line-height: 1.2; align-self: end; }   /* cards compressed vertically (founder 2026-12-13) */
+  .num .st p:not(.v) { font-size: 15px; line-height: 1.4; max-width: none; align-self: start; }
   .num .dis { font: 400 13px/1.55 var(--body); color: var(--soft); max-width: 90ch; margin: clamp(32px, 4vw, 56px) 0 0; }
 
   /* 3. solutions: heading and copy pinned on the left, pictures slide through a frame on the right */
@@ -333,8 +335,8 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     <!-- three figures behind the statement, three horizontal cards in one line: figure, short heading, description (founder 2026-12-13). Robot figure -80% is the founder's; no sources line -->
     <div class="st">
       <div class="rv"><p class="v">35<sup>%</sup></p><h3>Labour cost</h3><p>Share of hotel revenue, the largest operating cost line.</p></div>
-      <div class="rv"><p class="v">+60<sup>%</sup></p><h3>Wage growth</h3><p>Hourly earnings in leisure and hospitality since 2015.</p></div>
-      <div class="rv"><p class="v">−80<sup>%</sup></p><h3>Robot price</h3><p>Average unit price of a robot over the past decade.</p></div>
+      <div class="rv"><p class="v">+60<sup>%</sup></p><h3>Wage growth</h3><p>Hourly earnings in hospitality since 2015.</p></div>
+      <div class="rv"><p class="v">−80<sup>%</sup></p><h3>Robot price</h3><p>Average robot unit price over the past decade.</p></div>
     </div>
   </div>
 </section>
