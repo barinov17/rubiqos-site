@@ -132,7 +132,7 @@
   .rec dd.hi { color: var(--accent); }
 
   /* 5. partners: one row per group */
-  body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }
+  body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }   /* tinted band between the dark How it works and the light How we launch */
   .par .lg { display: flex; flex-direction: column; gap: 64px; margin-top: clamp(28px, 3vw, 44px); }
   /* each file has different padding around its mark: crop to the mark (--x --y --w --h in file px) and scale it (--s) so all four marks cover the same area */
   /* the span carries the section colour: the multiply blend then works while the reveal animation isolates the group (no white box) */
@@ -370,6 +370,26 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     </div>
   </div>
 </section>
+<!-- partners sit right after How it works: the fleet in the diagram, then who makes it (founder 2026-12-13) -->
+<section class="par" id="partners">
+  <div class="w rv">
+    <h2>Partners</h2>
+    <div class="lg">
+      <div>
+        <span style="--nw:350;--x:1;--y:59;--w:347;--h:57;--s:0.528"><img data-a="robotcom" loading="lazy" alt="Robot.com"></span>
+        <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
+        <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
+        <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
+      </div>
+      <!-- second row (founder 2026-12-13): two robot makers from the catalogue and Veeroute (route optimisation; replaced Toyota) -->
+      <div>
+        <span style="--nw:98;--x:0;--y:0;--w:98;--h:26;--s:1.47"><img data-a="pudu" loading="lazy" alt="Pudu Robotics"></span>
+        <span style="--nw:1920;--x:37;--y:53;--w:1845;--h:433;--s:0.083"><img data-a="keenon" loading="lazy" alt="Keenon Robotics"></span>
+        <span style="--nw:102;--x:0;--y:0;--w:102;--h:20;--s:1.5"><img data-a="veeroute" loading="lazy" alt="Veeroute"></span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="lau" id="launch">
   <div class="w">
@@ -428,26 +448,6 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   </div>
 </section>
 
-<!-- partners sit after the case studies: both are proof (founder 2026-12-13) -->
-<section class="par" id="partners">
-  <div class="w rv">
-    <h2>Partners</h2>
-    <div class="lg">
-      <div>
-        <span style="--nw:350;--x:1;--y:59;--w:347;--h:57;--s:0.528"><img data-a="robotcom" loading="lazy" alt="Robot.com"></span>
-        <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
-        <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
-        <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
-      </div>
-      <!-- second row (founder 2026-12-13): two robot makers from the catalogue and Toyota -->
-      <div>
-        <span style="--nw:98;--x:0;--y:0;--w:98;--h:26;--s:1.47"><img data-a="pudu" loading="lazy" alt="Pudu Robotics"></span>
-        <span style="--nw:1920;--x:37;--y:53;--w:1845;--h:433;--s:0.083"><img data-a="keenon" loading="lazy" alt="Keenon Robotics"></span>
-        <span style="--nw:950;--x:0;--y:0;--w:950;--h:157;--s:0.18"><img data-a="toyota" loading="lazy" alt="Toyota"></span>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="end" id="contact" aria-label="Book a demo">
   <img data-a="coast" loading="lazy" alt="">
@@ -486,7 +486,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     coast: A + 'resort-coast-dusk.CKixjy1w_Z1GCUij.webp',
     robotcom: A + 'robot-com.Ccp2TYOn_fgw1R.webp', inorbit: A + 'inorbit.i2daRSyY_Zdm6UC.webp',
     xlab: A + 'xlab.CBmt39vb_Z1n3iYE.webp', rayon: A + 'rayon.C7Mo2SwD_ZaRA51.webp',
-    pudu: '/landing/partner-pudu.svg', keenon: '/landing/partner-keenon.png', toyota: '/landing/partner-toyota.svg'   // makers' own logo files, local copies in landing/
+    pudu: '/landing/partner-pudu.svg', keenon: '/landing/partner-keenon.png', veeroute: '/landing/partner-veeroute.svg'   // makers' own logo files, local copies in landing/
   };
   document.querySelectorAll('[data-a]').forEach(function (e) { if (e.dataset.poster) e.poster = ASSET[e.dataset.poster]; e.src = ASSET[e.dataset.a]; });
 
