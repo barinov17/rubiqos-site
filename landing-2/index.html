@@ -67,13 +67,15 @@
   .num .dis { font: 400 13px/1.55 var(--body); color: var(--soft); max-width: 90ch; margin: clamp(32px, 4vw, 56px) 0 0; }
 
   /* 3. solutions: heading and copy pinned on the left, pictures slide through a frame on the right */
-  .sol { --n: 6; --step: 480px; --top: calc(var(--navh, 48px) + 40px); --hh: 150px; --frame: max(600px, calc(100svh - var(--top) - 40px)); --gap: 6px; --peek: 18px; --card: calc(var(--frame) - var(--hh) - var(--gap) - var(--peek)); }
-  .sol .pin { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 100%; column-gap: clamp(32px, 6vw, 96px); height: calc(var(--frame) + (var(--n) - 1) * var(--step)); }
+  .sol { --n: 6; --step: 480px; --top: calc(var(--navh, 48px) + 40px); --frame: max(600px, calc(100svh - var(--top) - 40px)); --gap: 6px; --peek: 18px; }
+  .sol .pin { height: calc(var(--frame) + (var(--n) - 1) * var(--step)); }
+  /* one sticky stage holds the heading and the scenes, so they pin and release together */
+  .sol .stage { position: sticky; top: var(--top); height: var(--frame); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); row-gap: 32px; }
   .sol .scn { display: contents; }
-  .sol .hdx { grid-area: 1 / 1 / 2 / 3; align-self: start; position: sticky; top: var(--top); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 64px; }
+  .sol .hdx { grid-area: 1 / 1 / 2 / 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 64px; }
   .sol .hdx h2 { margin-bottom: 0; }
   .sol .hdx .lead { margin: 0 0 6px; max-width: 46ch; font-size: 16px; }
-  .sol .cp { grid-area: 1 / 1; align-self: start; position: sticky; top: calc(var(--top) + var(--hh)); margin-top: var(--hh); height: var(--card); display: flex; flex-direction: column; justify-content: center; }
+  .sol .cp { grid-area: 2 / 1; align-self: center; }
   .sol .scn + .scn .cp { opacity: 0; }
   .sol .cp .k { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--accent); }
   .sol .cp h3 { font: 500 clamp(30px, 3.2vw, 46px)/1.05 var(--display); letter-spacing: -0.03em; margin: 16px 0 14px; }
@@ -81,7 +83,7 @@
   .sol .cp ul { list-style: none; margin: 28px 0 0; padding: 0; max-width: 460px; }
   .sol .cp li { font: 400 16px/1.4 var(--body); padding: 12px 0; border-top: 1px solid var(--hair); }
   .sol .cp li:last-child { border-bottom: 1px solid var(--hair); }
-  .sol .sh { grid-area: 1 / 2; align-self: start; position: sticky; top: calc(var(--top) + var(--hh)); margin-top: var(--hh); height: var(--card); margin: 0; border-radius: 6px; overflow: hidden; background: var(--dark); will-change: transform; }
+  .sol .sh { grid-area: 2 / 2; align-self: center; aspect-ratio: 3 / 2; max-height: calc(100% - 2 * (var(--gap) + var(--peek))); margin: 0; border-radius: 6px; overflow: hidden; background: var(--dark); will-change: transform; }
   .sol .scn + .scn .sh { visibility: hidden; }
   .sol .sh img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -170,13 +172,13 @@
     body.lp .hd { grid-template-columns: 1fr; align-items: start; }
     .fig .st { grid-template-columns: 1fr; gap: 32px; }
     body.lp .hd { gap: 20px; }
-    .sol .pin { display: block; height: auto; }
-    .sol .hdx, .sol .cp, .sol .sh { position: static; margin-top: 0; }
+    .sol .pin { height: auto; }
+    .sol .stage { position: static; display: block; height: auto; }
     .sol .hdx { display: block; }
     .sol .hdx .lead { margin-top: 18px; }
     .sol .scn { display: flex; flex-direction: column; gap: 18px; margin-top: 44px; }
     .sol .cp { height: auto; opacity: 1 !important; transform: none !important; }
-    .sol .sh { height: auto; aspect-ratio: 4 / 3; visibility: visible !important; transform: none !important; clip-path: none !important; }
+    .sol .sh { height: auto; max-height: none; aspect-ratio: 3 / 2; visibility: visible !important; transform: none !important; clip-path: none !important; }
     .how svg { display: none; }
     .how .mob { display: grid; gap: 12px; margin-top: 40px; }
     .how .mob div { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 16px 18px; }
@@ -296,7 +298,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
 </section>
 
 <section class="sol" id="solutions">
-  <div class="w pin">
+  <div class="w pin"><div class="stage">
     <div class="hdx rv"><div><p class="eb">Solutions</p><h2>Integrated robotics solution for resorts</h2></div>
       <p class="lead">We do not manufacture robots. We select, integrate and manage proven robots across six operating domains on one platform.</p></div>
     <div class="scn"><figure class="sh"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></figure><div class="cp"><span class="k">01 / 06</span><h3>Guest mobility</h3><p>On-demand autonomous transport across the resort for guests and their luggage.</p><ul><li>Autonomous buggies</li><li>Autonomous shuttles</li><li>Luggage carts</li></ul></div></div>
@@ -305,7 +307,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     <div class="scn"><figure class="sh"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></figure><div class="cp"><span class="k">04 / 06</span><h3>Logistics</h3><p>Goods flow from the receiving dock to the point of use without manual handling.</p><ul><li>Automated storage with picking robots</li><li>Autonomous forklifts</li><li>Autonomous mobile robots (AMRs)</li><li>Autonomous delivery bots</li></ul></div></div>
     <div class="scn"><figure class="sh"><img data-a="indoor" alt="A cleaning robot in an open resort lobby"></figure><div class="cp"><span class="k">05 / 06</span><h3>Buildings</h3><p>Indoor housekeeping and maintenance automation.</p><ul><li>Public-area cleaning</li><li>Pool maintenance</li><li>Laundry</li><li>Room service delivery</li></ul></div></div>
     <div class="scn"><figure class="sh"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></figure><div class="cp"><span class="k">06 / 06</span><h3>Aerial operations</h3><p>Drones for work at height and for safety monitoring.</p><ul><li>Facade cleaning</li><li>Solar panel cleaning</li><li>Shark monitoring</li><li>Lifeguard and surveillance drones</li></ul></div></div>
-  </div>
+  </div></div>
 </section>
 
 <section class="how" id="how">
@@ -440,13 +442,12 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   /* solutions: scroll position drives the picture slide and the copy cross-fade */
   (function () {
     var sol = document.querySelector('.sol'); if (!sol) return;
-    var pin = sol.querySelector('.pin'), hdx = sol.querySelector('.hdx'), sh = [].slice.call(sol.querySelectorAll('.sh')), cp = [].slice.call(sol.querySelectorAll('.cp'));
+    var pin = sol.querySelector('.pin'), stage = sol.querySelector('.stage'), sh = [].slice.call(sol.querySelectorAll('.sh')), cp = [].slice.call(sol.querySelectorAll('.cp'));
     var mq = matchMedia('(max-width: 900px)'), STEP = 480, GAP = 6, PEEK = 18, raf = 0;
     function draw() {
       raf = 0;
-      if (mq.matches) { sol.style.removeProperty('--hh'); sh.concat(cp).forEach(function (e) { e.style.cssText = ''; }); return; }
-      sol.style.setProperty('--hh', (hdx.offsetHeight + 32) + 'px');
-      var top = parseFloat(getComputedStyle(hdx).top) || 88, card = sh[0].offsetHeight, frame = card + GAP + PEEK;
+      if (mq.matches) { sh.concat(cp).forEach(function (e) { e.style.cssText = ''; }); return; }
+      var top = parseFloat(getComputedStyle(stage).top) || 88, card = sh[0].offsetHeight, frame = card + GAP + PEEK;
       var pos = Math.max(0, Math.min(sh.length - 1, (top - pin.getBoundingClientRect().top) / STEP));
       sh.forEach(function (e, k) {
         var y = (k - pos) * (card + GAP), ct = Math.max(0, -y), cb = Math.max(0, y + card - frame);
