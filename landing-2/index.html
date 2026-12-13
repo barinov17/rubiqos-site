@@ -84,22 +84,17 @@
   .how .ben p { font: 400 15.5px/1.55 var(--body); color: rgba(255, 255, 255, 0.66); margin: 0; text-wrap: pretty; }
 
   /* 5. partners: one row per group */
-  .par .g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
-  .par .gr > div { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; min-height: 120px; padding: 20px 0; border-top: 1px solid var(--hair); }
-  .par .gr > div:last-child { border-bottom: 1px solid var(--hair); }
-  .par .gr p { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin: 0; }
-  .par .lg { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; }
+  .par .lg { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; margin-top: clamp(36px, 4.5vw, 64px); padding: 28px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
   .par .lg img { height: 36px; width: auto; max-width: 170px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
   .par .lg img:hover { filter: none; }
   .par .lg img.sq { height: 76px; }
   .par .lg img.io { width: 132px; height: 60px; max-width: none; object-fit: cover; }   /* the file is a 570 px square with a small mark in the middle: crop to the mark */
-  .par .lg em { font: 400 15.5px var(--body); font-style: normal; color: var(--soft); }
 
   /* 6. how we launch */
   .lau { border-top: 1px solid var(--hair); }
   .lau .st { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(40px, 5vw, 72px); }
   .lau .s > * { margin-right: clamp(20px, 2.6vw, 40px); }
-  .lau .s img { display: block; width: calc(100% - clamp(20px, 2.6vw, 40px)); aspect-ratio: 1200 / 805; object-fit: contain; }
+  .lau .s .ic { display: block; width: 56px; height: 56px; fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }   /* icons: Lucide, ISC licence */
   .lau .s .tl { position: relative; height: 1px; background: var(--hair); margin: 28px 0 24px; }
   .lau .s .tl::before { content: ""; position: absolute; left: 0; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px var(--paper); z-index: 1; }
   .lau .s .tl::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--accent); transition: width 0.7s linear; }
@@ -141,7 +136,7 @@
   @media (max-width: 900px) {
     body.lp .w { padding: 0 20px; }
     .hero h1 br { display: none; }
-    body.lp .hd, .num .g, .par .g { grid-template-columns: 1fr; align-items: start; }
+    body.lp .hd, .num .g { grid-template-columns: 1fr; align-items: start; }
     body.lp .hd { gap: 20px; }
     .num .g { gap: 40px; }
     .num .big { justify-self: start; margin-left: -0.05em; }
@@ -162,9 +157,8 @@
   }
   @media (max-width: 560px) {
     .how .ben, .lau .st { grid-template-columns: 1fr; }
-    .lau .s > *, .lau .s img { margin-right: 0; width: auto; }
-    .lau .s img { width: 100%; max-width: 320px; }
-    .par .gr > div { grid-template-columns: 1fr; gap: 18px; min-height: 0; padding: 22px 0; }
+    .lau .s > * { margin-right: 0; }
+    .par .lg { justify-content: flex-start; gap: 12px 28px; }
         .end form > * { flex-basis: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -184,7 +178,7 @@
   <div class="sl"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></div>
   <div class="sl"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></div>
   <div class="tx"><div class="w">
-    <h1>Robotics solutions <br>for resort operations</h1>
+    <h1>Robotics solutions <br>for hospitality operations</h1>
     <p>Every operator's tasks, one orchestration layer, one robot fleet across the whole property.</p>
     <a class="cta" href="#contact">Request a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div></div>
@@ -239,12 +233,13 @@
 </section>
 
 <section class="par" id="partners">
-  <div class="w g">
+  <div class="w">
     <div class="rv"><p class="eb">Partners</p><h2>Work with leaders</h2></div>
-    <div class="gr rv">
-      <div><p>Robots</p><div class="lg"><img data-a="robotcom" class="sq" loading="lazy" alt="Robot.com"></div></div>
-      <div><p>Software &amp; labs</p><div class="lg"><img data-a="inorbit" class="io" loading="lazy" alt="InOrbit"><img data-a="xlab" class="sq" loading="lazy" alt="X Lab"><img data-a="rayon" loading="lazy" alt="Rayon"></div></div>
-      <div><p>Developers</p><div class="lg"><em>In discussion</em></div></div>
+    <div class="lg rv">
+      <img data-a="robotcom" class="sq" loading="lazy" alt="Robot.com">
+      <img data-a="inorbit" class="io" loading="lazy" alt="InOrbit">
+      <img data-a="xlab" class="sq" loading="lazy" alt="X Lab">
+      <img data-a="rayon" loading="lazy" alt="Rayon">
     </div>
   </div>
 </section>
@@ -254,22 +249,22 @@
     <div class="rv"><p class="eb">Process</p><h2>How we launch</h2></div>
     <div class="st rv">
       <div class="s">
-        <img data-a="p1" loading="lazy" alt="">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
         <div class="tl"></div><span>01</span><h3>Plan</h3>
         <ul><li>Assessment of your operating plan, staffing and cost structure by department.</li><li>Automation scope defined for each department.</li><li>Cost-benefit analysis: capital and operating costs, savings, payback period.</li></ul>
       </div>
       <div class="s">
-        <img data-a="p2" loading="lazy" alt="">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg>
         <div class="tl"></div><span>02</span><h3>Design</h3>
         <ul><li>Integration of the robotic solution into your master plan and software, alongside the design process.</li><li>Service routes, charging and docking infrastructure, systems integration, equipment specification.</li><li>The earlier the entry stage, the simpler and less costly the integration.</li></ul>
       </div>
       <div class="s">
-        <img data-a="p3" loading="lazy" alt="">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
         <div class="tl"></div><span>03</span><h3>Pilot</h3>
         <ul><li>Automated operations launched in one department.</li><li>Staff trained to work alongside the fleet.</li><li>Performance measured against your baseline: cost, service time, incidents.</li></ul>
       </div>
       <div class="s">
-        <img data-a="p4" loading="lazy" alt="">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
         <div class="tl"></div><span>04</span><h3>Deploy</h3>
         <ul><li>Phased rollout to your other departments.</li><li>Fleet supplied as a service, with no capital commitment.</li><li>Ongoing operation, maintenance and monthly reporting.</li></ul>
       </div>
@@ -303,7 +298,6 @@
     logistics: A + 'solutions-logistics.CcvWAMmP_Za0BTz.webp', marina: A + 'solutions-marina.oSxiyFJ4_Z9wyHG.webp',
     indoor: A + 'solutions-indoor.CEr7gKGh_gc232.webp', aerial: A + 'solutions-aerial.B-tplHbY_1iBKii.webp',
     coast: A + 'resort-coast-dusk.CKixjy1w_Z1GCUij.webp',
-    p1: A + 'process-planning.17IV1mcB.svg', p2: A + 'process-design.FriUz4Lk.svg', p3: A + 'process-development.B528i5BQ.svg', p4: A + 'process-execution.BS183efT.svg',
     robotcom: A + 'robot-com.Ccp2TYOn_fgw1R.webp', inorbit: A + 'inorbit.i2daRSyY_Zdm6UC.webp',
     xlab: A + 'xlab.CBmt39vb_Z1n3iYE.webp', rayon: A + 'rayon.C7Mo2SwD_ZaRA51.webp'
   };
