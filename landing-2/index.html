@@ -185,7 +185,7 @@
     .how .mob { display: grid; gap: 12px; margin-top: 40px; }
     .how .mob div { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 16px 18px; }
     .how .mob div.core { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px; border-color: var(--lite); }
-    .how .mob .core i { aspect-ratio: 1; display: grid; place-items: center; background: var(--accent); border-radius: 8px; font: 500 13px/1.2 var(--body); font-style: normal; text-align: center; }
+    .how .mob .core i { aspect-ratio: 3 / 2; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 8px; font: 500 13px/1.2 var(--body); font-style: normal; text-align: center; }
     .how .mob b { display: block; font: 400 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lite); margin-bottom: 8px; }
     .how .mob span { font: 400 15px/1.5 var(--body); color: rgba(255, 255, 255, 0.86); }
     .how .mob s { text-decoration: none; text-align: center; color: var(--lite); font-size: 18px; line-height: 1; }
@@ -448,7 +448,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   var L = ['Hotel', 'Warehouse', 'Marina', 'Restaurant', 'Other operators'], R = ['Buggies and shuttles', 'AMRs and delivery bots', 'Autonomous boats', 'Drones', 'Cleaning robots'];
   // centre = the platform as a 3 x 3 block of modules inside one outer contour
   var M = ['Schedule', 'Allocate', 'Navigation', 'Execute', 'Fleet state', 'Traffic', 'Work log', 'Performance', 'Site use'];
-  var W = 1200, top = 52, step = 76, bh = 52, bw = 220, cx = 600, cy = top + 2 * step + bh / 2, hf = (4 * step + bh) / 2, pad = 12, gap = 8, cs = (2 * hf - 2 * pad - 2 * gap) / 3, s = '';
+  var W = 1200, top = 52, step = 76, bh = 52, bw = 220, cx = 600, cy = top + 2 * step + bh / 2, hf = 160, pad = 10, gap = 6, cs = (2 * hf - 2 * pad - 2 * gap) / 3, s = '';
   var LN = 'rgba(255,255,255,.2)', DOT = '#E3A58C', ACC = '#B4573A';
   s += '<svg viewBox="0 0 ' + W + ' ' + (top + 4 * step + bh + 8) + '" aria-hidden="true">';
   for (var i = 0; i < 5; i++) {
@@ -460,10 +460,10 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     s += '<rect x="' + (W - bw) + '" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="26" fill="#1F1D1C" stroke="rgba(255,255,255,.24)"/><text x="' + (W - bw / 2) + '" y="' + (y + 5.5) + '" text-anchor="middle" font-size="16" font-weight="500" fill="#fff">' + R[i] + '</text>';
   }
   s += '<text class="m" x="' + cx + '" y="' + (cy - hf - 16) + '" text-anchor="middle" font-size="12" letter-spacing="1" fill="' + DOT + '">RUBIQOS</text>';
-  s += '<rect x="' + (cx - hf) + '" y="' + (cy - hf) + '" width="' + 2 * hf + '" height="' + 2 * hf + '" rx="22" fill="#1F1D1C" stroke="' + DOT + '" stroke-width="1.5"/>';
+  s += '<rect x="' + (cx - hf) + '" y="' + (cy - hf) + '" width="' + 2 * hf + '" height="' + 2 * hf + '" rx="18" fill="#1F1D1C" stroke="' + DOT + '" stroke-opacity=".7"/>';
   for (var k = 0; k < 9; k++) {
     var x0 = cx - hf + pad + (k % 3) * (cs + gap), y0 = cy - hf + pad + Math.floor(k / 3) * (cs + gap);
-    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + cs + '" height="' + cs + '" rx="12" fill="' + ACC + '"/><text x="' + (x0 + cs / 2) + '" y="' + (y0 + cs / 2 + 5) + '" text-anchor="middle" font-size="14.5" font-weight="500" fill="#fff">' + M[k] + '</text>';
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + cs + '" height="' + cs + '" rx="10" fill="none" stroke="rgba(255,255,255,.24)"/><text x="' + (x0 + cs / 2) + '" y="' + (y0 + cs / 2 + 5) + '" text-anchor="middle" font-size="13" font-weight="500" fill="#fff">' + M[k] + '</text>';
   }
   s += '</svg>';
   s += '<div class="mob"><div><span>' + L.join(' · ') + '</span></div><s>↓</s><div class="core">' + M.map(function (m) { return '<i>' + m + '</i>'; }).join('') + '</div><s>↓</s><div><span>' + R.join(' · ') + '</span></div></div>';
