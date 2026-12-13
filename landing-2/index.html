@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RubiqOS · Physical AI platform for resort operations</title>
+<link rel="stylesheet" href="/site.css?v=20261213a">
+<style>
+  /* Landing 2 (founder 2026-12-13): rebuilt from the founder's notes on rubiqos.com.
+     Brief: scale, lightness, motion, open space; pictures run edge to edge with no frames; "we look into the future, we do not read a brochure".
+     Seven blocks: hero (scene loop) · 14 % · six solution scenes · how it works (tasks -> RubiqOS -> robots) · partners · how we launch · contact form over a picture.
+     Pictures, the hero video and the partner logos are loaded from rubiqos.com (the company's own site): ASSET in the script is the one place for their addresses.
+     Colours and fonts come from /site.css (:root). */
+  body.lp { margin: 0; background: #fff; color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+  body.lp * { box-sizing: border-box; }
+  body.lp .w { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  body.lp section { padding: clamp(88px, 11vw, 168px) 0; }
+  body.lp .eb { font: 600 12px var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 20px; }
+  body.lp h2 { font: 600 clamp(36px, 5vw, 72px)/1.02 var(--display); letter-spacing: -0.035em; margin: 0; max-width: 16ch; }
+  body.lp .lead { font: 400 clamp(17px, 1.5vw, 21px)/1.5 var(--body); color: var(--muted); max-width: 56ch; margin: 28px 0 0; }
+  body.lp :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  body.lp .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  body.lp .rv.in { opacity: 1; transform: none; }
+
+  /* 1. hero: scenes cross-fade, each one drifts slowly */
+  .hero { position: relative; height: calc(100svh - var(--navh, 48px)); min-height: 560px; overflow: hidden; background: #0d1622; color: #fff; }
+  .hero .sl { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .hero .sl.on { opacity: 1; }
+  .hero .sl img, .hero .sl video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.02); }
+  .hero .sl.on img { animation: drift 9s linear forwards; }
+  @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.2%, -0.8%); } }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 24, 0.28) 0%, rgba(8, 14, 24, 0) 30%, rgba(8, 14, 24, 0) 45%, rgba(8, 14, 24, 0.62) 100%); pointer-events: none; }
+  .hero .tx { position: absolute; left: 0; right: 0; bottom: clamp(72px, 10vh, 120px); z-index: 2; }
+  .hero h1 { font: 600 clamp(42px, 7.2vw, 112px)/0.98 var(--display); letter-spacing: -0.04em; margin: 0; max-width: 13ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25); }
+  .hero p { font: 400 clamp(17px, 1.6vw, 22px)/1.45 var(--body); margin: 24px 0 0; max-width: 44ch; opacity: 0.92; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; padding: 15px 26px; border-radius: 999px; background: #fff; color: var(--ink); font: 600 15px var(--body); text-decoration: none; transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .cta:hover { background: var(--accent); color: #fff; transform: translateY(-1px); }
+  .cta svg { width: 16px; height: 16px; }
+  .hero .ix { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 2; }
+  .hero .ix .w { display: flex; gap: 10px; }
+  .hero .ix button { flex: 1; max-width: 220px; background: none; border: 0; padding: 10px 0 0; color: #fff; font: 500 12px var(--body); letter-spacing: 0.04em; text-align: left; cursor: pointer; opacity: 0.6; border-top: 2px solid rgba(255, 255, 255, 0.3); position: relative; }
+  .hero .ix button.on { opacity: 1; }
+  .hero .ix button i { position: absolute; left: 0; top: -2px; height: 2px; width: 0; background: #fff; }
+  .hero .ix button.on i { animation: bar var(--t, 6s) linear forwards; }
+  @keyframes bar { to { width: 100%; } }
+
+  /* 2. the number */
+  .num .g { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .num .big { font: 600 clamp(150px, 27vw, 400px)/0.8 var(--display); letter-spacing: -0.07em; color: var(--accent); margin: 0 0 0 -0.04em; white-space: nowrap; }
+  .num .big sup { font-size: 0.34em; letter-spacing: -0.02em; vertical-align: top; position: relative; top: 0.12em; margin-left: 0.04em; }
+  .num .cmp { margin: 44px 0 0; display: grid; gap: 12px; max-width: 520px; }
+  .num .cmp div { display: grid; grid-template-columns: 108px 1fr 44px; gap: 14px; align-items: center; font: 500 13px var(--body); color: var(--muted); }
+  .num .cmp u { display: block; height: 10px; border-radius: 5px; background: var(--panel); position: relative; overflow: hidden; text-decoration: none; }
+  .num .cmp u b { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 5px; background: var(--ink); transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s; }
+  .num .cmp div + div u b { background: var(--accent); }
+  .num.in .cmp div u b { width: var(--v); }
+  .num .dis { font: 400 15px/1.55 var(--body); color: var(--muted); max-width: 52ch; margin: 36px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+
+  /* 3. six scenes, edge to edge, no frames */
+  .sol { padding-bottom: 0 !important; }
+  .sol .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-top: clamp(48px, 6vw, 88px); background: #fff; }
+  .sc { position: relative; overflow: hidden; height: 44vw; max-height: 900px; min-height: 380px; color: #fff; background: #0d1622; margin: 0; }
+  .sc.a { grid-column: span 4; } .sc.b { grid-column: span 2; } .sc.c { grid-column: span 3; height: 40vw; }
+  .sc img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 2.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .sc:hover img { transform: scale(1.06); }
+  .sc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 24, 0) 42%, rgba(8, 14, 24, 0.74) 100%); pointer-events: none; }
+  .sc figcaption { position: absolute; left: clamp(20px, 2.6vw, 44px); right: clamp(20px, 2.6vw, 44px); bottom: clamp(20px, 2.4vw, 40px); z-index: 2; }
+  .sc .k { font: 600 12px var(--body); letter-spacing: 0.14em; opacity: 0.8; }
+  .sc h3 { font: 600 clamp(24px, 2.6vw, 40px)/1.05 var(--display); letter-spacing: -0.03em; margin: 8px 0 10px; }
+  .sc p { font: 400 clamp(14px, 1.1vw, 16.5px)/1.45 var(--body); margin: 0; max-width: 46ch; opacity: 0.92; }
+
+  /* 4. how it works */
+  .how .flow { margin-top: clamp(40px, 5vw, 72px); }
+  .how svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .how svg text { font-family: var(--body); }
+  .how .mob { display: none; }
+  .how .ben { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: clamp(56px, 7vw, 104px); }
+  .how .ben div { border-top: 2px solid var(--ink); padding-top: 20px; }
+  .how .ben span { font: 600 12px var(--body); letter-spacing: 0.14em; color: var(--accent); }
+  .how .ben h3 { font: 600 21px/1.2 var(--display); letter-spacing: -0.02em; margin: 12px 0 10px; }
+  .how .ben p { font: 400 15.5px/1.55 var(--body); color: var(--muted); margin: 0; }
+
+  /* 5. partners */
+  .par { background: var(--plate); }
+  .par .gr { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(40px, 5vw, 72px); }
+  .par .gr > div { border-top: 1px solid var(--line); padding-top: 18px; }
+  .par .gr p { font: 600 12px var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 26px; }
+  .par .lg { display: flex; flex-wrap: wrap; gap: 28px 44px; align-items: center; min-height: 64px; }
+  .par .lg img { height: 40px; width: auto; max-width: 170px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1); opacity: 0.85; transition: filter 0.3s, opacity 0.3s; }
+  .par .lg img:hover { filter: none; opacity: 1; }
+  .par .lg img.sq { height: 64px; }
+  .par .lg em { font: 400 15px var(--body); font-style: normal; color: var(--muted); }
+
+  /* 6. how we launch */
+  .lau .st { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(48px, 6vw, 96px); position: relative; }
+  .lau .st::before { content: ""; position: absolute; left: 0; right: 0; top: 131px; height: 2px; background: var(--line); }
+  .lau .st::after { content: ""; position: absolute; left: 0; top: 131px; height: 2px; width: 0; background: var(--accent); transition: width 2.4s cubic-bezier(0.3, 0.6, 0.2, 1) 0.3s; }
+  .lau .st.in::after { width: 100%; }
+  .lau .s { padding-right: clamp(20px, 3vw, 48px); position: relative; }
+  .lau .s svg { height: 96px; width: auto; display: block; color: var(--ink); }
+  .lau .s svg .ac { stroke: var(--accent); } .lau .s svg .af { fill: var(--accent); stroke: none; }
+  .lau .s i { display: block; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); margin: 28px 0 28px; position: relative; z-index: 1; }
+  .lau .s span { font: 600 12px var(--body); letter-spacing: 0.14em; color: var(--accent); }
+  .lau .s h3 { font: 600 clamp(26px, 2.4vw, 36px)/1.05 var(--display); letter-spacing: -0.03em; margin: 8px 0 14px; }
+  .lau .s p { font: 400 15.5px/1.6 var(--body); color: var(--muted); margin: 0; }
+
+  /* 7. contact: the form sits on the picture */
+  .end { position: relative; padding: 0 !important; min-height: 92svh; display: grid; align-items: center; overflow: hidden; color: #fff; background: #0d1622; }
+  .end > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: drift2 26s ease-in-out infinite alternate; }
+  @keyframes drift2 { from { transform: scale(1.04); } to { transform: scale(1.16) translate(1.5%, -1%); } }
+  .end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 14, 24, 0.66) 0%, rgba(8, 14, 24, 0.28) 60%, rgba(8, 14, 24, 0.1) 100%); }
+  .end .w { position: relative; z-index: 2; width: 100%; padding-top: 96px; padding-bottom: 96px; }
+  .end h2 { max-width: 12ch; }
+  body.lp .end .lead { color: #fff; max-width: 44ch; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35); }
+  .end form { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 760px; }
+  .end input[type=email], .end select { flex: 1 1 220px; min-width: 0; height: 56px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; font: 400 16px var(--body); }
+  .end input::placeholder { color: rgba(255, 255, 255, 0.75); }
+  .end select option { color: #151414; }
+  .end button { height: 56px; padding: 0 30px; border-radius: 999px; border: 0; background: #fff; color: var(--ink); font: 600 16px var(--body); cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .end button:hover { background: var(--accent); color: #fff; }
+  .end button[disabled] { opacity: 0.6; cursor: default; }
+  .end .hp { position: absolute; left: -9999px; }
+  .end .ms { flex-basis: 100%; font: 400 14.5px var(--body); margin: 6px 0 0 6px; min-height: 22px; }
+  .end .ms a { color: #fff; }
+  .foot { padding: 28px 0; font: 400 13.5px var(--body); color: var(--muted); }
+  .foot .w { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .foot a { color: inherit; }
+
+  @media (max-width: 900px) {
+    body.lp .w { padding: 0 20px; }
+    .num .g { grid-template-columns: 1fr; align-items: start; }
+    .sol .grid { grid-template-columns: 1fr; }
+    .sc.a, .sc.b, .sc.c { grid-column: auto; height: 108vw; max-height: 640px; }
+    .how svg { display: none; }
+    .how .mob { display: grid; gap: 14px; }
+    .how .mob div { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .how .mob div.core { background: var(--accent); border-color: var(--accent); color: #fff; text-align: center; font: 600 20px var(--display); }
+    .how .mob b { display: block; font: 600 11px var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .how .mob span { font: 400 15px/1.5 var(--body); }
+    .how .mob s { text-decoration: none; text-align: center; color: var(--accent); font-size: 20px; line-height: 1; }
+    .how .ben, .par .gr { grid-template-columns: 1fr 1fr; }
+    .lau .st { grid-template-columns: 1fr; gap: 44px; }
+    .lau .st::before, .lau .st::after { display: none; }
+    .lau .s i { margin: 18px 0; }
+    .hero .ix button span { display: none; }
+  }
+  @media (max-width: 560px) { .how .ben, .par .gr { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    body.lp .rv { opacity: 1; transform: none; transition: none; }
+    .hero .sl.on img, .end > img { animation: none; }
+    .how svg animateMotion { display: none; }
+  }
+</style>
+</head>
+<body class="lp">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><div class="sitenav"><div class="in"><a class="brand" href="/" aria-label="RubiqOS"><span class="logo" role="img" aria-label="RubiqOS"><svg class="logo__mark" viewBox="0 0 133 125" fill="currentColor" aria-hidden="true"><path d="M52.166 95.6748C53.8226 95.6751 55.166 97.0181 55.166 98.6748V118.344C55.1658 120 53.8225 121.343 52.166 121.344H32.4971C30.8404 121.344 29.4973 120 29.4971 118.344V98.6748C29.4971 97.018 30.8402 95.6748 32.4971 95.6748H52.166ZM103.503 95.6748C105.16 95.6748 106.503 97.018 106.503 98.6748V118.344C106.503 120 105.16 121.344 103.503 121.344H83.834C82.1774 121.344 80.8342 120 80.834 118.344V98.6748C80.834 97.018 82.1772 95.6749 83.834 95.6748H103.503ZM26.4971 49.8379C28.1539 49.8379 29.4971 51.181 29.4971 52.8379V72.5059C29.4971 74.1627 28.1539 75.5058 26.4971 75.5059H6.82812C5.17134 75.5058 3.82812 74.1627 3.82812 72.5059V52.8379C3.82813 51.1811 5.17134 49.838 6.82812 49.8379H26.4971ZM77.835 49.8379C79.4916 49.8382 80.835 51.1812 80.835 52.8379V72.5059C80.835 74.1626 79.4916 75.5056 77.835 75.5059H58.166C56.5092 75.5059 55.166 74.1627 55.166 72.5059V52.8379C55.166 51.181 56.5092 49.8379 58.166 49.8379H77.835ZM129.172 49.8379C130.829 49.8379 132.172 51.181 132.172 52.8379V72.5059C132.172 74.1627 130.829 75.5059 129.172 75.5059H109.503C107.846 75.5057 106.503 74.1626 106.503 72.5059V52.8379C106.503 51.1811 107.846 49.838 109.503 49.8379H129.172ZM52.166 4C53.8225 4.00026 55.1658 5.3435 55.166 7V26.6689C55.166 28.3256 53.8226 29.6687 52.166 29.6689H32.4971C30.8402 29.6689 29.4971 28.3258 29.4971 26.6689V7C29.4973 5.34334 30.8404 4 32.4971 4H52.166ZM103.503 4C105.16 4 106.503 5.34334 106.503 7V26.6689C106.503 28.3258 105.16 29.6689 103.503 29.6689H83.834C82.1772 29.6688 80.834 28.3257 80.834 26.6689V7C80.8342 5.34341 82.1774 4.00012 83.834 4H103.503Z"/></svg><svg class="logo__word" viewBox="185 0 612 125" fill="currentColor" aria-hidden="true"><path d="M185.156 122V5.59375H230C238.438 5.59375 245.729 7.10417 251.875 10.125C258.021 13.0938 262.76 17.3385 266.094 22.8594C269.427 28.3281 271.094 34.8125 271.094 42.3125C271.094 49.8125 269.323 56.2969 265.781 61.7656C262.292 67.2344 257.37 71.4531 251.016 74.4219C244.661 77.3385 237.24 78.7969 228.75 78.7969H196.25V62.8594H229.141C233.932 62.8594 238.047 62.026 241.484 60.3594C244.974 58.6927 247.656 56.3229 249.531 53.25C251.406 50.1771 252.344 46.5312 252.344 42.3125C252.344 38.0938 251.406 34.474 249.531 31.4531C247.656 28.3802 244.974 26.0104 241.484 24.3438C237.995 22.6771 233.828 21.8438 228.984 21.8438H204.141V122H185.156ZM251.953 122L224.609 69.5H245.234L273.125 122H251.953ZM314.728 123.641C309.051 123.641 303.947 122.417 299.416 119.969C294.936 117.469 291.421 113.797 288.869 108.953C286.317 104.057 285.041 98.0677 285.041 90.9844V39.5H303.166V88.4062C303.166 94.7083 304.676 99.5 307.697 102.781C310.77 106.01 315.041 107.625 320.509 107.625C324.103 107.625 327.332 106.896 330.197 105.438C333.061 103.979 335.327 101.688 336.994 98.5625C338.66 95.4375 339.494 91.4271 339.494 86.5312V39.5H357.619V122H339.806V101.297H343.634C340.978 108.589 337.228 114.135 332.384 117.938C327.593 121.74 321.707 123.641 314.728 123.641ZM417.269 123.641C413.727 123.641 410.368 123.12 407.191 122.078C404.014 121.036 401.123 119.474 398.519 117.391C395.967 115.255 393.805 112.599 392.034 109.422H391.878V122H374.066V5.59375H392.191V51.2969H392.347C394.118 48.276 396.253 45.776 398.753 43.7969C401.305 41.8177 404.17 40.3333 407.347 39.3438C410.524 38.3542 413.883 37.8594 417.425 37.8594C424.508 37.8594 430.706 39.6562 436.019 43.25C441.383 46.8438 445.55 51.8698 448.519 58.3281C451.54 64.7865 453.05 72.2344 453.05 80.6719C453.05 89.2135 451.566 96.7135 448.597 103.172C445.628 109.63 441.461 114.656 436.097 118.25C430.784 121.844 424.508 123.641 417.269 123.641ZM413.284 108.328C417.555 108.328 421.279 107.26 424.456 105.125C427.685 102.99 430.185 99.8646 431.956 95.75C433.779 91.6354 434.691 86.6094 434.691 80.6719C434.691 74.7344 433.779 69.7344 431.956 65.6719C430.185 61.5573 427.685 58.4323 424.456 56.2969C421.279 54.1615 417.555 53.0938 413.284 53.0938C408.805 53.0938 404.899 54.2396 401.566 56.5312C398.232 58.8229 395.654 62.026 393.831 66.1406C392.008 70.2552 391.097 75.099 391.097 80.6719C391.097 86.2448 392.008 91.1146 393.831 95.2812C395.654 99.3958 398.232 102.599 401.566 104.891C404.899 107.182 408.805 108.328 413.284 108.328ZM465.591 122V39.5H483.716V122H465.591ZM465.278 23.6406V5.59375H484.106V23.6406H465.278ZM575.163 154.656H557.038V109.578H556.803C555.032 112.703 552.871 115.307 550.319 117.391C547.819 119.474 545.032 121.036 541.959 122.078C538.886 123.12 535.527 123.641 531.881 123.641C524.746 123.641 518.496 121.844 513.131 118.25C507.767 114.656 503.6 109.63 500.631 103.172C497.663 96.7135 496.178 89.2135 496.178 80.6719C496.178 72.2344 497.663 64.7865 500.631 58.3281C503.652 51.8698 507.845 46.8438 513.209 43.25C518.574 39.6562 524.772 37.8594 531.803 37.8594C535.397 37.8594 538.782 38.3542 541.959 39.3438C545.189 40.3333 548.079 41.8177 550.631 43.7969C553.235 45.724 555.397 48.1979 557.116 51.2188H557.35V39.5H575.163V154.656ZM535.944 108.328C540.423 108.328 544.329 107.182 547.663 104.891C550.996 102.599 553.574 99.3958 555.397 95.2812C557.22 91.1146 558.131 86.2448 558.131 80.6719C558.131 75.099 557.22 70.2552 555.397 66.1406C553.574 62.026 550.996 58.8229 547.663 56.5312C544.329 54.2396 540.423 53.0938 535.944 53.0938C531.725 53.0938 528.001 54.1615 524.772 56.2969C521.543 58.4323 519.017 61.5573 517.194 65.6719C515.423 69.7344 514.538 74.7344 514.538 80.6719C514.538 86.6094 515.423 91.6354 517.194 95.75C519.017 99.8646 521.543 102.99 524.772 105.125C528.001 107.26 531.725 108.328 535.944 108.328ZM642.469 123.875C632.156 123.875 622.911 121.375 614.734 116.375C606.609 111.323 600.229 104.292 595.594 95.2812C590.958 86.2708 588.641 75.8021 588.641 63.875C588.641 51.8438 590.958 41.3229 595.594 32.3125C600.229 23.25 606.609 16.2188 614.734 11.2188C622.911 6.21875 632.156 3.71875 642.469 3.71875C652.885 3.71875 662.13 6.21875 670.203 11.2188C678.328 16.2188 684.708 23.25 689.344 32.3125C694.031 41.3229 696.375 51.8438 696.375 63.875C696.375 75.8542 694.031 86.349 689.344 95.3594C684.708 104.37 678.328 111.375 670.203 116.375C662.13 121.375 652.885 123.875 642.469 123.875ZM642.469 106.688C648.979 106.688 654.865 105.047 660.125 101.766C665.385 98.4323 669.552 93.5625 672.625 87.1562C675.698 80.75 677.234 72.9896 677.234 63.875C677.234 54.7083 675.698 46.9219 672.625 40.5156C669.552 34.0573 665.385 29.1875 660.125 25.9062C654.865 22.5729 648.979 20.9062 642.469 20.9062C635.958 20.9062 630.073 22.5729 624.812 25.9062C619.604 29.1875 615.438 34.0573 612.312 40.5156C609.24 46.9219 607.703 54.7083 607.703 63.875C607.703 72.9896 609.24 80.75 612.312 87.1562C615.438 93.5625 619.604 98.4323 624.812 101.766C630.073 105.047 635.958 106.688 642.469 106.688ZM752.041 123.875C742.614 123.875 734.489 122.286 727.666 119.109C720.895 115.932 715.66 111.375 711.963 105.438C708.317 99.5 706.494 92.4167 706.494 84.1875H725.322C725.322 89.0312 726.39 93.224 728.525 96.7656C730.66 100.255 733.733 102.938 737.744 104.812C741.806 106.688 746.624 107.625 752.197 107.625C757.249 107.625 761.65 106.896 765.4 105.438C769.15 103.979 772.067 101.922 774.15 99.2656C776.285 96.6094 777.353 93.4844 777.353 89.8906C777.353 87.026 776.598 84.526 775.088 82.3906C773.629 80.2552 771.285 78.4062 768.056 76.8438C764.879 75.2292 760.634 73.8229 755.322 72.625L742.666 69.6562C730.999 66.9479 722.431 63.0417 716.963 57.9375C711.546 52.7812 708.838 46.1406 708.838 38.0156C708.838 31.1406 710.582 25.151 714.072 20.0469C717.561 14.8906 722.457 10.8802 728.759 8.01562C735.114 5.15104 742.509 3.71875 750.947 3.71875C759.489 3.71875 766.858 5.20312 773.056 8.17188C779.306 11.1406 784.176 15.3854 787.666 20.9062C791.155 26.4271 793.004 33.0156 793.213 40.6719H775.009C774.593 34.2135 772.223 29.1615 767.9 25.5156C763.577 21.8698 757.874 20.0469 750.791 20.0469C746.311 20.0469 742.327 20.776 738.838 22.2344C735.4 23.6927 732.692 25.6979 730.713 28.25C728.733 30.8021 727.744 33.7708 727.744 37.1562C727.744 39.8646 728.473 42.2083 729.931 44.1875C731.442 46.1667 733.785 47.9115 736.963 49.4219C740.14 50.9323 744.332 52.3125 749.541 53.5625L761.65 56.375C767.64 57.7292 772.796 59.3958 777.119 61.375C781.442 63.3542 785.009 65.6719 787.822 68.3281C790.686 70.9323 792.796 73.9531 794.15 77.3906C795.556 80.776 796.259 84.5781 796.259 88.7969C796.259 95.8802 794.436 102.052 790.791 107.312C787.197 112.573 782.093 116.661 775.478 119.578C768.864 122.443 761.051 123.875 752.041 123.875Z"/></svg></span></a><nav><a href="/">Fleet Manager</a><a href="/robots/">Robotic Fleet</a><a href="/butler/">AI Butler</a><a href="/market/">Resort Market Overview</a><a href="/catalog/">Robotic Market Overview</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a><a href="/sales/">Sales</a></nav><details class="more"><summary class="on">More</summary><div><a href="/home/">Landing</a><a href="/landing-2/" class="on">Landing 2</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a></div></details></div></div><script>document.addEventListener('click',function(e){var d=document.querySelector('.sitenav details');if(d&&!d.contains(e.target))d.open=false});fetch('/nav.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(n){var s=document.querySelector('.sitenav'),on=s.querySelector('a.on'),p=on?on.getAttribute('href'):'',h=function(l){return l.map(function(x){return '<a href="'+x[0]+'"'+(x[0]===p?' class="on"':'')+'>'+x[1]+'</a>'}).join('')},a=h(n.items),b=h(n.more),e=s.querySelector('nav'),m=s.querySelector('details>div');if(e.innerHTML!==a)e.innerHTML=a;if(m.innerHTML!==b)m.innerHTML=b;s.querySelector('summary').className=n.more.some(function(x){return x[0]===p})?'on':''}).catch(function(){})</script>
+
+<header class="hero" id="top">
+  <div class="sl on"><video muted playsinline preload="auto" data-a="video" data-poster="poster"></video></div>
+  <div class="sl"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></div>
+  <div class="sl"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></div>
+  <div class="sl"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></div>
+  <div class="tx"><div class="w">
+    <h1>Physical AI platform for resort operations</h1>
+    <p>Every operator's tasks, one orchestration layer, one robot fleet across the whole property.</p>
+    <a class="cta" href="#contact">Request a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></div>
+  <div class="ix"><div class="w">
+    <button type="button" class="on" aria-label="Scene 1: pool operations"><i></i><span>Pool operations</span></button>
+    <button type="button" aria-label="Scene 2: guest mobility"><i></i><span>Guest mobility</span></button>
+    <button type="button" aria-label="Scene 3: logistics"><i></i><span>Logistics</span></button>
+    <button type="button" aria-label="Scene 4: aerial operations"><i></i><span>Aerial operations</span></button>
+  </div></div>
+</header>
+
+<main>
+<section class="num" id="opportunity">
+  <div class="w g">
+    <p class="big rv" aria-hidden="true"><span data-count="14">14</span><sup>%</sup></p>
+    <div class="rv">
+      <p class="eb">Opportunity</p>
+      <h2>Reduce your operating costs by up to 14&nbsp;%</h2>
+      <div class="cmp" aria-hidden="true">
+        <div>Today<u><b style="--v:100%"></b></u><span>100</span></div>
+        <div>With RubiqOS<u><b style="--v:86%"></b></u><span>86</span></div>
+      </div>
+      <p class="dis">For a resort with $150M in annual operating costs, that is up to $21M a year when RubiqOS is designed in from the concept stage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sol" id="solutions">
+  <div class="w rv">
+    <p class="eb">Solutions</p>
+    <h2>Integrated robotics solution for resorts</h2>
+    <p class="lead">Six operating domains on one platform. From the guest's first ride to the last pallet in the back of house.</p>
+  </div>
+  <div class="grid">
+    <figure class="sc a"><img data-a="mobility" loading="lazy" alt="Guests ride an autonomous shuttle through the resort"><figcaption><span class="k">01</span><h3>Guest mobility</h3><p>Autonomous buggies, shuttles and luggage carts for on-resort mobility.</p></figcaption></figure>
+    <figure class="sc b"><img data-a="outdoor" loading="lazy" alt="An autonomous mower on the resort grounds"><figcaption><span class="k">02</span><h3>Grounds</h3><p>Autonomous lawn mowers, waste collection, outdoor area and beach cleaning.</p></figcaption></figure>
+    <figure class="sc a"><img data-a="logistics" loading="lazy" alt="Autonomous mobile robots carry crates across the service yard"><figcaption><span class="k">03</span><h3>Logistics</h3><p>Automated storage with picking robots and autonomous forklifts. Autonomous mobile robots (AMRs). Autonomous delivery bots.</p></figcaption></figure>
+    <figure class="sc b"><img data-a="marina" loading="lazy" alt="Autonomous electric boats at the resort marina"><figcaption><span class="k">04</span><h3>Marina operations</h3><p>Autonomous boats and berths. Cleaning and inspection drones. Power, water, fuel and provisions supplied to the berth.</p></figcaption></figure>
+    <figure class="sc c"><img data-a="indoor" loading="lazy" alt="A cleaning robot in an open resort lobby"><figcaption><span class="k">05</span><h3>Buildings</h3><p>Automation for public-area cleaning, pool maintenance, laundry and room service.</p></figcaption></figure>
+    <figure class="sc c"><img data-a="aerial" loading="lazy" alt="A drone washes the solar panels on a resort roof"><figcaption><span class="k">06</span><h3>Aerial operations</h3><p>Facade and solar panel cleaning. Safety drones: shark monitoring, lifeguard and surveillance drones.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="w">
+    <div class="rv">
+      <p class="eb">How it works</p>
+      <h2>Tasks. RubiqOS. Robots.</h2>
+      <p class="lead">Operators across the resort send tasks from the systems they already use. RubiqOS collects them in one place, plans the work and assigns each task to the right robot.</p>
+    </div>
+    <div class="flow rv" id="flow" role="img" aria-label="Diagram: the hotel, warehouse, marina, restaurant and other operators send tasks to RubiqOS. RubiqOS orchestrates the tasks and assigns them to shuttles, mobile robots, boats, drones and cleaning robots."></div>
+    <div class="mob">
+      <div><b>Tasks</b><span>Hotel · Warehouse · Marina · Restaurant · Other operators</span></div><s>↓</s>
+      <div class="core">RubiqOS</div><s>↓</s>
+      <div><b>Robots</b><span>Buggies and shuttles · AMRs and delivery bots · Autonomous boats · Drones · Cleaning robots</span></div>
+    </div>
+    <div class="ben">
+      <div class="rv"><span>01</span><h3>Single control tower</h3><p>The developer gets one operating system to run operations across the whole resort.</p></div>
+      <div class="rv"><span>02</span><h3>Integration with operator systems</h3><p>RubiqOS integrates with any ERP, POS, PMS or MMS your operators use.</p></div>
+      <div class="rv"><span>03</span><h3>Seamless guest experience</h3><p>Guests and operators interact with the resort as a single whole.</p></div>
+      <div class="rv"><span>04</span><h3>Reliable robotics</h3><p>We use only established solutions with a proven record in the field. Every solution is interchangeable.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="par" id="partners">
+  <div class="w">
+    <div class="rv"><p class="eb">Partners</p><h2>Work with leaders</h2></div>
+    <div class="gr rv">
+      <div><p>Robots</p><div class="lg"><img data-a="robotcom" loading="lazy" alt="Robot.com"></div></div>
+      <div><p>Developers</p><div class="lg"><em>In discussion</em></div></div>
+      <div><p>Software &amp; labs</p><div class="lg"><img data-a="inorbit" class="sq" loading="lazy" alt="InOrbit"><img data-a="xlab" class="sq" loading="lazy" alt="X Lab"><img data-a="rayon" loading="lazy" alt="Rayon"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="lau" id="launch">
+  <div class="w">
+    <div class="rv"><p class="eb">Process</p><h2>How we launch</h2></div>
+    <div class="st rv">
+      <div class="s">
+        <svg viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="130" height="84" rx="4"/><path d="M2 27h130M2 48h130M2 69h130M46 6v84M96 6v84"/><path class="ac" stroke-width="2.4" d="M107 37l5 5 9-10M107 58l5 5 9-10"/><path d="M12 38h24M12 59h20M12 80h24M56 38h28M56 59h22M56 80h28M12 17h18M56 17h22M106 17h16"/></svg>
+        <i></i><span>01</span><h3>Plan</h3>
+        <p>Assessment of your operating plan, staffing and cost structure by department. Automation scope defined for each department. Cost-benefit analysis: capital and operating costs, savings, payback period.</p>
+      </div>
+      <div class="s">
+        <svg viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 60C10 30 34 8 66 8c30 0 44 10 58 24 14 14 18 34 4 46-16 14-52 14-78 10C24 84 4 80 6 60Z"/><rect x="34" y="26" width="20" height="14" rx="2"/><rect x="74" y="20" width="26" height="12" rx="2"/><rect x="92" y="54" width="18" height="16" rx="2"/><rect x="40" y="60" width="16" height="12" rx="2"/><path class="ac" stroke-width="2.2" stroke-dasharray="1 6" d="M44 44c12 8 26 4 40-6M88 38c8 6 10 10 12 14M56 66c12 2 24 0 34-4"/><circle class="af" cx="44" cy="44" r="3.4"/><circle class="af" cx="100" cy="52" r="3.4"/><circle class="af" cx="56" cy="66" r="3.4"/></svg>
+        <i></i><span>02</span><h3>Design</h3>
+        <p>Integration of the robotic solution into your master plan and software, alongside the design process: service routes, charging and docking infrastructure, systems integration, equipment specification. The earlier the entry stage, the simpler and less costly the integration.</p>
+      </div>
+      <div class="s">
+        <svg viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="48" r="18"/><circle cx="124" cy="48" r="18"/><path class="ac" stroke-width="2.4" d="M46 48h50M88 40l9 8-9 8"/><path stroke="none" fill="currentColor" d="M22 39.5l6.6 17h-3l-1.5-4.1h-4.3l-1.5 4.100h-3zm0 5.200l-1.400 5.200h2.800zM119.500 39.500h5.200c3.200 0 5 1.600 5 4.200 0 1.700-.9 3-2.300 3.600 1.900.5 3.100 2 3.100 4 0 3-2.100 5.200-5.600 5.200h-5.400zm2.800 6.900h2.100c1.500 0 2.300-.8 2.300-2.200s-.8-2.200-2.300-2.200h-2.100zm0 7.500h2.400c1.700 0 2.700-.9 2.700-2.500s-1-2.500-2.700-2.500h-2.400z"/></svg>
+        <i></i><span>03</span><h3>Pilot</h3>
+        <p>Automated operations launched in one department. Staff trained to work alongside the fleet. Performance measured against your baseline: cost, service time, incidents.</p>
+      </div>
+      <div class="s">
+        <svg viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 48L70 20M30 48l40 28M70 20l48 6M70 76l48-6M70 20v56M70 48h48M118 26v44M30 48h40"/><circle class="af" cx="30" cy="48" r="7"/><circle cx="70" cy="20" r="6" fill="#fff"/><circle cx="70" cy="48" r="6" fill="#fff"/><circle cx="70" cy="76" r="6" fill="#fff"/><circle cx="118" cy="26" r="6" fill="#fff"/><circle cx="118" cy="48" r="6" fill="#fff"/><circle cx="118" cy="70" r="6" fill="#fff"/></svg>
+        <i></i><span>04</span><h3>Deploy</h3>
+        <p>Phased rollout to your other departments. Fleet supplied as a service, with no capital commitment. Ongoing operation, maintenance and monthly reporting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="contact">
+  <img data-a="marina" loading="lazy" alt="">
+  <div class="w rv">
+    <p class="eb" style="color:#fff;opacity:.85">Let's talk</p>
+    <h2>See it on your resort</h2>
+    <p class="lead">Resort developers, robot makers and investors: leave your email and we will send what fits within a day.</p>
+    <form id="lead" action="https://formsubmit.co/hello@rubiqos.com" method="POST" novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="email" name="email" required placeholder="name@company.com" autocomplete="email" aria-label="Your email">
+      <select name="role" aria-label="Who you are"><option value="Resort developer / operator">Resort developer / operator</option><option value="Robot maker">Robot maker</option><option value="Investor">Investor</option><option value="Other">Other</option></select>
+      <button type="submit">Request a demo</button>
+      <p class="ms" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="w"><span>RubiqOS · Physical AI platform for resort operations</span><a href="mailto:hello@rubiqos.com">hello@rubiqos.com</a></div></footer>
+
+<script>
+(function () {
+  // The one place for the picture addresses (the company's own site rubiqos.com).
+  var B = 'https://rubiqos.com', ASSET = {
+    video: B + '/video/rubiqos-pool-1080p.mp4', poster: B + '/video/rubiqos-pool-poster.jpg',
+    mobility: B + '/_astro/solutions-mobility.Dozh_A9G_c3S1s.webp', outdoor: B + '/_astro/solutions-outdoor.B83TqUZ4_Z1aufYL.webp',
+    logistics: B + '/_astro/solutions-logistics.CcvWAMmP_Za0BTz.webp', marina: B + '/_astro/solutions-marina.oSxiyFJ4_Z9wyHG.webp',
+    indoor: B + '/_astro/solutions-indoor.CEr7gKGh_gc232.webp', aerial: B + '/_astro/solutions-aerial.B-tplHbY_1iBKii.webp',
+    robotcom: B + '/_astro/robot-com.Ccp2TYOn_fgw1R.webp', inorbit: B + '/_astro/inorbit.i2daRSyY_Zdm6UC.webp',
+    xlab: B + '/_astro/xlab.CBmt39vb_Z1n3iYE.webp', rayon: B + '/_astro/rayon.C7Mo2SwD_ZaRA51.webp'
+  };
+  document.querySelectorAll('[data-a]').forEach(function (e) { if (e.dataset.poster) e.poster = ASSET[e.dataset.poster]; e.src = ASSET[e.dataset.a]; });
+
+  // hero: scene loop. The video scene is shorter than the clip, so the clip never reaches its last frames.
+  var sl = [].slice.call(document.querySelectorAll('.hero .sl')), bt = [].slice.call(document.querySelectorAll('.hero .ix button')), vid = document.querySelector('.hero video'), cur = 0, tm;
+  function show(i) {
+    cur = (i + sl.length) % sl.length;
+    var t = cur === 0 ? 4400 : 6000;
+    sl.forEach(function (s, k) { s.classList.toggle('on', k === cur); });
+    bt.forEach(function (b, k) { b.classList.remove('on'); b.style.setProperty('--t', t + 'ms'); if (k === cur) { void b.offsetWidth; b.classList.add('on'); } });
+    if (cur === 0 && vid) { try { vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    clearTimeout(tm); tm = setTimeout(function () { show(cur + 1); }, t);
+  }
+  bt.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+  show(0);
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); var s = e.target.closest('section'); if (s) s.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.18 });
+  document.querySelectorAll('.rv').forEach(function (e) { io.observe(e); });
+
+  // the 14 counts up once
+  var c = document.querySelector('[data-count]');
+  if (c && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var done = false, co = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !done) { done = true; var n = +c.dataset.count, t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / 1300); c.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); } }, { threshold: 0.4 });
+    c.textContent = '0'; co.observe(c);
+  }
+
+  // how it works: tasks -> RubiqOS -> robots, with task dots that travel along the lines
+  var L = ['Hotel', 'Warehouse', 'Marina', 'Restaurant', 'Other operators'], R = ['Buggies and shuttles', 'AMRs and delivery bots', 'Autonomous boats', 'Drones', 'Cleaning robots'];
+  var W = 1200, top = 56, step = 78, bh = 54, bw = 250, cx = 600, cy = top + 2 * step + bh / 2, cr = 96, s = '';
+  s += '<svg viewBox="0 0 ' + W + ' ' + (top + 4 * step + bh + 8) + '" aria-hidden="true">';
+  [['Tasks', bw / 2], ['Orchestration', cx], ['Robots', W - bw / 2]].forEach(function (h) { s += '<text x="' + h[1] + '" y="20" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1.7" fill="#2457E6">' + h[0].toUpperCase() + '</text>'; });
+  for (var i = 0; i < 5; i++) {
+    var y = top + i * step + bh / 2, a = 'M' + bw + ' ' + y + ' C ' + (bw + 150) + ' ' + y + ', ' + (cx - cr - 130) + ' ' + cy + ', ' + (cx - cr) + ' ' + cy, b = 'M' + (cx + cr) + ' ' + cy + ' C ' + (cx + cr + 130) + ' ' + cy + ', ' + (W - bw - 150) + ' ' + y + ', ' + (W - bw) + ' ' + y;
+    s += '<path id="fa' + i + '" d="' + a + '" fill="none" stroke="rgba(21,20,20,.18)" stroke-width="1.5"/><path id="fb' + i + '" d="' + b + '" fill="none" stroke="rgba(21,20,20,.18)" stroke-width="1.5"/>';
+    s += '<circle r="5" fill="#2457E6"><animateMotion dur="2.6s" begin="' + (i * 0.52) + 's" repeatCount="indefinite"><mpath href="#fa' + i + '"/></animateMotion></circle>';
+    s += '<circle r="5" fill="#2457E6"><animateMotion dur="2.6s" begin="' + (1.3 + ((i * 2) % 5) * 0.52) + 's" repeatCount="indefinite"><mpath href="#fb' + i + '"/></animateMotion></circle>';
+    s += '<rect x="1" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="27" fill="#fff" stroke="rgba(21,20,20,.22)"/><text x="' + bw / 2 + '" y="' + (y + 6) + '" text-anchor="middle" font-size="17" font-weight="500" fill="#151414">' + L[i] + '</text>';
+    s += '<rect x="' + (W - bw) + '" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="27" fill="#fff" stroke="rgba(21,20,20,.22)"/><text x="' + (W - bw / 2) + '" y="' + (y + 6) + '" text-anchor="middle" font-size="17" font-weight="500" fill="#151414">' + R[i] + '</text>';
+  }
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (cr + 22) + '" fill="none" stroke="#2457E6" stroke-opacity=".25"><animate attributeName="r" values="' + cr + ';' + (cr + 34) + '" dur="2.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".45;0" dur="2.6s" repeatCount="indefinite"/></circle>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + cr + '" fill="#2457E6"/><text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="30" font-weight="600" letter-spacing="-0.8" fill="#fff">RubiqOS</text><text x="' + cx + '" y="' + (cy + 28) + '" text-anchor="middle" font-size="12.5" fill="#fff" fill-opacity=".85">plans · assigns · tracks</text></svg>';
+  document.getElementById('flow').innerHTML = s;
+
+  // contact form: FormSubmit AJAX to hello@rubiqos.com; the mail app opens only if the request fails
+  var f = document.getElementById('lead'), st = f.querySelector('.ms'), btn = f.querySelector('button'), em = f.querySelector('[name=email]'), role = f.querySelector('[name=role]');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!em.checkValidity() || !em.value.trim()) { st.textContent = 'Enter a valid email address.'; em.focus(); return; }
+    var data = { email: em.value.trim(), role: role.value, _subject: 'Demo request (landing)', _captcha: 'false', _template: 'table', _honey: f.querySelector('[name=_honey]').value };
+    btn.disabled = true; st.textContent = 'Sending…';
+    fetch('https://formsubmit.co/ajax/hello@rubiqos.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || String(j.success) !== 'true') throw new Error('send failed'); f.reset(); st.textContent = 'Thank you. We will be in touch within a day.'; btn.disabled = false; })
+      .catch(function () { btn.disabled = false; st.innerHTML = 'The form did not send. Write to <a href="mailto:hello@rubiqos.com?subject=Demo%20request">hello@rubiqos.com</a>.'; });
+  });
+})();
+</script>
+</body>
+</html>
