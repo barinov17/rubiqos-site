@@ -312,7 +312,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
 <section class="sol" id="solutions">
   <div class="w pin"><div class="stage">
     <div class="hdx hd rv"><div><p class="eb">Solutions</p><h2>Integrated robotics solution for resorts</h2></div>
-      <p class="lead">We do not manufacture robots. We select, integrate and manage proven robots across six resort solutions.</p></div>
+      <p class="lead">We do not manufacture robots. We select, integrate and manage proven robots across multiple operational domains.</p></div>
     <div class="grid">
       <div class="scn rv"><figure class="sh"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></figure><div class="cp"><h3>Guest mobility</h3><p>On-demand autonomous transport for guests and their luggage, on land and on water.</p><ul><li>Autonomous buggies</li><li>Autonomous shuttles</li><li>Autonomous boats</li><li>Luggage carts</li></ul></div></div>
       <div class="scn rv"><figure class="sh"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></figure><div class="cp"><h3>Logistics and warehouse</h3><p>Goods flow from the receiving dock to the point of use without manual handling.</p><ul><li>Automated storage with picking robots</li><li>Autonomous forklifts</li><li>Autonomous mobile robots (AMRs)</li><li>Autonomous delivery bots</li></ul></div></div>
@@ -482,7 +482,8 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   var LN = 'rgba(255,255,255,.2)', DOT = '#E3A58C', ACC = '#B4573A';
   s += '<svg viewBox="0 0 ' + W + ' ' + (top + 4 * step + bh + 8) + '" aria-hidden="true">';
   for (var i = 0; i < 5; i++) {
-    var y = top + i * step + bh / 2, py = cy + (i - 2) * 30, a = 'M' + bw + ' ' + y + ' C ' + (bw + 110) + ' ' + y + ', ' + (cx - hf - 110) + ' ' + py + ', ' + (cx - hf) + ' ' + py, b = 'M' + (cx + hf) + ' ' + py + ' C ' + (cx + hf + 110) + ' ' + py + ', ' + (W - bw - 110) + ' ' + y + ', ' + (W - bw) + ' ' + y;
+    var y = top + i * step + bh / 2, py = cy + (i - 2) * 14, // bus at the cube = one cell wide (56 px)
+        a = 'M' + bw + ' ' + y + ' C ' + (bw + 110) + ' ' + y + ', ' + (cx - hf - 110) + ' ' + py + ', ' + (cx - hf) + ' ' + py, b = 'M' + (cx + hf) + ' ' + py + ' C ' + (cx + hf + 110) + ' ' + py + ', ' + (W - bw - 110) + ' ' + y + ', ' + (W - bw) + ' ' + y;
     s += '<path id="fa' + i + '" d="' + a + '" fill="none" stroke="' + LN + '" stroke-width="1"/><path id="fb' + i + '" d="' + b + '" fill="none" stroke="' + LN + '" stroke-width="1"/>';
   }
   s += '<g id="fdots"></g>';
