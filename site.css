@@ -21,9 +21,9 @@ body.robots, body.cool {
   --display: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif; --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg); color: var(--ink); font-family: var(--body);
 }
-/* a domain on these pages = plain heading + a small colour key, not a coloured pill */
-body.robots .dchip.lg { background: none; color: var(--navy); padding: 0; border-radius: 0; font: 600 18px/1.2 var(--display); letter-spacing: .01em; gap: 8px; }
-body.robots .dchip.lg::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--c); flex: none; }
+/* a domain on these pages = the coloured chip of the Fleet Manager (same component, colour from domains.js), in the page font (founder 2026-12-13) */
+body.robots .dchip { font-family: var(--body); color: color-mix(in srgb, var(--c) 72%, #0a1220); background: color-mix(in srgb, var(--c) 16%, #fff); }
+body.robots .dchip.lg { font-size: 15px; font-weight: 600; padding: 5px 14px; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { font-family: var(--body); color: var(--ink); background: var(--bg); line-height: 1.5; }
