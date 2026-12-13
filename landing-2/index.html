@@ -44,7 +44,8 @@
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 11, 10, 0.62) 0%, rgba(12, 11, 10, 0.3) 55%, rgba(12, 11, 10, 0.12) 100%); pointer-events: none; }
   .hero .tx { position: absolute; left: 0; right: 0; top: 44%; transform: translateY(-50%); z-index: 2; }
   .hero h1 { font: 500 clamp(40px, 5.4vw, 84px)/1 var(--display); letter-spacing: -0.04em; margin: 0; max-width: 20ch; text-wrap: balance; text-shadow: 0 1px 24px rgba(0, 0, 0, 0.22); }
-  .hero p { font: 400 clamp(17px, 1.35vw, 20px)/1.45 var(--body); letter-spacing: -0.01em; margin: 22px 0 0; max-width: 46ch; color: rgba(255, 255, 255, 0.88); }
+  .hero p { font: 400 clamp(17px, 1.35vw, 20px)/1.45 var(--body); letter-spacing: -0.01em; margin: 0; max-width: 46ch; color: rgba(255, 255, 255, 0.88); }
+  .hero p::before { content: ""; display: block; width: 56px; height: 3px; background: var(--accent); margin: clamp(24px, 2.2vw, 32px) 0 clamp(20px, 1.8vw, 26px); }   /* a short accent rule between the heading and the subheading (founder 2026-12-13) */
   .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: #fff; font: 500 15px/1 var(--body); text-decoration: none; transition: background 0.2s, color 0.2s; }
   .cta:hover { background: #9A4830; color: #fff; }
   .cta svg { width: 15px; height: 15px; transition: transform 0.2s; }
@@ -107,7 +108,7 @@
   .how .flow rect.c { transition: fill 0.7s ease-out; }   /* cells glow up and fade out: hard switching read as flicker (founder 2026-12-13) */
   .how .flow rect.c.on { fill: #DE8762; transition-duration: 0.12s; }   /* quick pop, soft decay: lively without flicker */
   .how .flow rect.nb { transition: stroke 0.9s ease-out, fill 0.9s ease-out; }   /* operator and robot frames: rounded rectangles; a soft glow when a task leaves or arrives (founder 2026-12-13) */
-  .how .flow rect.nb.on { stroke: rgba(255, 255, 255, 0.85); fill: #2A2827; transition-duration: 0.15s; }
+  .how .flow rect.nb.on { stroke: rgba(255, 255, 255, 0.64); fill: #252322; transition-duration: 0.15s; }
   .how .flow g.ic { transition: stroke 0.7s ease-out; }
   .how .flow rect.c.on + g.ic { stroke: #fff; transition-duration: 0.12s; }   /* the icon brightens with its cell */
   .how .flow .ic { fill: none; stroke: rgba(255, 255, 255, 0.62); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -319,7 +320,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   <div class="sl"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></div>
   <div class="tx"><div class="w">
     <h1>Robotics solutions <br>for hospitality operations</h1>
-    <p>Every operator's tasks, one orchestration layer, one robot fleet across the whole property.</p>
+    <p>A platform that manages a shared robotics fleet working across operators and services.</p>
   </div></div>
   <!-- the landing's own header (founder 2026-12-13): the landing is designed as a separate site, the site nav above it is a working shell. Logo top left over the picture, the «Book a demo» button top right (founder 2026-12-13) -->
   <div class="bar"><div class="w">
