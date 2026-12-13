@@ -115,7 +115,7 @@
   .how .ben p { font: 400 15.5px/1.55 var(--body); color: rgba(255, 255, 255, 0.66); margin: 0; text-wrap: pretty; }
 
   /* track record: three projects, each with its own key figures (founder 2026-12-13: one giant number per card read as meaningless) */
-  .rec { border-top: 1px solid var(--hair); }
+  .rec { background: #E9E2DF; }   /* same tinted band as Opportunity: separates Track record from How we launch (founder 2026-12-13) */
   .rec .st span { display: block; font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
   .rec .st h3 { font: 500 clamp(24px, 2.1vw, 30px)/1.1 var(--display); letter-spacing: -0.025em; margin: 0 0 12px; }
   .rec dl { margin: 28px 0 0; }
@@ -126,7 +126,7 @@
 
   /* 5. partners: one row per group */
   body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }
-  .par .lg { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; margin-top: clamp(28px, 3vw, 44px); }
+  .par .lg { display: grid; grid-template-columns: repeat(4, auto); gap: 40px 48px; align-items: center; justify-content: space-between; margin-top: clamp(28px, 3vw, 44px); }
   /* each file has different padding around its mark: crop to the mark (--x --y --w --h in file px) and scale it (--s) so all four marks cover the same area */
   /* the span carries the section colour: the multiply blend then works while the reveal animation isolates the group (no white box) */
   .par .lg span { --m: 1; display: block; overflow: hidden; background: #E9E2DF; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
@@ -226,7 +226,7 @@
   @media (max-width: 560px) {
     .how .ben, .lau .st { grid-template-columns: 1fr; }
     .lau .s > * { margin-right: 0; }
-    .par .lg { justify-content: flex-start; gap: 8px 28px; }
+    .par .lg { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 14px 28px; }
     .par .lg span { --m: 0.66; }
         .end form > * { flex-basis: 100%; }
   }
@@ -350,6 +350,11 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
       <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
       <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
+      <!-- four robot makers from the catalogue (founder 2026-12-13): most models listed and an open or partner API -->
+      <span style="--nw:98;--x:0;--y:0;--w:98;--h:26;--s:1.47"><img data-a="pudu" loading="lazy" alt="Pudu Robotics"></span>
+      <span style="--nw:1920;--x:37;--y:53;--w:1845;--h:433;--s:0.083"><img data-a="keenon" loading="lazy" alt="Keenon Robotics"></span>
+      <span style="--nw:195;--x:0;--y:0;--w:195;--h:56;--s:0.71"><img data-a="gausium" loading="lazy" alt="Gausium"></span>
+      <span style="--nw:255;--x:0;--y:0;--w:255;--h:50;--s:0.657"><img data-a="husqvarna" loading="lazy" alt="Husqvarna"></span>
     </div>
   </div>
 </section>
@@ -419,7 +424,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <div class="rv"><span>Retail</span><h3>Retail chain</h3><p>Fleet architecture for back-of-house delivery in live urban conditions.</p>
         <dl><div><dt>Robots</dt><dd>300</dd></div><div><dt>Locations</dt><dd>2,000</dd></div><div><dt>Estimated annual saving</dt><dd class="hi">€6.7M</dd></div></dl></div>
       <div class="rv"><span>Resort</span><h3>Private island resort</h3><p>Automation designed in at the concept stage across the whole destination.</p>
-        <dl><div><dt>Acres</dt><dd>140</dd></div><div><dt>Operators</dt><dd>30+</dd></div><div><dt>Guests</dt><dd>1,500</dd></div><div><dt>Operating expenditure</dt><dd>$150M</dd></div><div><dt>Saving identified</dt><dd class="hi">$30M</dd></div></dl></div>
+        <dl><div><dt>Operators</dt><dd>30+</dd></div><div><dt>Guests</dt><dd>1,500</dd></div><div><dt>Operating expenditure</dt><dd>$140M</dd></div><div><dt>Saving identified</dt><dd class="hi">$27M</dd></div></dl></div>
       <div class="rv"><span>Hotel</span><h3>City hotel</h3><p>Automation audit and business case: operations to automate and the net saving.</p>
         <dl><div><dt>Rooms</dt><dd>270</dd></div><div><dt>Operating expenditure</dt><dd>£10M</dd></div><div><dt>Saving identified</dt><dd class="hi">£900K</dd></div></dl></div>
     </div>
@@ -462,7 +467,8 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     indoor: A + 'solutions-indoor.CEr7gKGh_gc232.webp', aerial: A + 'solutions-aerial.B-tplHbY_1iBKii.webp',
     coast: A + 'resort-coast-dusk.CKixjy1w_Z1GCUij.webp',
     robotcom: A + 'robot-com.Ccp2TYOn_fgw1R.webp', inorbit: A + 'inorbit.i2daRSyY_Zdm6UC.webp',
-    xlab: A + 'xlab.CBmt39vb_Z1n3iYE.webp', rayon: A + 'rayon.C7Mo2SwD_ZaRA51.webp'
+    xlab: A + 'xlab.CBmt39vb_Z1n3iYE.webp', rayon: A + 'rayon.C7Mo2SwD_ZaRA51.webp',
+    pudu: '/landing/partner-pudu.svg', keenon: '/landing/partner-keenon.png', gausium: '/landing/partner-gausium.svg', husqvarna: '/landing/partner-husqvarna.svg'   // makers' own logo files, local copies in landing/
   };
   document.querySelectorAll('[data-a]').forEach(function (e) { if (e.dataset.poster) e.poster = ASSET[e.dataset.poster]; e.src = ASSET[e.dataset.a]; });
 
@@ -492,11 +498,12 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   }
 
   // how it works: tasks -> RubiqOS -> robots, with task dots that travel along the lines (drawn for the dark block)
-  var L = ['Hotel', 'Warehouse', 'Marina', 'Restaurant', 'Other operators'], R = ['Guest buggies', 'Delivery robots', 'Cleaning robots', 'Robotic mowers', 'Warehouse robots'];
+  var L = ['Accommodation', 'Warehouse', 'Marina', 'Food and beverage', 'Spa and wellness'], R = ['Guest buggies', 'Delivery robots', 'Cleaning robots', 'Robotic mowers', 'Warehouse robots'];
   // one line icon per operator and per robot type, 24 x 24, in the order of L and R
-  var LI = ['<path d="M5 21V4h14v17M3 21h18M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/>', '<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/>', '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M4 14a8 8 0 0 0 16 0"/>', '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3 4-3 7v3h3"/>', '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M17 14v6M14 17h6"/>'];
+  var LI = ['<path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11h.01"/>', '<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/>', '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M4 14a8 8 0 0 0 16 0"/>', '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3 4-3 7v3h3"/>', '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8"/>'];
   var RI = ['<path d="M4 6h13M5 6v8M16 6l2 8M2 17v-3h20v3h-2M8 17h8M4 17H2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>', '<rect x="5" y="6" width="14" height="10" rx="2"/><path d="M5 10h14M16 6V3"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/>', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/>', '<path d="M3 16v-2a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v2M3 16h2M9 16h6M19 16h2M12 8v3"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>', '<path d="M6 3h12M6 8h12M7 3v10M17 3v10M7 21h.01M17 21h.01"/><rect x="3" y="13" width="18" height="5" rx="2"/>'];
-  var item = function (x, y, g, t) { return '<rect x="' + x + '" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="26" fill="#1F1D1C" stroke="rgba(255,255,255,.24)"/><g class="oi" transform="translate(' + (x + 20) + ' ' + (y - 11) + ') scale(.9167)">' + g + '</g><text x="' + (x + 54) + '" y="' + (y + 5.5) + '" font-size="16" font-weight="500" fill="#fff">' + t + '</text>'; };
+  var item = function (x, y, g, t, r) {   // r: operators read towards the engine, text right aligned, icon after the name
+    return '<rect x="' + x + '" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="26" fill="#1F1D1C" stroke="rgba(255,255,255,.24)"/><g class="oi" transform="translate(' + (r ? x + bw - 43 : x + 20) + ' ' + (y - 11) + ') scale(.9167)">' + g + '</g><text x="' + (r ? x + bw - 55 : x + 54) + '" y="' + (y + 5.5) + '"' + (r ? ' text-anchor="end"' : '') + ' font-size="16" font-weight="500" fill="#fff">' + t + '</text>'; };
   // centre = the platform as a 3 x 3 block of modules inside one outer contour
   // one line icon per module, 24 x 24, in the order of M (the names stay in M as the register of the cells)
   var IC = ['<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', '<path d="M3 12h6l5-6h7M9 12l5 6h7M18 3l3 3-3 3M18 15l3 3-3 3"/>', '<path d="M3 11 21 3l-8 18-2-8z"/>', '<path d="M7 4l12 8-12 8z"/>', '<path d="M2 12h4l3 8 6-16 3 8h4"/>', '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>', '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', '<path d="M5 20V11M12 20V4M19 20v-6"/>', '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'];
@@ -514,10 +521,10 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   s += '<g id="fdots"></g>';
   for (i = 0; i < 5; i++) {
     y = top + i * step + bh / 2;
-    s += item(1, y, LI[i], L[i]) + item(W - bw, y, RI[i], R[i]);
+    s += item(1, y, LI[i], L[i], 1) + item(W - bw, y, RI[i], R[i]);
   }
   s += '<text class="m" x="' + cx + '" y="' + (cy - hf - 16) + '" text-anchor="middle" font-size="12" letter-spacing="1" fill="' + DOT + '">' + T[1].toUpperCase() + '</text>';
-  s += '<text class="m" x="21" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[0].toUpperCase() + '</text><text class="m" x="' + (W - bw + 20) + '" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[2].toUpperCase() + '</text>';
+  s += '<text class="m" x="' + (bw - 21) + '" y="' + (top - 22) + '" text-anchor="end" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[0].toUpperCase() + '</text><text class="m" x="' + (W - bw + 20) + '" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[2].toUpperCase() + '</text>';
   s += '<rect x="' + (cx - hf) + '" y="' + (cy - hf) + '" width="' + 2 * hf + '" height="' + 2 * hf + '" rx="14" fill="#1F1D1C" stroke="' + DOT + '" stroke-width="1.5"/>';
   for (var k = 0; k < 9; k++) {
     var x0 = cx - hf + pad + (k % 3) * (cs + gap), y0 = cy - hf + pad + Math.floor(k / 3) * (cs + gap);
@@ -546,10 +553,10 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       c.setAttribute('r', 4); c.setAttribute('fill', DOT); c.style.display = 'none'; dg.appendChild(c);
       (function f(t) { var q = Math.min(1, Math.max(0, (t - t0) / dur)), pt = path.getPointAtLength(len * (out ? 1 - (1 - q) * (1 - q) : q * q)); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.display = pt.x > 1 ? '' : 'none'; if (q < 1) requestAnimationFrame(f); else { c.remove(); cb(); } })(t0);
     };
-    var task = function () {
-      if (live >= 5) return; // no pile-up when the browser holds animation frames back
+    var task = function (src) {
+      if (live >= 7) return; // no pile-up when the browser holds animation frames back
       live++;
-      travel('#fa' + rnd(5), 900, function () {
+      travel('#fa' + src, 900, function () {
         seq([0, 1, Math.random() < 0.5 ? 2 : 5, 3], 130, 170, function () {
           var n = 1 + rnd(3), first = rnd(5), left = n;
           for (var k = 0; k < n; k++) (function (k) {
@@ -560,7 +567,14 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
         });
       });
     };
-    (function loop() { if (!document.hidden) task(); setTimeout(loop, 1200)   /* 25% more tasks than at 1500 ms */; })();
+    /* tasks leave in bursts: 1-3 different operators send with a short lag, so several dots move at once (founder 2026-12-13) */
+    (function loop() {
+      if (!document.hidden) {
+        var q = Math.random(), n = q < 0.25 ? 1 : q < 0.7 ? 2 : 3, first = rnd(5), step = 1 + rnd(4);
+        for (var k = 0; k < n; k++) setTimeout(task, k * (160 + rnd(200)), (first + k * step) % 5);
+      }
+      setTimeout(loop, 1500);
+    })();
   }
 
   // contact form: FormSubmit AJAX to hello@rubiqos.com; the mail app opens only if the request fails
