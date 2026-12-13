@@ -537,7 +537,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   }
   s += '<text class="m" x="' + cx + '" y="' + (cy - hf - 16) + '" text-anchor="middle" font-size="12" letter-spacing="1" fill="' + DOT + '">' + T[1].toUpperCase() + '</text>';
   s += '<text class="m" x="21" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[0].toUpperCase() + '</text><text class="m" x="' + (W - bw + 20) + '" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[2].toUpperCase() + '</text>';
-  s += '<rect x="' + (cx - hf) + '" y="' + (cy - hf) + '" width="' + 2 * hf + '" height="' + 2 * hf + '" rx="14" fill="#1F1D1C" stroke="' + DOT + '" stroke-width="1.5"/>';
+  s += '<rect x="' + (cx - hf) + '" y="' + (cy - hf) + '" width="' + 2 * hf + '" height="' + 2 * hf + '" rx="14" fill="#1F1D1C" stroke="' + DOT + '" stroke-width="1"/>';   // outer contour as thin as the task lines (founder 2026-12-13)
   for (var k = 0; k < 9; k++) {
     var x0 = cx - hf + pad + (k % 3) * (cs + gap), y0 = cy - hf + pad + Math.floor(k / 3) * (cs + gap);
     s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + cs + '" height="' + cs + '" rx="9" class="c" fill="' + ACC + '"/><g class="ic" transform="translate(' + (x0 + cs / 2 - 12) + ' ' + (y0 + cs / 2 - 12) + ')">' + IC[k] + '</g>';
