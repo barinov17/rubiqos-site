@@ -95,10 +95,10 @@
   .how svg text { font-family: var(--body); }
   .how svg text.m { font-family: var(--mono); }
   .how .mob { display: none; }
-  .how .ben { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: clamp(56px, 7vw, 104px); }
+  .how .ben { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: clamp(56px, 7vw, 104px); }
   .how .ben div { border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 20px; }
   .how .ben span { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--lite); }
-  .how .ben h3 { font: 500 20px/1.25 var(--display); letter-spacing: -0.02em; margin: 16px 0 10px; min-height: 2.5em; text-wrap: balance; }
+  .how .ben h3 { font: 500 20px/1.25 var(--display); letter-spacing: -0.02em; margin: 16px 0 10px; text-wrap: balance; }
   .how .ben p { font: 400 15.5px/1.55 var(--body); color: rgba(255, 255, 255, 0.66); margin: 0; text-wrap: pretty; }
 
   /* track record: three figures, same pattern as the opportunity block */
@@ -186,8 +186,7 @@
     .how .mob b { display: block; font: 400 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lite); margin-bottom: 8px; }
     .how .mob span { font: 400 15px/1.5 var(--body); color: rgba(255, 255, 255, 0.86); }
     .how .mob s { text-decoration: none; text-align: center; color: var(--lite); font-size: 18px; line-height: 1; }
-    .how .ben { grid-template-columns: 1fr 1fr; }
-    .how .ben h3 { min-height: 0; }
+    .how .ben { grid-template-columns: 1fr; }
     .lau .st { grid-template-columns: 1fr 1fr; gap: 48px 0; }
     .lau .st.in .s:nth-child(n) .tl::after { transition-delay: 0s; }
     .end > img { object-position: 78% 50%; }
@@ -323,10 +322,9 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <div><b>Robots</b><span>Buggies and shuttles · AMRs and delivery bots · Autonomous boats · Drones · Cleaning robots</span></div>
     </div>
     <div class="ben">
-      <div class="rv"><span>01</span><h3>Single control tower</h3><p>The developer gets one operating system to run operations across the whole resort.</p></div>
-      <div class="rv"><span>02</span><h3>Integration with operator systems</h3><p>RubiqOS integrates with any ERP, POS, PMS or MMS your operators use.</p></div>
-      <div class="rv"><span>03</span><h3>Seamless guest experience</h3><p>Guests and operators interact with the resort as a single whole.</p></div>
-      <div class="rv"><span>04</span><h3>Reliable robotics</h3><p>We use only established solutions with a proven record in the field. Every solution is interchangeable.</p></div>
+      <div class="rv"><span>01 / INTEGRATE</span><h3>Single control tower</h3><p>RubiqOS connects every operator system (ERP, POS, PMS, MMS) and every robot fleet into one control tower for the whole resort.</p></div>
+      <div class="rv"><span>02 / ORCHESTRATE</span><h3>Task optimisation and orchestration</h3><p>RubiqOS analyses incoming tasks from all operators and optimises their execution: priority, sequence, routing and fleet allocation.</p></div>
+      <div class="rv"><span>03 / EXECUTE</span><h3>Interchangeable robots</h3><p>RubiqOS is vendor-agnostic. We deploy field-proven solutions and integrate any robot on the market, so each unit can be replaced without changing operations.</p></div>
     </div>
   </div>
 </section>
