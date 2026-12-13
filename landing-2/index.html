@@ -154,15 +154,23 @@
 
   /* 6. how we launch */
   /* Our approach: five principles between How it works and How we launch (founder 2026-12-13) */
-  .app .pr { list-style: none; margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; }
-  .app .pr li { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(24px, 4vw, 72px); align-items: start; padding: clamp(26px, 2.6vw, 38px) 0; border-top: 1px solid var(--hair); }
-  .app .pr li:last-child { border-bottom: 1px solid var(--hair); }
-  .app .pr span { font: 500 13px/1 var(--mono); letter-spacing: 0.06em; color: var(--accent); padding-top: 9px; }
-  .app .pr h3 { font: 500 clamp(22px, 2vw, 28px)/1.15 var(--display); letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
-  .app .pr p { font: 400 clamp(16px, 1.2vw, 17.5px)/1.55 var(--body); color: var(--soft); margin: 0; max-width: 54ch; text-wrap: pretty; }
-  @media (max-width: 760px) {
-    .app .pr li { grid-template-columns: 1fr; row-gap: 12px; }
-    .app .pr span { padding-top: 0; }
+  .app .pr { list-style: none; margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--hair); }
+  .app .pr li { display: flex; flex-direction: column; padding: clamp(26px, 2.6vw, 38px) clamp(20px, 2.4vw, 36px) clamp(34px, 3.4vw, 52px); border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); }
+  .app .pr li:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .app .pr li:nth-child(3n) { padding-right: 0; }
+  .app .pr span { font: 500 13px/1 var(--mono); letter-spacing: 0.06em; color: var(--accent); }
+  .app .pr h3 { font: 500 clamp(21px, 1.9vw, 27px)/1.15 var(--display); letter-spacing: -0.025em; margin: clamp(36px, 4vw, 64px) 0 14px; text-wrap: balance; }
+  .app .pr p { font: 400 clamp(15.5px, 1.15vw, 17px)/1.55 var(--body); color: var(--soft); margin: 0; text-wrap: pretty; }
+  @media (max-width: 900px) {
+    .app .pr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .app .pr li:nth-child(n) { border-left: 1px solid var(--hair); padding-left: clamp(20px, 2.4vw, 36px); padding-right: clamp(20px, 2.4vw, 36px); }
+    .app .pr li:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .app .pr li:nth-child(even) { padding-right: 0; }
+  }
+  @media (max-width: 600px) {
+    .app .pr { grid-template-columns: 1fr; }
+    .app .pr li:nth-child(n) { border-left: 0; padding-left: 0; padding-right: 0; }
+    .app .pr h3 { margin-top: 22px; }
   }
   .lau { border-top: 1px solid var(--hair); }
   .lau .st { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(40px, 5vw, 72px); }
@@ -410,13 +418,14 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
 
 <section class="app" id="approach">
   <div class="w">
-    <div class="rv"><p class="eb">Our approach</p><h2>Five principles behind every deployment</h2></div>
+    <div class="rv"><p class="eb">Our approach</p><h2>Six principles behind every deployment</h2></div>
     <ol class="pr">
       <li class="rv"><span>01</span><h3>People serve people</h3><p>Hospitality is delivered by people. Guest research and operating practice both show that guests do not want to be served by a robot, and that it erodes the sense of hospitality. We deploy no front-of-house robots.</p></li>
-      <li class="rv"><span>02</span><h3>Automate the operational backbone</h3><p>Back of house is the operational backbone of a resort, and its automation gives the highest operating leverage. These are defined, repeatable, single-purpose operations, and field-proven solutions for them are already available.</p></li>
+      <li class="rv"><span>02</span><h3>The operational backbone</h3><p>Back of house is the operational backbone of a resort, and its automation gives the highest operating leverage. These are defined, repeatable, single-purpose operations, and field-proven solutions for them are already available.</p></li>
       <li class="rv"><span>03</span><h3>One platform instead of a disconnected stack</h3><p>Each robot manufacturer supplies its own control system. A dozen systems that do not communicate cannot be operated as one. RubiqOS runs the whole fleet as a single department in one shared environment, connected to the property systems.</p></li>
       <li class="rv"><span>04</span><h3>Interchangeable robots</h3><p>The platform integrates any solution on the market. We deploy only practical solutions proven in operation, and any robot can be replaced without disruption. The system stays in service, with the robots the operation needs.</p></li>
       <li class="rv"><span>05</span><h3>Built for remote locations</h3><p>Remote resorts carry the highest operating load and labour cost: staff are recruited, transported and accommodated on site. Every automated back-of-house operation reduces that load.</p></li>
+      <li class="rv"><span>06</span><h3>Business case first</h3><p>Every deployment starts from the operating plan, not from the robot. An operation is automated only when the cost-benefit analysis shows a payback.</p></li>
     </ol>
   </div>
 </section>
