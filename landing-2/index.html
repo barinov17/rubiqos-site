@@ -84,6 +84,7 @@
   .sol .cp li:last-child { border-bottom: 1px solid var(--hair); }
   .sol .sh { aspect-ratio: 16 / 9; align-self: start; margin: 0; border-radius: 16px; overflow: hidden; background: var(--dark); }
   .sol .sh img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sol .sh img[data-a="logistics"], .sol .sh img[data-a="indoor"] { object-position: 50% 82%; }   /* pictures 2 and 3 sit higher in the frame: the bottom stays in view */
 
   /* no picture yet: plain grey placeholder */
   .sol .sh.ph { background: #D5D1CD; }
@@ -97,6 +98,7 @@
   .how .flow g.ic { transition: stroke 0.7s ease-out; }
   .how .flow rect.c.on + g.ic { stroke: #fff; transition-duration: 0.12s; }   /* the icon brightens with its cell */
   .how .flow .ic { fill: none; stroke: rgba(255, 255, 255, 0.62); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .how .flow .oi { fill: none; stroke: #DE8762; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }   /* operator and robot icons, orange */
   .how svg { width: 100%; height: auto; display: block; overflow: visible; }
   .how svg text { font-family: var(--body); }
   .how svg text.m { font-family: var(--mono); }
@@ -210,7 +212,8 @@
     .how .mob .core i.on .ic { stroke: #fff; transition-duration: 0.12s; }
     .how .mob .core svg { width: 22px; height: 22px; }
     .how .mob b { display: block; font: 400 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lite); margin-bottom: 8px; }
-    .how .mob span { font: 400 15px/1.5 var(--body); color: rgba(255, 255, 255, 0.86); }
+    .how .mob span { display: flex; align-items: center; gap: 10px; font: 400 15px/1 var(--body); color: rgba(255, 255, 255, 0.86); padding: 6px 0; }
+    .how .mob span svg { width: 20px; height: 20px; flex: none; }
     .how .mob b.cl { text-align: center; margin: 4px 0 -2px; }
     .how .mob s { text-decoration: none; text-align: center; color: var(--lite); font-size: 18px; line-height: 1; }
     .how .ben { grid-template-columns: 1fr; }
@@ -489,7 +492,11 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   }
 
   // how it works: tasks -> RubiqOS -> robots, with task dots that travel along the lines (drawn for the dark block)
-  var L = ['Hotel', 'Warehouse', 'Marina', 'Restaurant', 'Other operators'], R = ['Buggies and shuttles', 'AMRs and delivery bots', 'Autonomous boats', 'Drones', 'Cleaning robots'];
+  var L = ['Hotel', 'Warehouse', 'Marina', 'Restaurant', 'Other operators'], R = ['Guest buggies', 'Delivery robots', 'Cleaning robots', 'Robotic mowers', 'Warehouse robots'];
+  // one line icon per operator and per robot type, 24 x 24, in the order of L and R
+  var LI = ['<path d="M5 21V4h14v17M3 21h18M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/>', '<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/>', '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M4 14a8 8 0 0 0 16 0"/>', '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3 4-3 7v3h3"/>', '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M17 14v6M14 17h6"/>'];
+  var RI = ['<path d="M4 6h13M5 6v8M16 6l2 8M2 17v-3h20v3h-2M8 17h8M4 17H2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>', '<rect x="5" y="6" width="14" height="10" rx="2"/><path d="M5 10h14M16 6V3"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/>', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/>', '<path d="M3 16v-2a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v2M3 16h2M9 16h6M19 16h2M12 8v3"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>', '<path d="M6 3h12M6 8h12M7 3v10M17 3v10M7 21h.01M17 21h.01"/><rect x="3" y="13" width="18" height="5" rx="2"/>'];
+  var item = function (x, y, g, t) { return '<rect x="' + x + '" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="26" fill="#1F1D1C" stroke="rgba(255,255,255,.24)"/><g class="oi" transform="translate(' + (x + 20) + ' ' + (y - 11) + ') scale(.9167)">' + g + '</g><text x="' + (x + 54) + '" y="' + (y + 5.5) + '" font-size="16" font-weight="500" fill="#fff">' + t + '</text>'; };
   // centre = the platform as a 3 x 3 block of modules inside one outer contour
   // one line icon per module, 24 x 24, in the order of M (the names stay in M as the register of the cells)
   var IC = ['<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', '<path d="M3 12h6l5-6h7M9 12l5 6h7M18 3l3 3-3 3M18 15l3 3-3 3"/>', '<path d="M3 11 21 3l-8 18-2-8z"/>', '<path d="M7 4l12 8-12 8z"/>', '<path d="M2 12h4l3 8 6-16 3 8h4"/>', '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>', '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', '<path d="M5 20V11M12 20V4M19 20v-6"/>', '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'];
@@ -507,18 +514,17 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   s += '<g id="fdots"></g>';
   for (i = 0; i < 5; i++) {
     y = top + i * step + bh / 2;
-    s += '<rect x="1" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="26" fill="#1F1D1C" stroke="rgba(255,255,255,.24)"/><text x="' + bw / 2 + '" y="' + (y + 5.5) + '" text-anchor="middle" font-size="16" font-weight="500" fill="#fff">' + L[i] + '</text>';
-    s += '<rect x="' + (W - bw) + '" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="26" fill="#1F1D1C" stroke="rgba(255,255,255,.24)"/><text x="' + (W - bw / 2) + '" y="' + (y + 5.5) + '" text-anchor="middle" font-size="16" font-weight="500" fill="#fff">' + R[i] + '</text>';
+    s += item(1, y, LI[i], L[i]) + item(W - bw, y, RI[i], R[i]);
   }
   s += '<text class="m" x="' + cx + '" y="' + (cy - hf - 16) + '" text-anchor="middle" font-size="12" letter-spacing="1" fill="' + DOT + '">' + T[1].toUpperCase() + '</text>';
-  s += '<text class="m" x="' + bw / 2 + '" y="' + (top - 22) + '" text-anchor="middle" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[0].toUpperCase() + '</text><text class="m" x="' + (W - bw / 2) + '" y="' + (top - 22) + '" text-anchor="middle" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[2].toUpperCase() + '</text>';
+  s += '<text class="m" x="21" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[0].toUpperCase() + '</text><text class="m" x="' + (W - bw + 20) + '" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[2].toUpperCase() + '</text>';
   s += '<rect x="' + (cx - hf) + '" y="' + (cy - hf) + '" width="' + 2 * hf + '" height="' + 2 * hf + '" rx="14" fill="#1F1D1C" stroke="' + DOT + '" stroke-width="1.5"/>';
   for (var k = 0; k < 9; k++) {
     var x0 = cx - hf + pad + (k % 3) * (cs + gap), y0 = cy - hf + pad + Math.floor(k / 3) * (cs + gap);
     s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + cs + '" height="' + cs + '" rx="9" class="c" fill="' + ACC + '"/><g class="ic" transform="translate(' + (x0 + cs / 2 - 12) + ' ' + (y0 + cs / 2 - 12) + ')">' + IC[k] + '</g>';
   }
   s += '</svg>';
-  s += '<div class="mob"><div><b>' + T[0] + '</b><span>' + L.join(' · ') + '</span></div><s>↓</s><b class="cl">' + T[1] + '</b><div class="core">' + IC.map(function (g) { return '<i class="c"><svg class="ic" viewBox="0 0 24 24">' + g + '</svg></i>'; }).join('') + '</div><s>↓</s><div><b>' + T[2] + '</b><span>' + R.join(' · ') + '</span></div></div>';
+  s += '<div class="mob"><div><b>' + T[0] + '</b>' + L.map(function (t, i) { return '<span><svg class="oi" viewBox="0 0 24 24">' + LI[i] + '</svg>' + t + '</span>'; }).join('') + '</div><s>↓</s><b class="cl">' + T[1] + '</b><div class="core">' + IC.map(function (g) { return '<i class="c"><svg class="ic" viewBox="0 0 24 24">' + g + '</svg></i>'; }).join('') + '</div><s>↓</s><div><b>' + T[2] + '</b>' + R.map(function (t, i) { return '<span><svg class="oi" viewBox="0 0 24 24">' + RI[i] + '</svg>' + t + '</span>'; }).join('') + '</div></div>';
   document.getElementById('flow').innerHTML = s;
   // the block works like the engine: a task comes in from an operator, the cells Schedule -> Allocate -> Navigation or Traffic -> Execute
   // switch on one after another, the job leaves to a robot, and on arrival Work log, Performance, Site use record it. Fleet state ticks as telemetry.
