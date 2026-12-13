@@ -84,14 +84,12 @@
   .how .ben p { font: 400 15.5px/1.55 var(--body); color: rgba(255, 255, 255, 0.66); margin: 0; text-wrap: pretty; }
 
   /* 5. partners: one row per group */
-  body.lp .par { padding: 28px 0; background: #E9E2DF; }
-  .par .w { display: flex; align-items: center; gap: 24px clamp(32px, 6vw, 96px); }
-  body.lp .par .eb { margin: 0; flex: none; }
-  .par .lg { flex: 1; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: center; justify-content: space-between; }
-  .par .lg img { height: 26px; width: auto; max-width: 124px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
+  body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }
+  .par .lg { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; margin-top: clamp(28px, 3vw, 44px); }
+  .par .lg img { height: 44px; width: auto; max-width: 208px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
   .par .lg img:hover { filter: none; }
-  .par .lg img.sq { height: 56px; }
-  .par .lg img.io { width: 97px; height: 44px; max-width: none; object-fit: cover; }   /* the file is a 570 px square with a small mark in the middle: crop to the mark */
+  .par .lg img.sq { height: 92px; }
+  .par .lg img.io { width: 160px; height: 73px; max-width: none; object-fit: cover; }   /* the file is a 570 px square with a small mark in the middle: crop to the mark */
 
   /* 6. how we launch */
   .lau { border-top: 1px solid var(--hair); }
@@ -161,8 +159,8 @@
   @media (max-width: 560px) {
     .how .ben, .lau .st { grid-template-columns: 1fr; }
     .lau .s > * { margin-right: 0; }
-    .par .w { flex-direction: column; align-items: flex-start; }
     .par .lg { justify-content: flex-start; gap: 8px 28px; }
+    .par .lg img { height: 30px; max-width: 140px; } .par .lg img.sq { height: 62px; } .par .lg img.io { width: 108px; height: 49px; }
         .end form > * { flex-basis: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -266,7 +264,7 @@
 
 <section class="par" id="partners">
   <div class="w rv">
-    <p class="eb">Partners</p>
+    <h2>Partners</h2>
     <div class="lg">
       <img data-a="robotcom" class="sq" loading="lazy" alt="Robot.com">
       <img data-a="inorbit" class="io" loading="lazy" alt="InOrbit">
