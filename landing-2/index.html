@@ -40,34 +40,21 @@
   .hero .sl img, .hero .sl video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .hero .sl.on img { animation: drift 9s linear forwards; }
   @keyframes drift { from { transform: none; } to { transform: scale(1.05) translate(-0.8%, -0.5%); } }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 11, 10, 0.3) 0%, rgba(12, 11, 10, 0) 26%, rgba(12, 11, 10, 0) 40%, rgba(12, 11, 10, 0.72) 100%); pointer-events: none; }
-  .hero .tx { position: absolute; left: 0; right: 0; bottom: clamp(84px, 11vh, 128px); z-index: 2; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 11, 10, 0.62) 0%, rgba(12, 11, 10, 0.3) 55%, rgba(12, 11, 10, 0.12) 100%); pointer-events: none; }
+  .hero .tx { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 2; }
   .hero h1 { font: 500 clamp(40px, 5.4vw, 84px)/1 var(--display); letter-spacing: -0.04em; margin: 0; max-width: 20ch; text-wrap: balance; text-shadow: 0 1px 24px rgba(0, 0, 0, 0.22); }
   .hero p { font: 400 clamp(17px, 1.35vw, 20px)/1.45 var(--body); letter-spacing: -0.01em; margin: 22px 0 0; max-width: 46ch; color: rgba(255, 255, 255, 0.88); }
   .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; height: 48px; padding: 0 22px; border-radius: 999px; background: #fff; color: var(--ink); font: 500 15px/1 var(--body); text-decoration: none; transition: background 0.2s, color 0.2s; }
   .cta:hover { background: var(--accent); color: #fff; }
   .cta svg { width: 15px; height: 15px; transition: transform 0.2s; }
   .cta:hover svg { transform: translateX(3px); }
-  .hero .ix { position: absolute; left: 0; right: 0; bottom: 30px; z-index: 2; }
-  .hero .ix .w { display: flex; gap: 12px; }
-  .hero .ix button { flex: 1; max-width: 200px; background: none; border: 0; padding: 12px 0 0; color: #fff; font: 400 11.5px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; text-align: left; cursor: pointer; opacity: 0.62; border-top: 1px solid rgba(255, 255, 255, 0.34); position: relative; }
-  .hero .ix button.on, .hero .ix button:hover { opacity: 1; }
-  .hero .ix button i { position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: #fff; }
-  .hero .ix button.on i { animation: bar var(--t, 6s) linear forwards; }
-  @keyframes bar { to { width: 100%; } }
 
   /* 2. the number */
+  .num { background: #E9E2DF; }
   .num .g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-  .num .big { font: 500 clamp(132px, 21vw, 304px)/0.78 var(--display); letter-spacing: -0.065em; font-variant-numeric: tabular-nums; color: var(--ink); margin: 0 0 0 -0.05em; white-space: nowrap; }
+  .num .big { font: 500 clamp(132px, 21vw, 304px)/0.78 var(--display); letter-spacing: -0.065em; font-variant-numeric: tabular-nums; color: var(--ink); margin: 0; justify-self: end; white-space: nowrap; }
   .num .big sup { font-size: 0.3em; font-weight: 400; letter-spacing: -0.02em; vertical-align: top; position: relative; top: 0.08em; margin-left: 0.1em; color: var(--accent); }
-  .num .cmp { margin: 40px 0 0; display: grid; gap: 14px; max-width: 520px; }
-  .num .cmp div { display: grid; grid-template-columns: 116px 1fr 48px; gap: 16px; align-items: center; font: 400 12px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); }
-  .num .cmp span { text-align: right; color: var(--ink); }
-  .num .cmp u { display: block; height: 6px; background: var(--hair); position: relative; overflow: hidden; text-decoration: none; }
-  .num .cmp u b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s; }
-  .num .cmp div + div u b { background: var(--accent); }
-  .num.in .cmp div u b { width: var(--v); }
-  .num .dis { font: 400 15.5px/1.55 var(--body); color: var(--soft); max-width: 50ch; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--hair); }
+  .num .dis { font: 400 15.5px/1.55 var(--body); color: var(--soft); max-width: 50ch; margin: 28px 0 0; }
 
   /* 3. six scenes, edge to edge, no frames */
   .sol { padding-bottom: 0 !important; }
@@ -157,6 +144,7 @@
     body.lp .hd, .num .g, .par .g { grid-template-columns: 1fr; align-items: start; }
     body.lp .hd { gap: 20px; }
     .num .g { gap: 40px; }
+    .num .big { justify-self: start; margin-left: -0.05em; }
     .sol .grid { grid-template-columns: 1fr; }
     .sc.a, .sc.b, .sc.c { grid-column: auto; height: 100vw; max-height: 560px; }
     .how svg { display: none; }
@@ -177,8 +165,7 @@
     .lau .s > *, .lau .s img { margin-right: 0; width: auto; }
     .lau .s img { width: 100%; max-width: 320px; }
     .par .gr > div { grid-template-columns: 1fr; gap: 18px; min-height: 0; padding: 22px 0; }
-    .num .cmp div { grid-template-columns: 104px 1fr 44px; gap: 12px; }
-    .end form > * { flex-basis: 100%; }
+        .end form > * { flex-basis: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -194,30 +181,24 @@
 <header class="hero" id="top">
   <div class="sl on"><video muted playsinline preload="auto" data-a="video" data-poster="poster"></video></div>
   <div class="sl"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></div>
+  <div class="sl"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></div>
+  <div class="sl"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></div>
   <div class="tx"><div class="w">
-    <h1>Physical AI platform <br>for resort operations</h1>
+    <h1>Robotics solutions <br>for resort operations</h1>
     <p>Every operator's tasks, one orchestration layer, one robot fleet across the whole property.</p>
     <a class="cta" href="#contact">Request a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </div></div>
-  <div class="ix"><div class="w">
-    <button type="button" class="on" aria-label="Scene 1: pool operations"><i></i><span>Pool operations</span></button>
-    <button type="button" aria-label="Scene 2: guest mobility"><i></i><span>Guest mobility</span></button>
   </div></div>
 </header>
 
 <main>
 <section class="num" id="opportunity">
   <div class="w g">
-    <p class="big rv" aria-hidden="true"><span data-count="14">14</span><sup>%</sup></p>
     <div class="rv">
       <p class="eb">Opportunity</p>
-      <h2>Reduce your operating costs by up to 14%</h2>
-      <div class="cmp" role="img" aria-label="Operating costs: 100% today, 86% with RubiqOS">
-        <div>Today<u><b style="--v:100%"></b></u><span>100%</span></div>
-        <div>With RubiqOS<u><b style="--v:86%"></b></u><span>86%</span></div>
-      </div>
-      <p class="dis">For a resort with $150M in annual operating costs, that is up to $21M a year when RubiqOS is designed in from the concept stage.</p>
+      <h2>Reduce operational cost</h2>
+      <p class="dis">Up to 14% of operating costs. For a resort with $150M in annual operating costs, that is up to $21M a year when RubiqOS is designed in from the concept stage.</p>
     </div>
+    <p class="big rv" aria-hidden="true"><span data-count="14">14</span><sup>%</sup></p>
   </div>
 </section>
 
@@ -299,14 +280,12 @@
 <section class="end" id="contact">
   <img data-a="coast" loading="lazy" alt="">
   <div class="w rv">
-    <p class="eb">Let's talk</p>
-    <h2>See it on your resort</h2>
-    <p class="lead">Resort developers, robot makers and investors: leave your email and we will send what fits within a day.</p>
+    <h2>Request a demo</h2>
     <form id="lead" action="https://formsubmit.co/hello@rubiqos.com" method="POST" novalidate>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="email" name="email" required placeholder="name@company.com" autocomplete="email" aria-label="Your email">
       <select name="role" aria-label="Who you are"><option value="Resort developer / operator">Resort developer / operator</option><option value="Robot maker">Robot maker</option><option value="Investor">Investor</option><option value="Other">Other</option></select>
-      <button type="submit">Request a demo</button>
+      <button type="submit">Send</button>
       <p class="ms" aria-live="polite"></p>
     </form>
   </div>
