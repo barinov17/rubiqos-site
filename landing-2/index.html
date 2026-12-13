@@ -69,10 +69,10 @@
   body.lp .num h2 { font-size: clamp(34px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -0.04em; max-width: none; }
   body.lp .num h2 em { font-style: normal; color: var(--accent); white-space: nowrap; }
   /* three cards in one line under the statement; each card is horizontal: figure left, heading and description right (founder 2026-12-13) */
-  .num .st > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(14px, 1.5vw, 22px); align-items: start; }
-  .num .v { grid-row: 1 / span 2; font-size: clamp(40px, 4.2vw, 60px); line-height: 0.9; margin: 0; }   /* below the statement in the hierarchy */
-  .num .st h3 { margin: 2px 0 6px; }
-  .num .st p:not(.v) { font-size: 15px; max-width: none; }
+  .num .st > div { padding-top: 16px; display: grid; grid-template-columns: 2.9em minmax(0, 1fr); column-gap: clamp(14px, 1.5vw, 22px); align-items: start; font-size: clamp(34px, 3.4vw, 48px); }   /* figure column of one width, so the text of the three cards starts at one level */
+  .num .v { grid-row: 1 / span 2; font-size: 1em; line-height: 0.9; margin: 0; }   /* below the statement in the hierarchy */
+  .num .st h3 { margin: 0 0 2px; line-height: 1.2; }   /* cards compressed vertically (founder 2026-12-13) */
+  .num .st p:not(.v) { font-size: 14.5px; line-height: 1.4; max-width: none; }
   .num .dis { font: 400 13px/1.55 var(--body); color: var(--soft); max-width: 90ch; margin: clamp(32px, 4vw, 56px) 0 0; }
 
   /* 3. solutions: heading and copy pinned on the left, pictures slide through a frame on the right */
@@ -104,7 +104,7 @@
   .how .flow rect.c { transition: fill 0.7s ease-out; }   /* cells glow up and fade out: hard switching read as flicker (founder 2026-12-13) */
   .how .flow rect.c.on { fill: #DE8762; transition-duration: 0.12s; }   /* quick pop, soft decay: lively without flicker */
   .how .flow rect.nb { transition: stroke 0.9s ease-out, fill 0.9s ease-out; }   /* operator and robot frames: rounded rectangles; a soft glow when a task leaves or arrives (founder 2026-12-13) */
-  .how .flow rect.nb.on { stroke: #E3A58C; fill: #2B2522; transition-duration: 0.15s; }
+  .how .flow rect.nb.on { stroke: rgba(255, 255, 255, 0.85); fill: #2A2827; transition-duration: 0.15s; }
   .how .flow g.ic { transition: stroke 0.7s ease-out; }
   .how .flow rect.c.on + g.ic { stroke: #fff; transition-duration: 0.12s; }   /* the icon brightens with its cell */
   .how .flow .ic { fill: none; stroke: rgba(255, 255, 255, 0.62); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -138,7 +138,7 @@
   /* each file has different padding around its mark: crop to the mark (--x --y --w --h in file px) and scale it (--s) so all four marks cover the same area */
   /* the span carries the section colour: the multiply blend then works while the reveal animation isolates the group (no white box) */
   .par .lg > div { display: flex; gap: 48px; align-items: center; justify-content: space-between; }   /* one row of five */
-  .par .lg span { --m: 0.9; display: block; overflow: hidden; background: #E9E2DF; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
+  .par .lg span { --m: 1.02; display: block; overflow: hidden; background: #E9E2DF; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
   .par .lg img { display: block; max-width: none; height: auto; width: calc(var(--nw) * var(--s) * var(--m) * 1px); margin: calc(var(--y) * var(--s) * var(--m) * -1px) 0 0 calc(var(--x) * var(--s) * var(--m) * -1px); mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: opacity 0.3s ease; }
   .par .lg img:hover { opacity: 0.5; }   /* every logo stays grey and lightens the same way; no colour on hover (founder 2026-12-13) */
 
@@ -332,8 +332,8 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     </div>
     <!-- three figures behind the statement, three horizontal cards in one line: figure, short heading, description (founder 2026-12-13). Robot figure -80% is the founder's; no sources line -->
     <div class="st">
-      <div class="rv"><p class="v">35<sup>%</sup></p><h3>Labour cost</h3><p>Share of hotel revenue. The largest operating cost line of a hotel.</p></div>
-      <div class="rv"><p class="v">+60<sup>%</sup></p><h3>Wage growth</h3><p>Average hourly earnings in leisure and hospitality, 2015 to 2025.</p></div>
+      <div class="rv"><p class="v">35<sup>%</sup></p><h3>Labour cost</h3><p>Share of hotel revenue, the largest operating cost line.</p></div>
+      <div class="rv"><p class="v">+60<sup>%</sup></p><h3>Wage growth</h3><p>Hourly earnings in leisure and hospitality since 2015.</p></div>
       <div class="rv"><p class="v">−80<sup>%</sup></p><h3>Robot price</h3><p>Average unit price of a robot over the past decade.</p></div>
     </div>
   </div>
@@ -465,7 +465,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
 </section>
 </main>
 
-<footer class="foot"><div class="w"><span>RubiqOS · Physical AI platform for resort operations</span><a href="mailto:hello@rubiqos.com">hello@rubiqos.com</a></div></footer>
+<footer class="foot"><div class="w"><span>RubiqOS · Robotics solutions for hospitality operations</span><a href="mailto:hello@rubiqos.com">hello@rubiqos.com</a></div></footer>
 
 <script>
 (function () {
