@@ -69,13 +69,13 @@
   body.lp .num h2 { font-size: clamp(34px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -0.04em; max-width: none; }
   body.lp .num h2 em { font-style: normal; color: var(--accent); white-space: nowrap; }
   /* three cards in one line under the statement; each card is horizontal: figure left, heading and description right (founder 2026-12-13) */
-  .num .st > div { border-top: 0; padding-top: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(16px, 1.5vw, 22px); align-items: center; }   /* the text starts one gap after its figure: no empty field between them (founder 2026-12-13) */
-  /* one divider over the whole row, set lower under the statement (founder 2026-12-13) */
-  .num .st { column-gap: clamp(24px, 2.4vw, 36px); margin-top: clamp(56px, 7vw, 104px); border-top: 1px solid var(--hair); padding-top: 32px; }
-  .num .v { grid-row: 1 / span 2; font-size: 80px; line-height: 0.85; letter-spacing: -0.05em; margin: 0; }   /* digits as tall as the heading plus two lines of text */
-  .num .v sup { font-size: 0.4em; font-weight: 500; vertical-align: baseline; top: 0; margin-left: 0.08em; letter-spacing: 0; }   /* a percent sign that reads as part of the figure */   /* below the statement in the hierarchy */
-  .num .st h3 { margin: 0 0 4px; line-height: 1.2; align-self: end; }   /* cards compressed vertically (founder 2026-12-13) */
-  .num .st p:not(.v) { font-size: 15px; line-height: 1.4; max-width: none; align-self: start; }
+  /* figure cards, set again from scratch (founder 2026-12-13): one hairline over the row with air on both sides; figure and percent sign one size, the sign lighter and in the accent; figure centred on its text */
+  .num .st { column-gap: clamp(32px, 3.4vw, 56px); margin-top: clamp(56px, 6vw, 88px); border-top: 1px solid var(--hair); padding-top: clamp(40px, 3.6vw, 52px); }
+  .num .st > div { border-top: 0; padding-top: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center; }
+  .num .v { grid-row: 1 / span 2; font-size: 56px; font-weight: 500; line-height: 1; letter-spacing: -0.045em; margin: 0; }
+  .num .v sup { font-size: 1em; font-weight: 300; vertical-align: baseline; top: 0; margin-left: 0.04em; letter-spacing: -0.02em; }
+  .num .st h3 { font-size: 17px; line-height: 1.25; margin: 0 0 4px; align-self: end; }
+  .num .st p:not(.v) { font-size: 15px; line-height: 1.45; max-width: none; align-self: start; }
   .num .dis { font: 400 13px/1.55 var(--body); color: var(--soft); max-width: 90ch; margin: clamp(32px, 4vw, 56px) 0 0; }
 
   /* 3. solutions: heading and copy pinned on the left, pictures slide through a frame on the right */
@@ -205,14 +205,13 @@
 
   @media (min-width: 901px) { .hero h1 br { display: inline; } }
   /* between the phone layout and a wide screen the card is vertical: figure over the text */
-  @media (min-width: 901px) and (max-width: 1259px) { .num .st > div { grid-template-columns: minmax(0, 1fr); row-gap: 16px; } .num .v { grid-row: auto; font-size: 64px; } }
+  @media (min-width: 901px) and (max-width: 1259px) { .num .st > div { grid-template-columns: minmax(0, 1fr); row-gap: 16px; } .num .v { grid-row: auto; } }
   @media (max-width: 900px) {
     body.lp .w { padding: 0 20px; }
     .hero h1 br { display: none; }
     body.lp .hd { grid-template-columns: 1fr; }
     body.lp .hd .lead { margin: 0; }
     .fig .st { grid-template-columns: 1fr; gap: 32px; }
-    .num .v { font-size: 64px; }
     .num h2 br.dk { display: none; }
     body.lp .hd { gap: 20px; }
     .sol .scn { display: flex; flex-direction: column; gap: 18px; margin-top: 44px; }
@@ -437,10 +436,10 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <h2>Case studies</h2>
     </div>
     <div class="st">
-      <div class="rv"><span>Retail</span><h3>Retail chain</h3><p>Fleet architecture for back-of-house delivery in live urban conditions.</p>
-        <dl><div><dt>Robots</dt><dd>300</dd></div><div><dt>Locations</dt><dd>2,000</dd></div><div><dt>Estimated annual saving</dt><dd class="hi">€6.7M</dd></div></dl></div>
       <div class="rv"><span>Resort</span><h3>Private island resort</h3><p>Automation designed in at the concept stage across a destination with 30+ operators.</p>
         <dl><div><dt>Guests</dt><dd>1,500</dd></div><div><dt>Operating expenditure</dt><dd>$140M</dd></div><div><dt>Saving identified</dt><dd class="hi">$27M</dd></div></dl></div>
+      <div class="rv"><span>Retail</span><h3>Retail chain</h3><p>Fleet architecture for back-of-house delivery in live urban conditions.</p>
+        <dl><div><dt>Robots</dt><dd>300</dd></div><div><dt>Locations</dt><dd>2,000</dd></div><div><dt>Estimated annual saving</dt><dd class="hi">€6.7M</dd></div></dl></div>
       <div class="rv"><span>Hotel</span><h3>City hotel</h3><p>Automation audit and business case: operations to automate and the net saving.</p>
         <dl><div><dt>Rooms</dt><dd>270</dd></div><div><dt>Operating expenditure</dt><dd>£10M</dd></div><div><dt>Saving identified</dt><dd class="hi">£900K</dd></div></dl></div>
     </div>
