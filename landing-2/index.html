@@ -69,13 +69,16 @@
 
   /* 3. solutions: heading and copy pinned on the left, pictures slide through a frame on the right */
   /* six domains as separate rows; the picture alternates right / left */
-  .sol .scn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(64px, 8vw, 120px); }
+  .sol .scn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); align-items: stretch; margin-top: clamp(64px, 8vw, 120px); }
+  /* copy fills the picture height: name on the picture top, list on the picture bottom */
+  .sol .cp { display: flex; flex-direction: column; }
   .sol .scn:nth-child(even) .sh { order: 2; }
-  .sol .cp .k { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--accent); }
-  .sol .cp h3 { font: 500 clamp(30px, 3.2vw, 46px)/1.05 var(--display); letter-spacing: -0.03em; margin: 16px 0 14px; }
+  .sol .cp h3 { font: 500 clamp(30px, 3.2vw, 46px)/1.05 var(--display); letter-spacing: -0.03em; margin: -0.08em 0 14px; }
   .sol .cp p { font: 400 18px/1.5 var(--body); color: var(--soft); margin: 0; max-width: 46ch; text-wrap: pretty; }
-  .sol .cp ul { list-style: none; margin: 28px 0 0; padding: 0; max-width: 520px; }
-  .sol .cp li { font: 400 16px/1.4 var(--body); padding: 12px 0; border-top: 1px solid var(--hair); }
+  .sol .cp ul { list-style: none; margin: auto 0 0; padding: 18px 0 0; max-width: 520px; }
+  .sol .cp li { display: flex; align-items: baseline; gap: 12px; font: 400 16px/1.4 var(--body); padding: 9px 0; border-top: 1px solid var(--hair); }
+  /* accent mark per robot type: the same 6 px square as the eyebrow */
+  .sol .cp li::before { content: ""; width: 6px; height: 6px; background: var(--accent); flex: none; transform: translateY(-2px); }
   .sol .cp li:last-child { border-bottom: 1px solid var(--hair); }
   .sol .sh { aspect-ratio: 16 / 9; margin: 0; border-radius: 6px; overflow: hidden; background: var(--dark); }
   .sol .sh img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -101,7 +104,8 @@
   body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }
   .par .lg { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; margin-top: clamp(28px, 3vw, 44px); }
   /* each file has different padding around its mark: crop to the mark (--x --y --w --h in file px) and scale it (--s) so all four marks cover the same area */
-  .par .lg span { --m: 1; display: block; overflow: hidden; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
+  /* the span carries the section colour: the multiply blend then works while the reveal animation isolates the group (no white box) */
+  .par .lg span { --m: 1; display: block; overflow: hidden; background: #E9E2DF; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
   .par .lg img { display: block; max-width: none; height: auto; width: calc(var(--nw) * var(--s) * var(--m) * 1px); margin: calc(var(--y) * var(--s) * var(--m) * -1px) 0 0 calc(var(--x) * var(--s) * var(--m) * -1px); mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
   .par .lg img:hover { filter: none; }
 
@@ -281,7 +285,6 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <div class="rv"><p class="v">4<sup>%</sup></p><h3>EBITDA uplift</h3><p>For every 1% of revenue saved on labor. The saving flows straight to profit.</p></div>
       <div class="rv"><p class="v">12<sup>x</sup></p><h3>Asset value multiple</h3><p>Every $1 of recurring annual saving adds about $12 to the value of the property.</p></div>
     </div>
-    <p class="dis rv">US full-service hotels. Sources: CoStar (2025); CBRE Trends in the Hotel Industry 2025; US Realty Consultants, Mid-Year 2026 Hotel Investor Survey (8.0% cap rate).</p>
   </div>
 </section>
 
@@ -289,12 +292,12 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   <div class="w pin"><div class="stage">
     <div class="hdx hd rv"><div><p class="eb">Solutions</p><h2>Integrated robotics solution for resorts</h2></div>
       <p class="lead">We do not manufacture robots. We select, integrate and manage proven robots across multiple operating domains.</p></div>
-    <div class="scn rv"><figure class="sh"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></figure><div class="cp"><span class="k">01 / 06</span><h3>Guest mobility</h3><p>On-demand autonomous transport across the resort for guests and their luggage.</p><ul><li>Autonomous buggies</li><li>Autonomous shuttles</li><li>Luggage carts</li></ul></div></div>
-    <div class="scn rv"><figure class="sh"><img data-a="outdoor" alt="An autonomous mower on the resort grounds"></figure><div class="cp"><span class="k">02 / 06</span><h3>Grounds</h3><p>Landscape upkeep and outdoor cleaning performed by autonomous machines.</p><ul><li>Autonomous lawn mowers</li><li>Waste collection</li><li>Outdoor area cleaning</li><li>Beach cleaning</li></ul></div></div>
-    <div class="scn rv"><figure class="sh"><img data-a="marina" alt="Autonomous electric boats at the resort marina"></figure><div class="cp"><span class="k">03 / 06</span><h3>Marina operations</h3><p>Autonomous vessel handling and berth services.</p><ul><li>Autonomous boats and berths</li><li>Cleaning and inspection drones</li><li>Power, water, fuel and provisions supplied to the berth</li></ul></div></div>
-    <div class="scn rv"><figure class="sh"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></figure><div class="cp"><span class="k">04 / 06</span><h3>Logistics</h3><p>Goods flow from the receiving dock to the point of use without manual handling.</p><ul><li>Automated storage with picking robots</li><li>Autonomous forklifts</li><li>Autonomous mobile robots (AMRs)</li><li>Autonomous delivery bots</li></ul></div></div>
-    <div class="scn rv"><figure class="sh"><img data-a="indoor" alt="A cleaning robot in an open resort lobby"></figure><div class="cp"><span class="k">05 / 06</span><h3>Buildings</h3><p>Indoor housekeeping and maintenance automation.</p><ul><li>Public-area cleaning</li><li>Pool maintenance</li><li>Laundry</li><li>Room service delivery</li></ul></div></div>
-    <div class="scn rv"><figure class="sh"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></figure><div class="cp"><span class="k">06 / 06</span><h3>Aerial operations</h3><p>Drones for work at height and for safety monitoring.</p><ul><li>Facade cleaning</li><li>Solar panel cleaning</li><li>Shark monitoring</li><li>Lifeguard and surveillance drones</li></ul></div></div>
+    <div class="scn rv"><figure class="sh"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></figure><div class="cp"><h3>Guest mobility</h3><p>On-demand autonomous transport across the resort for guests and their luggage.</p><ul><li>Autonomous buggies</li><li>Autonomous shuttles</li><li>Luggage carts</li></ul></div></div>
+    <div class="scn rv"><figure class="sh"><img data-a="outdoor" alt="An autonomous mower on the resort grounds"></figure><div class="cp"><h3>Grounds</h3><p>Landscape upkeep and outdoor cleaning performed by autonomous machines.</p><ul><li>Autonomous lawn mowers</li><li>Waste collection</li><li>Outdoor area cleaning</li><li>Beach cleaning</li></ul></div></div>
+    <div class="scn rv"><figure class="sh"><img data-a="marina" alt="Autonomous electric boats at the resort marina"></figure><div class="cp"><h3>Marina operations</h3><p>Autonomous vessel handling and berth services.</p><ul><li>Autonomous boats and berths</li><li>Cleaning and inspection drones</li><li>Power, water, fuel and provisions supplied to the berth</li></ul></div></div>
+    <div class="scn rv"><figure class="sh"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></figure><div class="cp"><h3>Logistics</h3><p>Goods flow from the receiving dock to the point of use without manual handling.</p><ul><li>Automated storage with picking robots</li><li>Autonomous forklifts</li><li>Autonomous mobile robots (AMRs)</li><li>Autonomous delivery bots</li></ul></div></div>
+    <div class="scn rv"><figure class="sh"><img data-a="indoor" alt="A cleaning robot in an open resort lobby"></figure><div class="cp"><h3>Buildings</h3><p>Indoor housekeeping and maintenance automation.</p><ul><li>Public-area cleaning</li><li>Pool maintenance</li><li>Laundry</li><li>Room service delivery</li></ul></div></div>
+    <div class="scn rv"><figure class="sh"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></figure><div class="cp"><h3>Aerial operations</h3><p>Drones for work at height and for safety monitoring.</p><ul><li>Facade cleaning</li><li>Solar panel cleaning</li><li>Shark monitoring</li><li>Lifeguard and surveillance drones</li></ul></div></div>
   </div></div>
 </section>
 
