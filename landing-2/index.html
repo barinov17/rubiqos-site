@@ -71,8 +71,8 @@
   body.lp .num h2 em { font-style: normal; color: var(--accent); white-space: nowrap; }
   /* three cards in one line under the statement; each card is horizontal: figure left, heading and description right (founder 2026-12-13) */
   /* figure cards, set again from scratch (founder 2026-12-13): one hairline over the row with air on both sides; figure and percent sign one size, the sign lighter and in the accent; figure centred on its text */
-  .num .st { column-gap: clamp(32px, 3.4vw, 56px); margin-top: clamp(56px, 6vw, 88px); border-top: 1px solid var(--hair); padding-top: clamp(40px, 3.6vw, 52px); }
-  .num .st > div { border-top: 0; padding-top: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center; }
+  .num .st { column-gap: clamp(32px, 3.4vw, 56px); margin-top: clamp(56px, 6vw, 88px); }
+  .num .st > div { border-top: 1px solid var(--hair); padding-top: clamp(28px, 3vw, 40px); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center; }
   .num .v { grid-row: 1 / span 2; font-size: 56px; font-weight: 500; line-height: 1; letter-spacing: -0.045em; margin: 0; }
   .num .v sup { font-size: 1em; font-weight: 300; vertical-align: baseline; top: 0; margin-left: 0.04em; letter-spacing: -0.02em; }
   .num .st h3 { font-size: 17px; line-height: 1.25; margin: 0 0 4px; align-self: end; }
@@ -154,23 +154,17 @@
 
   /* 6. how we launch */
   /* Our approach: five principles between How it works and How we launch (founder 2026-12-13) */
-  .app .pr { list-style: none; margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--hair); }
-  .app .pr li { display: flex; flex-direction: column; padding: clamp(26px, 2.6vw, 38px) clamp(20px, 2.4vw, 36px) clamp(34px, 3.4vw, 52px); border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); }
-  .app .pr li:nth-child(3n+1) { border-left: 0; padding-left: 0; }
-  .app .pr li:nth-child(3n) { padding-right: 0; }
+  .app .pr { list-style: none; margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(44px, 5vw, 76px) clamp(28px, 4vw, 64px); }
+  .app .pr li { display: flex; flex-direction: column; }
   .app .pr span { font: 500 13px/1 var(--mono); letter-spacing: 0.06em; color: var(--accent); }
-  .app .pr h3 { font: 500 clamp(21px, 1.9vw, 27px)/1.15 var(--display); letter-spacing: -0.025em; margin: clamp(36px, 4vw, 64px) 0 14px; text-wrap: balance; }
+  .app .pr h3 { font: 500 clamp(21px, 1.9vw, 27px)/1.15 var(--display); letter-spacing: -0.025em; margin: clamp(18px, 1.8vw, 26px) 0 12px; text-wrap: balance; }
   .app .pr p { font: 400 clamp(15.5px, 1.15vw, 17px)/1.55 var(--body); color: var(--soft); margin: 0; text-wrap: pretty; }
   @media (max-width: 900px) {
     .app .pr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .app .pr li:nth-child(n) { border-left: 1px solid var(--hair); padding-left: clamp(20px, 2.4vw, 36px); padding-right: clamp(20px, 2.4vw, 36px); }
-    .app .pr li:nth-child(odd) { border-left: 0; padding-left: 0; }
-    .app .pr li:nth-child(even) { padding-right: 0; }
   }
   @media (max-width: 600px) {
     .app .pr { grid-template-columns: 1fr; }
-    .app .pr li:nth-child(n) { border-left: 0; padding-left: 0; padding-right: 0; }
-    .app .pr h3 { margin-top: 22px; }
+    .app .pr { gap: 40px; }
   }
   .lau { border-top: 1px solid var(--hair); }
   .lau .st { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(40px, 5vw, 72px); }
