@@ -58,10 +58,13 @@
 
   /* 2. the number */
   .num { background: #E9E2DF; }
-  .num .g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-  .num .big { font: 500 clamp(132px, 21vw, 304px)/0.78 var(--display); letter-spacing: -0.065em; font-variant-numeric: tabular-nums; color: var(--ink); margin: 0; justify-self: end; white-space: nowrap; }
-  .num .big sup { font-size: 0.3em; font-weight: 400; letter-spacing: -0.02em; vertical-align: top; position: relative; top: 0.08em; margin-left: 0.1em; color: var(--accent); }
-  .num .dis { font: 400 15.5px/1.55 var(--body); color: var(--soft); max-width: 50ch; margin: 28px 0 0; }
+  .num .st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 56px); margin-top: clamp(40px, 5vw, 72px); }
+  .num .st > div { border-top: 1px solid var(--hair); padding-top: 24px; }
+  .num .v { font: 500 clamp(72px, 9.4vw, 136px)/0.86 var(--display); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; color: var(--ink); margin: 0 0 28px; white-space: nowrap; }
+  .num .v sup { font-size: 0.34em; font-weight: 400; letter-spacing: -0.02em; vertical-align: top; position: relative; top: 0.1em; margin-left: 0.1em; color: var(--accent); }
+  .num .st h3 { font: 500 18px/1.3 var(--body); color: var(--ink); margin: 0 0 8px; }
+  .num .st p:not(.v) { font: 400 15.5px/1.55 var(--body); color: var(--soft); margin: 0; max-width: 34ch; }
+  .num .dis { font: 400 13px/1.55 var(--body); color: var(--soft); max-width: 90ch; margin: clamp(32px, 4vw, 56px) 0 0; }
 
   /* 3. six scenes, edge to edge, no frames */
   .sol { padding-bottom: 0 !important; }
@@ -155,10 +158,9 @@
   @media (max-width: 900px) {
     body.lp .w { padding: 0 20px; }
     .hero h1 br { display: none; }
-    body.lp .hd, .num .g { grid-template-columns: 1fr; align-items: start; }
+    body.lp .hd { grid-template-columns: 1fr; align-items: start; }
+    .num .st { grid-template-columns: 1fr; gap: 32px; }
     body.lp .hd { gap: 20px; }
-    .num .g { gap: 40px; }
-    .num .big { justify-self: start; margin-left: -0.05em; }
     .sol .grid { grid-template-columns: 1fr; }
     .sc.a, .sc.b, .sc.c { grid-column: auto; height: 100vw; max-height: 560px; }
     .how svg { display: none; }
@@ -265,13 +267,17 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
 
 <main>
 <section class="num" id="opportunity">
-  <div class="w g">
+  <div class="w">
     <div class="rv">
       <p class="eb">Opportunity</p>
       <h2>Reduce operational cost</h2>
-      <p class="dis">Up to 14% of operating costs. For a resort with $150M in annual operating costs, that is up to $21M a year when RubiqOS is designed in from the concept stage.</p>
     </div>
-    <p class="big rv" aria-hidden="true"><span data-count="14">14</span><sup>%</sup></p>
+    <div class="st">
+      <div class="rv"><p class="v">35<sup>%</sup></p><h3>Labor share of revenue</h3><p>Labor is the largest operating cost line of a hotel or resort.</p></div>
+      <div class="rv"><p class="v">4<sup>%</sup></p><h3>EBITDA uplift</h3><p>For every 1% of revenue saved on labor. The saving flows straight to profit.</p></div>
+      <div class="rv"><p class="v">12<sup>x</sup></p><h3>Asset value multiple</h3><p>Every $1 of recurring annual saving adds about $12 to the value of the property.</p></div>
+    </div>
+    <p class="dis rv">US full-service hotels. Sources: CoStar (2025); CBRE Trends in the Hotel Industry 2025; US Realty Consultants, Mid-Year 2026 Hotel Investor Survey (8.0% cap rate).</p>
   </div>
 </section>
 
