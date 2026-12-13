@@ -133,8 +133,8 @@
   .par .lg > div { display: flex; gap: 48px; align-items: center; justify-content: space-between; }   /* two rows, 4 + 3 */
   .par .lg > div + div { justify-content: space-evenly; }   /* the three sit under the gaps of the first row, not pressed to the edges (founder 2026-12-13) */
   .par .lg span { --m: 1; display: block; overflow: hidden; background: #E9E2DF; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
-  .par .lg img { display: block; max-width: none; height: auto; width: calc(var(--nw) * var(--s) * var(--m) * 1px); margin: calc(var(--y) * var(--s) * var(--m) * -1px) 0 0 calc(var(--x) * var(--s) * var(--m) * -1px); mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
-  .par .lg img:hover { filter: none; }
+  .par .lg img { display: block; max-width: none; height: auto; width: calc(var(--nw) * var(--s) * var(--m) * 1px); margin: calc(var(--y) * var(--s) * var(--m) * -1px) 0 0 calc(var(--x) * var(--s) * var(--m) * -1px); mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: opacity 0.3s ease; }
+  .par .lg img:hover { opacity: 0.5; }   /* every logo stays grey and lightens the same way; no colour on hover (founder 2026-12-13) */
 
   /* 6. how we launch */
   .lau { border-top: 1px solid var(--hair); }
@@ -421,7 +421,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   <div class="w">
     <div class="rv">
       <p class="eb">Proof</p>
-      <h2>Track record</h2>
+      <h2>Case studies</h2>
     </div>
     <div class="st">
       <div class="rv"><span>Retail</span><h3>Retail chain</h3><p>Fleet architecture for back-of-house delivery in live urban conditions.</p>
