@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap');
 /* Shared styles of the platform pages (the market matrix and the live demo keep their own styles and only take the nav).
    Design = the company site rubiqos.com (founder 2026-12-04: «чтобы выглядело как одно»). Values read from its CSS, .theme-light:
    background #ffffff (founder 2026-12-04: the page field is white, the same as the menus; the site's #ede7e5 is not used), card #fff, primary / heading #151414, surface #e2d9d6, plate #f2edeb, muted text = primary at 60 %,
@@ -10,6 +11,19 @@
   --bg: #ffffff; --card: #ffffff; --navh: 48px; --display: "Inter", system-ui, "Segoe UI", sans-serif; --body: "Inter", system-ui, "Segoe UI", sans-serif;
   --ok: #15803d; --warn: #a16207; --bad: #c2410c; --r: 4px; --rp: 8px;
 }
+/* --- Market look (founder 2026-12-13: Robotic Fleet, Robotic Market Overview and Sales read like the Resort Market Overview).
+   Values = the :root of the market matrix (destination-matrix-src/site/index.html): field #f3f5f8, panel #fff, text #0a1220, muted #5b6676,
+   line #d4dbe3 / #a3adbb, band #e4e9f0, rail #eceff4, accent #2457e6, IBM Plex Sans. A page takes the look with body class "robots" or "cool". */
+body.robots, body.cool {
+  --navy: #0a1220; --ink: #0a1220; --text: #0a1220; --muted: #5b6676; --line: #d4dbe3; --line-strong: #a3adbb;
+  --bg: #f3f5f8; --card: #ffffff; --panel: #e4e9f0; --sand: var(--panel); --plate: #eceff4; --accent-soft: #d6e0fa; --accent-ink: #1a3fb0;
+  --ok: #2e9e6b; --warn: #a8551a; --bad: #b04b63; --r: 6px; --rp: 6px;
+  --display: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif; --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--ink); font-family: var(--body);
+}
+/* a domain on these pages = plain heading + a small colour key, not a coloured pill */
+body.robots .dchip.lg { background: none; color: var(--navy); padding: 0; border-radius: 0; font: 600 18px/1.2 var(--display); letter-spacing: .01em; gap: 8px; }
+body.robots .dchip.lg::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--c); flex: none; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { font-family: var(--body); color: var(--ink); background: var(--bg); line-height: 1.5; }
