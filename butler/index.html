@@ -7,7 +7,7 @@
 <title>RubiqOS · AI Butler</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=20261204k">
+<link rel="stylesheet" href="/site.css?v=20261213a">
 <!-- AI Butler tab (founder 2026-12-04): the guest app of the live demo on the left, the 2D map of the Fleet Manager with one geotag per
      guest-facing operator on the right, the operators' cards with their menus below.
      Built by build_site.py butler_page(): positions = BUTLER_PINS there (one table for this map and for the map in the app),
@@ -15,7 +15,7 @@
      (places, items and prices this tab adds); the app on the left is a Butler copy of the demo app with the same additions.
      ASSUMPTIONS, simulated, not operator data: every price, free count and system name (Claude 2026-12-04, not reviewed by a specialist). -->
 <style>
-:root{--acc:var(--ink);--accbg:var(--plate)}   /* text, muted, line, bg, card = site.css (one palette) */
+:root{--acc:var(--accent,#2457E6);--accbg:var(--plate)}   /* text, muted, line, bg, card = site.css (one palette) */
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--body);font-weight:400;color:var(--text);background:var(--bg);font-size:14px}
 .bw{display:grid;grid-template-columns:392px minmax(0,1fr);gap:28px;padding:22px 28px 60px;max-width:1720px;margin:0 auto;align-items:start}

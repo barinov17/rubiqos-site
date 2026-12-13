@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>RubiqOS · Sales</title>
-<link rel="stylesheet" href="/site.css?v=20261204k">
+<link rel="stylesheet" href="/site.css?v=20261213a">
 <style>
   /* Sales pipeline: internal board. The deals live in this browser only (localStorage), nothing is in the repository.
      Layout: head with deadline and actions, funnel score strip, "Do now" list, six-column board that scrolls sideways. */
@@ -21,8 +21,7 @@
   body.site button.btn { padding: 8px 14px; }
   body.site button.btn.danger { color: var(--bad); }
   body.site button[disabled] { opacity: .4; cursor: default; }
-  body.site :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-  body.site input[type=date], body.site .f input, body.site .f select, body.site .f textarea { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 7px 10px; font-size: 13.5px; }
+    body.site input[type=date], body.site .f input, body.site .f select, body.site .f textarea { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 7px 10px; font-size: 13.5px; }
   body.site .note { margin-bottom: 16px; }
   body.site h2.cap { font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
 
@@ -32,13 +31,13 @@
   body.site .step .n { font: 600 26px/1 var(--body); letter-spacing: -0.02em; color: var(--navy); font-variant-numeric: tabular-nums; }
   body.site .step .n small { font: 500 12px var(--body); color: var(--muted); letter-spacing: 0; }
   body.site .bar { height: 3px; background: var(--panel); border-radius: 2px; overflow: hidden; }
-  body.site .bar i { display: block; height: 100%; background: var(--navy); }
+  body.site .bar i { display: block; height: 100%; background: var(--accent); }
   body.site .step.done .bar i { background: var(--ok); }
 
   body.site .today { border: 1px solid var(--line); border-radius: var(--rp); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
   body.site .today ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
   body.site .today li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
-  body.site .today li button { background: none; border: 0; padding: 0; font-weight: 600; color: var(--navy); text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  body.site .today li button { background: none; border: 0; padding: 0; font-weight: 600; color: var(--accent); text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   body.site .today .empty { color: var(--muted); }
 
   body.site .chip { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; background: var(--plate); color: var(--text); white-space: nowrap; }
@@ -51,9 +50,11 @@
   body.site .bhead label { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; }
   body.site .board { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; align-items: flex-start; }
   body.site .col { flex: 1 0 228px; min-width: 228px; background: var(--plate); border-radius: var(--rp); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 150px; }
-  body.site .col.over { outline: 2px dashed var(--navy); outline-offset: -2px; }
+  body.site .col.over { outline: 2px dashed var(--accent); outline-offset: -2px; }
   body.site .col-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 2px; }
   body.site .col-h b { font-size: 13px; font-weight: 600; color: var(--navy); }
+  body.site .col { border-top: 3px solid var(--accent); }
+  body.site .col:nth-last-child(2) { border-top-color: var(--warn); } body.site .col:last-child { border-top-color: var(--ok); }
   body.site .col-h span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   body.site .col .hint { font-size: 12px; color: var(--muted); padding: 4px 2px; }
   body.site .deal { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 10px; display: flex; flex-direction: column; gap: 5px; cursor: grab; font-size: 13px; }
@@ -66,7 +67,7 @@
   body.site .deal .amt { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
   body.site .mv { display: flex; gap: 4px; }
   body.site .mv button { background: #fff; border: 1px solid var(--line); border-radius: var(--r); width: 28px; height: 24px; line-height: 1; color: var(--navy); }
-  body.site .mv button:hover:not([disabled]) { background: var(--plate); }
+  body.site .mv button:hover:not([disabled]) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
   body.site dialog { border: 1px solid var(--line); border-radius: var(--rp); background: #fff; color: var(--ink); padding: 0; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); box-shadow: 0 10px 30px rgba(21, 20, 20, 0.14); }
   body.site dialog::backdrop { background: rgba(21, 20, 20, 0.45); }
