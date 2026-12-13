@@ -69,7 +69,7 @@
 
   /* 3. solutions: heading and copy pinned on the left, pictures slide through a frame on the right */
   /* six domains as separate rows; the picture alternates right / left */
-  .sol .scn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); align-items: center; margin-top: clamp(64px, 8vw, 120px); }
+  .sol .scn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(64px, 8vw, 120px); }
   .sol .scn:nth-child(even) .sh { order: 2; }
   .sol .cp .k { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--accent); }
   .sol .cp h3 { font: 500 clamp(30px, 3.2vw, 46px)/1.05 var(--display); letter-spacing: -0.03em; margin: 16px 0 14px; }
@@ -288,7 +288,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
 <section class="sol" id="solutions">
   <div class="w pin"><div class="stage">
     <div class="hdx hd rv"><div><p class="eb">Solutions</p><h2>Integrated robotics solution for resorts</h2></div>
-      <p class="lead">We do not manufacture robots. We select, integrate and manage proven robots across six operating domains on one platform.</p></div>
+      <p class="lead">We do not manufacture robots. We select, integrate and manage proven robots across multiple operating domains.</p></div>
     <div class="scn rv"><figure class="sh"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></figure><div class="cp"><span class="k">01 / 06</span><h3>Guest mobility</h3><p>On-demand autonomous transport across the resort for guests and their luggage.</p><ul><li>Autonomous buggies</li><li>Autonomous shuttles</li><li>Luggage carts</li></ul></div></div>
     <div class="scn rv"><figure class="sh"><img data-a="outdoor" alt="An autonomous mower on the resort grounds"></figure><div class="cp"><span class="k">02 / 06</span><h3>Grounds</h3><p>Landscape upkeep and outdoor cleaning performed by autonomous machines.</p><ul><li>Autonomous lawn mowers</li><li>Waste collection</li><li>Outdoor area cleaning</li><li>Beach cleaning</li></ul></div></div>
     <div class="scn rv"><figure class="sh"><img data-a="marina" alt="Autonomous electric boats at the resort marina"></figure><div class="cp"><span class="k">03 / 06</span><h3>Marina operations</h3><p>Autonomous vessel handling and berth services.</p><ul><li>Autonomous boats and berths</li><li>Cleaning and inspection drones</li><li>Power, water, fuel and provisions supplied to the berth</li></ul></div></div>
