@@ -309,7 +309,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   <div class="tx"><div class="w">
     <h1>Robotics solutions <br>for hospitality operations</h1>
     <p>Every operator's tasks, one orchestration layer, one robot fleet across the whole property.</p>
-    <a class="cta" href="#contact">Request an assessment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="cta" href="#contact">Request a cost-benefit analysis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div></div>
   <!-- the landing's own header (founder 2026-12-13): the landing is designed as a separate site, the site nav above it is a working shell. Logo top left over the picture; the button sits under the headline (founder 2026-12-13) -->
   <div class="bar"><div class="w">
@@ -434,18 +434,18 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   </div>
 </section>
 
-<section class="end" id="contact" aria-label="Request an assessment">
+<section class="end" id="contact" aria-label="Request a cost-benefit analysis">
   <img data-a="coast" loading="lazy" alt="">
   <div class="w rv">
     <p class="eb">First step</p>
-    <h2>Start with an automation assessment</h2>
-    <p class="lead">We review your operating plan, identify the back-of-house operations to automate and return a cost-benefit analysis: fleet size, investment and payback period.</p>
-    <button type="button" class="open" id="leadOpen" aria-haspopup="dialog">Request an assessment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <h2>Optimise your operating plan</h2>
+    <p class="lead">Share your operating plan. We identify the back-of-house operations to automate and return a cost-benefit analysis: fleet size, investment, annual saving and payback period.</p>
+    <button type="button" class="open" id="leadOpen" aria-haspopup="dialog">Request a cost-benefit analysis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
   <!-- the lead form opens from the button (founder 2026-12-13): the block itself shows the button only -->
   <dialog id="leadDlg" aria-labelledby="leadTtl">
     <button type="button" class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <h3 id="leadTtl">Request an assessment</h3>
+    <h3 id="leadTtl">Request a cost-benefit analysis</h3>
     <form id="lead" action="https://formsubmit.co/hello@rubiqos.com" method="POST" novalidate>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="email" name="email" required placeholder="name@company.com" autocomplete="email" aria-label="Your email">
@@ -582,7 +582,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
 
   // contact form: FormSubmit AJAX to hello@rubiqos.com; the mail app opens only if the request fails
   var f = document.getElementById('lead'), st = f.querySelector('.ms'), btn = f.querySelector('button'), em = f.querySelector('[name=email]'), role = f.querySelector('[name=role]');
-  // the form lives in a dialog: the button of the last block and every «Request an assessment» link open it
+  // the form lives in a dialog: the button of the last block and every «Request a cost-benefit analysis» link open it
   var dlg = document.getElementById('leadDlg');
   function openLead(e) { if (e) e.preventDefault(); if (dlg.open) return; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); em.focus(); }
   document.getElementById('leadOpen').addEventListener('click', openLead);
