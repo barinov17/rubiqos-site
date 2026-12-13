@@ -131,13 +131,12 @@
   .rec dd.hi { color: var(--accent); }
 
   /* 5. partners: one row per group */
-  body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }   /* tinted band between the dark How it works and the light How we launch */
-  .par .lg { display: flex; flex-direction: column; gap: 64px; margin-top: clamp(28px, 3vw, 44px); }
+  body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }   /* tinted band between the light Solutions and the dark How it works */
+  .par .lg { display: flex; flex-direction: column; gap: 0; margin-top: clamp(28px, 3vw, 44px); }
   /* each file has different padding around its mark: crop to the mark (--x --y --w --h in file px) and scale it (--s) so all four marks cover the same area */
   /* the span carries the section colour: the multiply blend then works while the reveal animation isolates the group (no white box) */
-  .par .lg > div { display: flex; gap: 48px; align-items: center; justify-content: space-between; }   /* two rows, 4 + 3 */
-  .par .lg > div + div { justify-content: space-evenly; }   /* the three sit under the gaps of the first row, not pressed to the edges (founder 2026-12-13) */
-  .par .lg span { --m: 1; display: block; overflow: hidden; background: #E9E2DF; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
+  .par .lg > div { display: flex; gap: 48px; align-items: center; justify-content: space-between; }   /* one row of five */
+  .par .lg span { --m: 0.74; display: block; overflow: hidden; background: #E9E2DF; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
   .par .lg img { display: block; max-width: none; height: auto; width: calc(var(--nw) * var(--s) * var(--m) * 1px); margin: calc(var(--y) * var(--s) * var(--m) * -1px) 0 0 calc(var(--x) * var(--s) * var(--m) * -1px); mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: opacity 0.3s ease; }
   .par .lg img:hover { opacity: 0.5; }   /* every logo stays grey and lightens the same way; no colour on hover (founder 2026-12-13) */
 
@@ -237,7 +236,7 @@
     .lau .s > * { margin-right: 0; }
     .par .lg { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 28px; }
     .par .lg > div { display: contents; }
-    .par .lg span { --m: 0.66; }
+    .par .lg span { --m: 0.6; }
         .end form > * { flex-basis: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -352,6 +351,21 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     </div>
   </div></div>
 </section>
+<!-- partners sit under Solutions: five logos in one row (founder 2026-12-13) -->
+<section class="par" id="partners">
+  <div class="w rv">
+    <h2>Partners</h2>
+    <div class="lg">
+      <div>
+        <span style="--nw:350;--x:1;--y:59;--w:347;--h:57;--s:0.528"><img data-a="robotcom" loading="lazy" alt="Robot.com"></span>
+        <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
+        <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
+        <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
+        <span style="--nw:102;--x:0;--y:0;--w:102;--h:20;--s:1.5"><img data-a="veeroute" loading="lazy" alt="Veeroute"></span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="how" id="how">
   <div class="w">
@@ -364,26 +378,6 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <div class="rv"><span>01 / INTEGRATION</span><h3>Single control tower</h3><p>RubiqOS integrates every operator system (PMS, ERP, POS, MMS, BMS) and every robot fleet across the resort into one platform through open APIs. The result is a single control tower to monitor and manage the whole fleet, across all operators and vendors.</p></div>
       <div class="rv"><span>02 / ORCHESTRATION</span><h3>Shared fleet</h3><p>RubiqOS analyses incoming tasks from all operators and optimises their execution: priority, sequence, time window, routing and fleet allocation. One robot serves several operators, which raises utilisation and reduces the fleet size.</p></div>
       <div class="rv"><span>03 / EXECUTION</span><h3>Interchangeable, field-proven robots</h3><p>Each task is dispatched to a specific robot, tracked to completion and logged. Exceptions are escalated to staff. We deploy only solutions proven in operation. Any robot can be replaced or upgraded with no vendor lock-in.</p></div>
-    </div>
-  </div>
-</section>
-<!-- partners sit right after How it works: the fleet in the diagram, then who makes it (founder 2026-12-13) -->
-<section class="par" id="partners">
-  <div class="w rv">
-    <h2>Partners</h2>
-    <div class="lg">
-      <div>
-        <span style="--nw:350;--x:1;--y:59;--w:347;--h:57;--s:0.528"><img data-a="robotcom" loading="lazy" alt="Robot.com"></span>
-        <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
-        <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
-        <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
-      </div>
-      <!-- second row (founder 2026-12-13): two robot makers from the catalogue and Veeroute (route optimisation; replaced Toyota) -->
-      <div>
-        <span style="--nw:98;--x:0;--y:0;--w:98;--h:26;--s:1.47"><img data-a="pudu" loading="lazy" alt="Pudu Robotics"></span>
-        <span style="--nw:1920;--x:37;--y:53;--w:1845;--h:433;--s:0.083"><img data-a="keenon" loading="lazy" alt="Keenon Robotics"></span>
-        <span style="--nw:102;--x:0;--y:0;--w:102;--h:20;--s:1.5"><img data-a="veeroute" loading="lazy" alt="Veeroute"></span>
-      </div>
     </div>
   </div>
 </section>
@@ -483,7 +477,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     coast: A + 'resort-coast-dusk.CKixjy1w_Z1GCUij.webp',
     robotcom: A + 'robot-com.Ccp2TYOn_fgw1R.webp', inorbit: A + 'inorbit.i2daRSyY_Zdm6UC.webp',
     xlab: A + 'xlab.CBmt39vb_Z1n3iYE.webp', rayon: A + 'rayon.C7Mo2SwD_ZaRA51.webp',
-    pudu: '/landing/partner-pudu.svg', keenon: '/landing/partner-keenon.png', veeroute: '/landing/partner-veeroute.svg'   // makers' own logo files, local copies in landing/
+    veeroute: '/landing/partner-veeroute.svg'   // makers' own logo files, local copies in landing/
   };
   document.querySelectorAll('[data-a]').forEach(function (e) { if (e.dataset.poster) e.poster = ASSET[e.dataset.poster]; e.src = ASSET[e.dataset.a]; });
 
