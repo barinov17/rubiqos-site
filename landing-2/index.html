@@ -126,9 +126,10 @@
 
   /* 5. partners: one row per group */
   body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }
-  .par .lg { display: grid; grid-template-columns: repeat(4, auto); gap: 40px 48px; align-items: center; justify-content: space-between; margin-top: clamp(28px, 3vw, 44px); }
+  .par .lg { display: flex; flex-direction: column; gap: 64px; margin-top: clamp(28px, 3vw, 44px); }
   /* each file has different padding around its mark: crop to the mark (--x --y --w --h in file px) and scale it (--s) so all four marks cover the same area */
   /* the span carries the section colour: the multiply blend then works while the reveal animation isolates the group (no white box) */
+  .par .lg > div { display: flex; gap: 48px; align-items: center; justify-content: space-between; }   /* two rows, 4 + 3, both run edge to edge */
   .par .lg span { --m: 1; display: block; overflow: hidden; background: #E9E2DF; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
   .par .lg img { display: block; max-width: none; height: auto; width: calc(var(--nw) * var(--s) * var(--m) * 1px); margin: calc(var(--y) * var(--s) * var(--m) * -1px) 0 0 calc(var(--x) * var(--s) * var(--m) * -1px); mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: filter 0.3s; }
   .par .lg img:hover { filter: none; }
@@ -226,7 +227,8 @@
   @media (max-width: 560px) {
     .how .ben, .lau .st { grid-template-columns: 1fr; }
     .lau .s > * { margin-right: 0; }
-    .par .lg { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 14px 28px; }
+    .par .lg { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 28px; }
+    .par .lg > div { display: contents; }
     .par .lg span { --m: 0.66; }
         .end form > * { flex-basis: 100%; }
   }
@@ -346,15 +348,18 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   <div class="w rv">
     <h2>Partners</h2>
     <div class="lg">
-      <span style="--nw:350;--x:1;--y:59;--w:347;--h:57;--s:0.528"><img data-a="robotcom" loading="lazy" alt="Robot.com"></span>
-      <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
-      <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
-      <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
-      <!-- four robot makers from the catalogue (founder 2026-12-13): most models listed and an open or partner API -->
-      <span style="--nw:98;--x:0;--y:0;--w:98;--h:26;--s:1.47"><img data-a="pudu" loading="lazy" alt="Pudu Robotics"></span>
-      <span style="--nw:1920;--x:37;--y:53;--w:1845;--h:433;--s:0.083"><img data-a="keenon" loading="lazy" alt="Keenon Robotics"></span>
-      <span style="--nw:195;--x:0;--y:0;--w:195;--h:56;--s:0.71"><img data-a="gausium" loading="lazy" alt="Gausium"></span>
-      <span style="--nw:255;--x:0;--y:0;--w:255;--h:50;--s:0.657"><img data-a="husqvarna" loading="lazy" alt="Husqvarna"></span>
+      <div>
+        <span style="--nw:350;--x:1;--y:59;--w:347;--h:57;--s:0.528"><img data-a="robotcom" loading="lazy" alt="Robot.com"></span>
+        <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
+        <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
+        <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
+      </div>
+      <!-- second row (founder 2026-12-13): two robot makers from the catalogue and Toyota -->
+      <div>
+        <span style="--nw:98;--x:0;--y:0;--w:98;--h:26;--s:1.47"><img data-a="pudu" loading="lazy" alt="Pudu Robotics"></span>
+        <span style="--nw:1920;--x:37;--y:53;--w:1845;--h:433;--s:0.083"><img data-a="keenon" loading="lazy" alt="Keenon Robotics"></span>
+        <span style="--nw:950;--x:0;--y:0;--w:950;--h:157;--s:0.18"><img data-a="toyota" loading="lazy" alt="Toyota"></span>
+      </div>
     </div>
   </div>
 </section>
@@ -368,7 +373,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     <div class="flow rv" id="flow" role="img" aria-label="Diagram: the hotel, warehouse, marina, restaurant and other operators send tasks to RubiqOS. RubiqOS, a platform of nine modules (schedule, allocate, navigation, execute, fleet state, traffic, work log, performance, site use), assigns them to shuttles, mobile robots, boats, drones and cleaning robots."></div>
     <div class="ben">
       <div class="rv"><span>01 / INTEGRATION</span><h3>Connects your systems</h3><p>RubiqOS integrates every operator system (PMS, ERP, POS, MMS, BMS) and every robot fleet across the resort into one platform through open APIs.</p><div class="res"><b>Single control tower</b><p>One platform to monitor and manage the whole fleet, across all operators and vendors.</p></div></div>
-      <div class="rv"><span>02 / ORCHESTRATION</span><h3>Shares the fleet</h3><p>RubiqOS analyses incoming tasks from all operators and optimises their execution: priority, sequence, time window, routing and fleet allocation.</p><div class="res"><b>Shared fleet</b><p>One robot serves several operators, which raises utilisation and reduces the fleet size.</p></div></div>
+      <div class="rv"><span>02 / ORCHESTRATION</span><h3>One shared fleet</h3><p>RubiqOS analyses incoming tasks from all operators and optimises their execution: priority, sequence, time window, routing and fleet allocation.</p><div class="res"><b>Shared fleet</b><p>One robot serves several operators, which raises utilisation and reduces the fleet size.</p></div></div>
       <div class="rv"><span>03 / EXECUTION</span><h3>Gets the job done</h3><p>Each task is dispatched to a specific robot, tracked to completion and logged. Exceptions are escalated to staff.</p><div class="res"><b>Interchangeable, field-proven robots</b><p>We deploy only solutions proven in operation. Any robot can be replaced or upgraded with no vendor lock-in.</p></div></div>
     </div>
   </div>
@@ -468,7 +473,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     coast: A + 'resort-coast-dusk.CKixjy1w_Z1GCUij.webp',
     robotcom: A + 'robot-com.Ccp2TYOn_fgw1R.webp', inorbit: A + 'inorbit.i2daRSyY_Zdm6UC.webp',
     xlab: A + 'xlab.CBmt39vb_Z1n3iYE.webp', rayon: A + 'rayon.C7Mo2SwD_ZaRA51.webp',
-    pudu: '/landing/partner-pudu.svg', keenon: '/landing/partner-keenon.png', gausium: '/landing/partner-gausium.svg', husqvarna: '/landing/partner-husqvarna.svg'   // makers' own logo files, local copies in landing/
+    pudu: '/landing/partner-pudu.svg', keenon: '/landing/partner-keenon.png', toyota: '/landing/partner-toyota.svg'   // makers' own logo files, local copies in landing/
   };
   document.querySelectorAll('[data-a]').forEach(function (e) { if (e.dataset.poster) e.poster = ASSET[e.dataset.poster]; e.src = ASSET[e.dataset.a]; });
 
