@@ -27,8 +27,9 @@
   body.lp .eb::before { content: ""; width: 6px; height: 6px; background: var(--accent); flex: none; }
   body.lp h2 { font: 500 clamp(32px, 3.9vw, 60px)/1.04 var(--display); letter-spacing: -0.035em; margin: 0; max-width: 17ch; text-wrap: balance; }
   body.lp .lead { font: 400 clamp(17px, 1.35vw, 20px)/1.5 var(--body); letter-spacing: -0.01em; color: var(--soft); max-width: 50ch; margin: 24px 0 0; text-wrap: pretty; }
-  body.lp .hd { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-  body.lp .hd .lead { margin: 0 0 4px; }
+  body.lp .hd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  /* lead starts on the first line of the heading: eyebrow 12px + 24px gap, plus the cap offset */
+  body.lp .hd .lead { margin: 44px 0 0; }
   body.lp :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .js body.lp .rv { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .js body.lp .rv.in { opacity: 1; transform: none; }
@@ -70,17 +71,15 @@
   .sol { --n: 6; --step: 480px; --top: calc(var(--navh, 48px) + 40px); --frame: max(600px, calc(100svh - var(--top) - 40px)); --gap: 6px; --peek: 18px; }
   .sol .pin { height: calc(var(--frame) + (var(--n) - 1) * var(--step)); }
   /* one sticky stage holds the heading and the scenes, so they pin and release together */
-  .sol .stage { position: sticky; top: var(--top); height: var(--frame); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); row-gap: 32px; }
+  .sol .stage { position: sticky; top: var(--top); height: var(--frame); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); row-gap: 32px; }
   .sol .scn { display: contents; }
-  .sol .hdx { grid-area: 1 / 1 / 2 / 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 64px; }
-  .sol .hdx h2 { margin-bottom: 0; }
-  .sol .hdx .lead { margin: 0 0 6px; max-width: 46ch; font-size: 16px; }
+  .sol .hdx { grid-area: 1 / 1 / 2 / 3; }
   .sol .cp { grid-area: 2 / 1; align-self: center; }
   .sol .scn + .scn .cp { opacity: 0; }
   .sol .cp .k { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--accent); }
   .sol .cp h3 { font: 500 clamp(30px, 3.2vw, 46px)/1.05 var(--display); letter-spacing: -0.03em; margin: 16px 0 14px; }
-  .sol .cp p { font: 400 18px/1.5 var(--body); color: var(--soft); margin: 0; max-width: 42ch; text-wrap: pretty; }
-  .sol .cp ul { list-style: none; margin: 28px 0 0; padding: 0; max-width: 460px; }
+  .sol .cp p { font: 400 18px/1.5 var(--body); color: var(--soft); margin: 0; max-width: 46ch; text-wrap: pretty; }
+  .sol .cp ul { list-style: none; margin: 28px 0 0; padding: 0; max-width: 520px; }
   .sol .cp li { font: 400 16px/1.4 var(--body); padding: 12px 0; border-top: 1px solid var(--hair); }
   .sol .cp li:last-child { border-bottom: 1px solid var(--hair); }
   .sol .sh { grid-area: 2 / 2; align-self: center; aspect-ratio: 3 / 2; max-height: calc(100% - 2 * (var(--gap) + var(--peek))); margin: 0; border-radius: 6px; overflow: hidden; background: var(--dark); will-change: transform; }
@@ -169,13 +168,12 @@
   @media (max-width: 900px) {
     body.lp .w { padding: 0 20px; }
     .hero h1 br { display: none; }
-    body.lp .hd { grid-template-columns: 1fr; align-items: start; }
+    body.lp .hd { grid-template-columns: 1fr; }
+    body.lp .hd .lead { margin: 0; }
     .fig .st { grid-template-columns: 1fr; gap: 32px; }
     body.lp .hd { gap: 20px; }
     .sol .pin { height: auto; }
     .sol .stage { position: static; display: block; height: auto; }
-    .sol .hdx { display: block; }
-    .sol .hdx .lead { margin-top: 18px; }
     .sol .scn { display: flex; flex-direction: column; gap: 18px; margin-top: 44px; }
     .sol .cp { height: auto; opacity: 1 !important; transform: none !important; }
     .sol .sh { height: auto; max-height: none; aspect-ratio: 3 / 2; visibility: visible !important; transform: none !important; clip-path: none !important; }
@@ -298,7 +296,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
 
 <section class="sol" id="solutions">
   <div class="w pin"><div class="stage">
-    <div class="hdx rv"><div><p class="eb">Solutions</p><h2>Integrated robotics solution for resorts</h2></div>
+    <div class="hdx hd rv"><div><p class="eb">Solutions</p><h2>Integrated robotics solution for resorts</h2></div>
       <p class="lead">We do not manufacture robots. We select, integrate and manage proven robots across six operating domains on one platform.</p></div>
     <div class="scn"><figure class="sh"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></figure><div class="cp"><span class="k">01 / 06</span><h3>Guest mobility</h3><p>On-demand autonomous transport across the resort for guests and their luggage.</p><ul><li>Autonomous buggies</li><li>Autonomous shuttles</li><li>Luggage carts</li></ul></div></div>
     <div class="scn"><figure class="sh"><img data-a="outdoor" alt="An autonomous mower on the resort grounds"></figure><div class="cp"><span class="k">02 / 06</span><h3>Grounds</h3><p>Landscape upkeep and outdoor cleaning performed by autonomous machines.</p><ul><li>Autonomous lawn mowers</li><li>Waste collection</li><li>Outdoor area cleaning</li><li>Beach cleaning</li></ul></div></div>
