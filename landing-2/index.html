@@ -92,7 +92,8 @@
   .how { background: var(--dark); color: #fff; }
   body.lp .how .eb, body.lp .how .lead { color: rgba(255, 255, 255, 0.66); }
   .how .flow { margin-top: clamp(48px, 6vw, 88px); }
-  .how .flow rect.c.on { fill: #DE8762; }
+  .how .flow rect.c { transition: fill 0.9s ease; }   /* cells glow up and fade out: hard switching read as flicker (founder 2026-12-13) */
+  .how .flow rect.c.on { fill: #DE8762; transition-duration: 0.35s; }
   .how .flow .ic { fill: none; stroke: rgba(255, 255, 255, 0.62); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .how svg { width: 100%; height: auto; display: block; overflow: visible; }
   .how svg text { font-family: var(--body); }
@@ -105,7 +106,7 @@
   .how .ben .res::before { content: ""; display: block; border-top: 1px solid rgba(255, 255, 255, 0.22); margin: 24px 0 18px; }
   .how .ben .res b { display: flex; align-items: baseline; gap: 10px; font: 500 16px/1.3 var(--display); letter-spacing: -0.01em; color: #fff; margin-bottom: 8px; }
   .how .ben .res b::before { content: ""; width: 6px; height: 6px; background: var(--lite); flex: none; transform: translateY(-2px); }
-  .how .ben span { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--lite); }
+  .how .ben span { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--lite); }
   .how .ben h3 { font: 500 20px/1.25 var(--display); letter-spacing: -0.02em; margin: 16px 0 10px; text-wrap: balance; }
   .how .ben p { font: 400 15.5px/1.55 var(--body); color: rgba(255, 255, 255, 0.66); margin: 0; text-wrap: pretty; }
 
@@ -162,12 +163,14 @@
   .end select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 20px center; background-size: 11px; cursor: pointer; }
   .end input::placeholder { color: rgba(255, 255, 255, 0.7); }
   .end select option { color: #151414; }
-  .end button { height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; font: 500 15.5px var(--body); cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .end button { height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; font: 500 16px var(--body); cursor: pointer; transition: background 0.2s, color 0.2s; }
   .end button:hover { background: #9A4830; color: #fff; }
   .end button[disabled] { opacity: 0.6; cursor: default; }
   .end .hp { position: absolute; left: -9999px; }
-  .end .open { margin-top: 40px; height: 64px; padding: 0 34px; font-size: 18px; display: inline-flex; align-items: center; gap: 12px; }
-  .end .open svg { width: 20px; height: 20px; }
+  /* same size as the hero button: one primary button on the page (founder 2026-12-13) */
+  .end .open { margin-top: 36px; font-size: 16px; display: inline-flex; align-items: center; gap: 10px; }
+  .end .open svg { width: 15px; height: 15px; transition: transform 0.2s; }
+  .end .open:hover svg { transform: translateX(3px); }
   .end dialog { width: min(540px, calc(100vw - 32px)); padding: 44px 40px 34px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; background: #1B1917; color: #fff; }
   .end dialog::backdrop { background: rgba(12, 11, 10, 0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   body.lp .end dialog h3 { margin: 0; color: #fff; }
@@ -199,7 +202,8 @@
     .how .mob div { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 16px 18px; }
     .how .mob div.core { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px; border-color: var(--lite); width: 200px; justify-self: center; }
     .how .mob .core i { aspect-ratio: 1; display: grid; place-items: center; background: var(--accent); border-radius: 8px; }
-    .how .mob .core i.on { background: #DE8762; }
+    .how .mob .core i { transition: background-color 0.9s ease; }
+    .how .mob .core i.on { background: #DE8762; transition-duration: 0.35s; }
     .how .mob .core svg { width: 22px; height: 22px; }
     .how .mob b { display: block; font: 400 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lite); margin-bottom: 8px; }
     .how .mob span { font: 400 15px/1.5 var(--body); color: rgba(255, 255, 255, 0.86); }
@@ -492,7 +496,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   var LN = 'rgba(255,255,255,.2)', DOT = '#E3A58C', ACC = '#B4573A';
   s += '<svg viewBox="0 0 ' + W + ' ' + (top + 4 * step + bh + 8) + '" aria-hidden="true">';
   for (var i = 0; i < 5; i++) {
-    var y = top + i * step + bh / 2, py = cy + (i - 2) * 14, // bus at the cube = one cell wide (56 px)
+    var y = top + i * step + bh / 2, py = cy + (i - 2) * 12, // bus at the cube = 48 px, a little narrower than one cell (56 px)
         a = 'M' + bw + ' ' + y + ' C ' + (bw + 110) + ' ' + y + ', ' + (cx - hf - 110) + ' ' + py + ', ' + (cx - hf) + ' ' + py, b = 'M' + (cx + hf) + ' ' + py + ' C ' + (cx + hf + 110) + ' ' + py + ', ' + (W - bw - 110) + ' ' + y + ', ' + (W - bw) + ' ' + y;
     s += '<path id="fa' + i + '" d="' + a + '" fill="none" stroke="' + LN + '" stroke-width="1"/><path id="fb' + i + '" d="' + b + '" fill="none" stroke="' + LN + '" stroke-width="1"/>';
   }
@@ -514,7 +518,7 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   document.getElementById('flow').innerHTML = s;
   // the block works like the engine: a task comes in from an operator, the cells Schedule -> Allocate -> Navigation or Traffic -> Execute
   // switch on one after another, the job leaves to a robot, and on arrival Work log, Performance, Site use record it. Fleet state ticks as telemetry.
-  // Cells switch at once, with no fade.
+  // Rhythm: one task per steady beat, dots ease in and out, cells glow up and fade (CSS), the centre cell breathes slowly.
   if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     var svg = document.querySelector('#flow svg'), dg = svg.querySelector('#fdots'), cells = svg.querySelectorAll('rect.c'), mc = document.querySelectorAll('#flow .core i'), cnt = [0, 0, 0, 0, 0, 0, 0, 0, 0], live = 0;
     var rnd = function (n) { return Math.floor(Math.random() * n); };
@@ -529,19 +533,19 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), len = path.getTotalLength(), t0 = performance.now();
       if (!len) return setTimeout(cb, dur); // path not laid out yet: no dot at the svg origin
       c.setAttribute('r', 4); c.setAttribute('fill', DOT); c.style.display = 'none'; dg.appendChild(c);
-      (function f(t) { var q = Math.min(1, Math.max(0, (t - t0) / dur)), pt = path.getPointAtLength(len * q); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.display = pt.x > 1 ? '' : 'none'; if (q < 1) requestAnimationFrame(f); else { c.remove(); cb(); } })(t0);
+      (function f(t) { var q = Math.min(1, Math.max(0, (t - t0) / dur)), pt = path.getPointAtLength(len * q * q * (3 - 2 * q)); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.display = pt.x > 1 ? '' : 'none'; if (q < 1) requestAnimationFrame(f); else { c.remove(); cb(); } })(t0);
     };
     var task = function () {
-      if (live >= 5) return; // no pile-up when the browser holds animation frames back
+      if (live >= 3) return; // no pile-up when the browser holds animation frames back
       var from = rnd(5), to = rnd(5); live++;
-      travel('#fa' + from, 1300 + rnd(500), function () {
-        seq([0, 1, Math.random() < 0.5 ? 2 : 5, 3], 110, 240, function () {
-          travel('#fb' + to, 1300 + rnd(500), function () { live--; seq([6, 7, 8].slice(0, 1 + rnd(3)), 110, 200); });
+      travel('#fa' + from, 2000, function () {
+        seq([0, 1, Math.random() < 0.5 ? 2 : 5, 3], 300, 520, function () {
+          travel('#fb' + to, 2000, function () { live--; seq([6, 7, 8].slice(0, 1 + rnd(3)), 300, 520); });
         });
       });
     };
-    (function loop() { if (!document.hidden) task(); setTimeout(loop, 350 + rnd(1100)); })();
-    (function beat() { if (!document.hidden) lit(4, 90); setTimeout(beat, 300 + rnd(700)); })();
+    (function loop() { if (!document.hidden) task(); setTimeout(loop, 2400); })();
+    (function beat() { if (!document.hidden) lit(4, 700); setTimeout(beat, 2400); })();
   }
 
   // contact form: FormSubmit AJAX to hello@rubiqos.com; the mail app opens only if the request fails
