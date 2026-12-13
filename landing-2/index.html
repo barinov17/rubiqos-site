@@ -92,7 +92,8 @@
   .how { background: var(--dark); color: #fff; }
   body.lp .how .eb, body.lp .how .lead { color: rgba(255, 255, 255, 0.66); }
   .how .flow { margin-top: clamp(48px, 6vw, 88px); }
-  .how .flow rect.c { transition: fill 1s ease; }
+  .how .flow rect.c.on { fill: #DE8762; }
+  .how .flow .ic { fill: none; stroke: rgba(255, 255, 255, 0.62); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .how svg { width: 100%; height: auto; display: block; overflow: visible; }
   .how svg text { font-family: var(--body); }
   .how svg text.m { font-family: var(--mono); }
@@ -192,8 +193,10 @@
     .how .flow > svg { display: none; }
     .how .mob { display: grid; gap: 12px; margin-top: 40px; }
     .how .mob div { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 16px 18px; }
-    .how .mob div.core { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 8px; border-color: var(--lite); width: 132px; justify-self: center; }
-    .how .mob .core i { aspect-ratio: 1; background: var(--accent); border-radius: 6px; transition: background 1s ease; }
+    .how .mob div.core { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px; border-color: var(--lite); width: 200px; justify-self: center; }
+    .how .mob .core i { aspect-ratio: 1; display: grid; place-items: center; background: var(--accent); border-radius: 8px; }
+    .how .mob .core i.on { background: #DE8762; }
+    .how .mob .core svg { width: 22px; height: 22px; }
     .how .mob b { display: block; font: 400 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lite); margin-bottom: 8px; }
     .how .mob span { font: 400 15px/1.5 var(--body); color: rgba(255, 255, 255, 0.86); }
     .how .mob s { text-decoration: none; text-align: center; color: var(--lite); font-size: 18px; line-height: 1; }
@@ -473,8 +476,10 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   // how it works: tasks -> RubiqOS -> robots, with task dots that travel along the lines (drawn for the dark block)
   var L = ['Hotel', 'Warehouse', 'Marina', 'Restaurant', 'Other operators'], R = ['Buggies and shuttles', 'AMRs and delivery bots', 'Autonomous boats', 'Drones', 'Cleaning robots'];
   // centre = the platform as a 3 x 3 block of modules inside one outer contour
+  // one line icon per module, 24 x 24, in the order of M (the names stay in M as the register of the cells)
+  var IC = ['<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', '<path d="M3 12h6l5-6h7M9 12l5 6h7M18 3l3 3-3 3M18 15l3 3-3 3"/>', '<path d="M3 11 21 3l-8 18-2-8z"/>', '<path d="M7 4l12 8-12 8z"/>', '<path d="M2 12h4l3 8 6-16 3 8h4"/>', '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>', '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', '<path d="M5 20V11M12 20V4M19 20v-6"/>', '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'];
   var M = ['Schedule', 'Allocate', 'Navigation', 'Execute', 'Fleet state', 'Traffic', 'Work log', 'Performance', 'Site use'];
-  var W = 1200, top = 52, step = 76, bh = 52, bw = 220, cx = 600, cy = top + 2 * step + bh / 2, hf = 60, pad = 8, gap = 5, cs = (2 * hf - 2 * pad - 2 * gap) / 3, s = '';
+  var W = 1200, top = 52, step = 76, bh = 52, bw = 220, cx = 600, cy = top + 2 * step + bh / 2, hf = 100, pad = 10, gap = 6, cs = (2 * hf - 2 * pad - 2 * gap) / 3, s = '';
   var LN = 'rgba(255,255,255,.2)', DOT = '#E3A58C', ACC = '#B4573A';
   s += '<svg viewBox="0 0 ' + W + ' ' + (top + 4 * step + bh + 8) + '" aria-hidden="true">';
   for (var i = 0; i < 5; i++) {
@@ -486,18 +491,23 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     s += '<rect x="' + (W - bw) + '" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="26" fill="#1F1D1C" stroke="rgba(255,255,255,.24)"/><text x="' + (W - bw / 2) + '" y="' + (y + 5.5) + '" text-anchor="middle" font-size="16" font-weight="500" fill="#fff">' + R[i] + '</text>';
   }
   s += '<text class="m" x="' + cx + '" y="' + (cy - hf - 16) + '" text-anchor="middle" font-size="12" letter-spacing="1" fill="' + DOT + '">RUBIQOS</text>';
-  s += '<rect x="' + (cx - hf) + '" y="' + (cy - hf) + '" width="' + 2 * hf + '" height="' + 2 * hf + '" rx="12" fill="#1F1D1C" stroke="' + DOT + '" stroke-width="1.5"/>';
+  s += '<rect x="' + (cx - hf) + '" y="' + (cy - hf) + '" width="' + 2 * hf + '" height="' + 2 * hf + '" rx="14" fill="#1F1D1C" stroke="' + DOT + '" stroke-width="1.5"/>';
   for (var k = 0; k < 9; k++) {
     var x0 = cx - hf + pad + (k % 3) * (cs + gap), y0 = cy - hf + pad + Math.floor(k / 3) * (cs + gap);
-    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + cs + '" height="' + cs + '" rx="6" class="c" fill="' + ACC + '"/>';
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + cs + '" height="' + cs + '" rx="9" class="c" fill="' + ACC + '"/><g class="ic" transform="translate(' + (x0 + cs / 2 - 12) + ' ' + (y0 + cs / 2 - 12) + ')">' + IC[k] + '</g>';
   }
   s += '</svg>';
-  s += '<div class="mob"><div><span>' + L.join(' · ') + '</span></div><s>↓</s><div class="core">' + M.map(function () { return '<i class="c"></i>'; }).join('') + '</div><s>↓</s><div><span>' + R.join(' · ') + '</span></div></div>';
+  s += '<div class="mob"><div><span>' + L.join(' · ') + '</span></div><s>↓</s><div class="core">' + IC.map(function (g) { return '<i class="c"><svg class="ic" viewBox="0 0 24 24">' + g + '</svg></i>'; }).join('') + '</div><s>↓</s><div><span>' + R.join(' · ') + '</span></div></div>';
   document.getElementById('flow').innerHTML = s;
-  // the nine cells light up at random: each one turns lighter for a moment, so the glow moves across the block
+  // the nine cells switch like bits: each tick one cell flips on or off at once, with no fade; one to four are lit
   if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    var cells = document.querySelectorAll('#flow rect.c'), mc = document.querySelectorAll('#flow .core i'), last = -1;
-    setInterval(function () { var n; do { n = Math.floor(Math.random() * 9); } while (n === last); last = n; var c = cells[n], m = mc[n]; c.style.fill = m.style.background = '#E08A66'; setTimeout(function () { c.style.fill = m.style.background = ''; }, 1100); }, 420);
+    var cells = document.querySelectorAll('#flow rect.c'), mc = document.querySelectorAll('#flow .core i'), on = [];
+    setInterval(function () {
+      var n = Math.floor(Math.random() * 9), lit = on.filter(Boolean).length;
+      if (!on[n] && lit >= 4) { do { n = Math.floor(Math.random() * 9); } while (!on[n]); }
+      else if (on[n] && lit <= 1) { do { n = Math.floor(Math.random() * 9); } while (on[n]); }
+      on[n] = !on[n]; cells[n].classList.toggle('on', on[n]); mc[n].classList.toggle('on', on[n]);
+    }, 130);
   }
 
   // contact form: FormSubmit AJAX to hello@rubiqos.com; the mail app opens only if the request fails
