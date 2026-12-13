@@ -109,8 +109,15 @@
   .how .ben h3 { font: 500 20px/1.25 var(--display); letter-spacing: -0.02em; margin: 16px 0 10px; text-wrap: balance; }
   .how .ben p { font: 400 15.5px/1.55 var(--body); color: rgba(255, 255, 255, 0.66); margin: 0; text-wrap: pretty; }
 
-  /* track record: three figures, same pattern as the opportunity block */
+  /* track record: three projects, each with its own key figures (founder 2026-12-13: one giant number per card read as meaningless) */
   .rec { border-top: 1px solid var(--hair); }
+  .rec .st span { display: block; font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .rec .st h3 { font: 500 clamp(24px, 2.1vw, 30px)/1.1 var(--display); letter-spacing: -0.025em; margin: 0 0 12px; }
+  .rec dl { margin: 28px 0 0; }
+  .rec dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--hair); }
+  .rec dt { order: 2; font: 400 15px/1.35 var(--body); color: var(--soft); text-align: right; }
+  .rec dd { margin: 0; font: 500 clamp(28px, 2.7vw, 40px)/1 var(--display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+  .rec dd.hi { color: var(--accent); }
 
   /* 5. partners: one row per group */
   body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }
@@ -134,7 +141,7 @@
   .lau .s .tl::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--accent); transition: width 0.7s linear; }
   .lau .st.in .s .tl::after { width: 100%; }
   .lau .st.in .s:nth-child(2) .tl::after { transition-delay: 0.7s; } .lau .st.in .s:nth-child(3) .tl::after { transition-delay: 1.4s; } .lau .st.in .s:nth-child(4) .tl::after { transition-delay: 2.1s; }
-  .lau .s span { font: 400 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--soft); }
+  .lau .s span { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--accent); }
   .lau .s h3 { font: 500 clamp(24px, 2.1vw, 30px)/1.1 var(--display); letter-spacing: -0.025em; margin: 0; }
   .lau .s ul { list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
   .lau .s li { font: 400 15px/1.5 var(--body); color: var(--soft); padding: 11px 0; border-top: 1px solid var(--hair); text-wrap: pretty; }
@@ -344,9 +351,9 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
     </div>
     <div class="flow rv" id="flow" role="img" aria-label="Diagram: the hotel, warehouse, marina, restaurant and other operators send tasks to RubiqOS. RubiqOS, a platform of nine modules (schedule, allocate, navigation, execute, fleet state, traffic, work log, performance, site use), assigns them to shuttles, mobile robots, boats, drones and cleaning robots."></div>
     <div class="ben">
-      <div class="rv"><span>01 / INTEGRATION</span><h3>Connect</h3><p>RubiqOS integrates every operator system (PMS, ERP, POS, MMS, BMS) and every robot fleet across the resort into one platform through open APIs.</p><div class="res"><b>Single control tower</b><p>One platform to monitor and manage the whole fleet, across all operators and vendors.</p></div></div>
-      <div class="rv"><span>02 / ORCHESTRATION</span><h3>Optimise</h3><p>RubiqOS analyses incoming tasks from all operators and optimises their execution: priority, sequence, time window, routing and fleet allocation.</p><div class="res"><b>Shared fleet</b><p>One robot serves several operators, which raises utilisation and reduces the fleet size.</p></div></div>
-      <div class="rv"><span>03 / EXECUTION</span><h3>Execute</h3><p>Each task is dispatched to a specific robot, tracked to completion and logged. Exceptions are escalated to staff.</p><div class="res"><b>Interchangeable, field-proven robots</b><p>We deploy only solutions proven in operation. Any robot can be replaced or upgraded with no vendor lock-in.</p></div></div>
+      <div class="rv"><span>01 / INTEGRATION</span><h3>Connects your systems</h3><p>RubiqOS integrates every operator system (PMS, ERP, POS, MMS, BMS) and every robot fleet across the resort into one platform through open APIs.</p><div class="res"><b>Single control tower</b><p>One platform to monitor and manage the whole fleet, across all operators and vendors.</p></div></div>
+      <div class="rv"><span>02 / ORCHESTRATION</span><h3>Shares the fleet</h3><p>RubiqOS analyses incoming tasks from all operators and optimises their execution: priority, sequence, time window, routing and fleet allocation.</p><div class="res"><b>Shared fleet</b><p>One robot serves several operators, which raises utilisation and reduces the fleet size.</p></div></div>
+      <div class="rv"><span>03 / EXECUTION</span><h3>Gets the job done</h3><p>Each task is dispatched to a specific robot, tracked to completion and logged. Exceptions are escalated to staff.</p><div class="res"><b>Interchangeable, field-proven robots</b><p>We deploy only solutions proven in operation. Any robot can be replaced or upgraded with no vendor lock-in.</p></div></div>
     </div>
   </div>
 </section>
@@ -398,9 +405,12 @@ summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
       <h2>Track record</h2>
     </div>
     <div class="st">
-      <div class="rv"><p class="v">300</p><h3>Robots in a retail delivery network</h3><p>Back-of-house delivery for a retail chain across 2,000 locations in city conditions.</p></div>
-      <div class="rv"><p class="v">270</p><h3>Rooms in a city hotel</h3><p>Automation audit and business case: operations to automate and the net saving identified.</p></div>
-      <div class="rv"><p class="v">140</p><h3>Acres of a private island resort</h3><p>Automation designed in at the concept stage for three hotels and a marina.</p></div>
+      <div class="rv"><span>Retail</span><h3>Retail chain</h3><p>Fleet architecture for back-of-house delivery in live urban conditions.</p>
+        <dl><div><dt>Robots</dt><dd>300</dd></div><div><dt>Locations</dt><dd>2,000</dd></div></dl></div>
+      <div class="rv"><span>Resort</span><h3>Private island resort</h3><p>Automation designed in at the concept stage across the whole destination.</p>
+        <dl><div><dt>Acres</dt><dd>140</dd></div><div><dt>Operators</dt><dd>30+</dd></div><div><dt>Guests</dt><dd>1,500</dd></div><div><dt>Operating expenditure</dt><dd>$150M</dd></div><div><dt>Saving identified</dt><dd class="hi">$30M</dd></div></dl></div>
+      <div class="rv"><span>Hotel</span><h3>City hotel</h3><p>Automation audit and business case: operations to automate and the net saving.</p>
+        <dl><div><dt>Rooms</dt><dd>270</dd></div><div><dt>Operating expenditure</dt><dd>£10M</dd></div><div><dt>Saving identified</dt><dd class="hi">£900K</dd></div></dl></div>
     </div>
   </div>
 </section>
