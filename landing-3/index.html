@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RubiqOS · Physical AI platform for resort operations</title>
+<link rel="stylesheet" href="/site.css?v=20261213h">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Geist+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  /* Landing 2 (founder 2026-12-13): rebuilt from the founder's notes on rubiqos.com.
+     Brief: scale, lightness, motion, open space; pictures run edge to edge with no frames; "we look into the future, we do not read a brochure".
+     Seven blocks: hero (scene loop) · 14 % · six solution scenes · how it works (tasks -> RubiqOS -> robots) · partners · how we launch · contact form over a picture.
+     Pictures, the hero video, the process drawings and the partner logos are loaded from rubiqos.com (the company's own site): ASSET in the script is the one place for their addresses.
+     v2 (same day, founder: "scale, typography, colours; a modern site"). One type scale: h1 84 / h2 60 / h3 30 / lead 20 / body 15.5 / label 12 (max sizes), weight 500, Inter with its optical-size axis;
+     labels and step numbers in Geist Mono. Colours: warm paper, ink, one dark block, the accent only where it carries a meaning (the saving, the platform, progress).
+     A picture is never shown wider than its file: the 1254 px squares stay in the grid, the hero and the contact block use the 1536-2400 px files. */
+  body.lp { --paper: #F6F3F1; --soft: #5F5A58; --hair: rgba(21, 20, 20, 0.14); --dark: #141312; --lite: #E3A58C; --accent: #B4573A; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  html { scroll-behavior: smooth; }
+  body.lp * { box-sizing: border-box; }
+  body.lp .w { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  body.lp section { padding: clamp(72px, 9vw, 136px) 0; scroll-margin-top: var(--navh, 48px); }
+  body.lp .eb { display: flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin: 0 0 24px; }
+  body.lp .eb::before { content: ""; width: 6px; height: 6px; background: var(--accent); flex: none; }
+  body.lp h2 { font: 500 clamp(32px, 3.9vw, 60px)/1.04 var(--display); letter-spacing: -0.035em; margin: 0; max-width: 17ch; text-wrap: balance; }
+  body.lp .lead { font: 400 clamp(17px, 1.35vw, 20px)/1.5 var(--body); letter-spacing: -0.01em; color: var(--soft); max-width: 50ch; margin: 24px 0 0; text-wrap: pretty; }
+  body.lp .hd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  /* lead starts on the first line of the heading: eyebrow 12px + 24px gap, plus the cap offset */
+  body.lp .hd .lead { margin: 44px 0 0; }
+  body.lp :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .js body.lp .rv { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .js body.lp .rv.in { opacity: 1; transform: none; }
+
+  /* 1. hero: scenes cross-fade, each one drifts slowly */
+  .hero { position: relative; height: calc(100svh - var(--navh, 48px)); min-height: 560px; max-height: 1100px; overflow: hidden; background: var(--dark); color: #fff; }
+  .hero .sl { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .hero .sl.on { opacity: 1; }
+  .hero .sl img, .hero .sl video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero .sl.on img { animation: drift 9s linear forwards; }
+  @keyframes drift { from { transform: none; } to { transform: scale(1.05) translate(-0.8%, -0.5%); } }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 11, 10, 0.62) 0%, rgba(12, 11, 10, 0.3) 55%, rgba(12, 11, 10, 0.12) 100%); pointer-events: none; }
+  .hero .tx { position: absolute; left: 0; right: 0; top: 44%; transform: translateY(-50%); z-index: 2; }
+  .hero h1 { font: 500 clamp(40px, 5.4vw, 84px)/1 var(--display); letter-spacing: -0.04em; margin: 0; max-width: 20ch; text-wrap: balance; text-shadow: 0 1px 24px rgba(0, 0, 0, 0.22); }
+  .hero p { font: 400 clamp(17px, 1.35vw, 20px)/1.45 var(--body); letter-spacing: -0.01em; margin: 0; max-width: 46ch; color: rgba(255, 255, 255, 0.88); }
+  .hero p::before { content: ""; display: block; width: 56px; height: 3px; background: var(--accent); margin: clamp(24px, 2.2vw, 32px) 0 clamp(20px, 1.8vw, 26px); }   /* a short accent rule between the heading and the subheading (founder 2026-12-13) */
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: #fff; font: 500 15px/1 var(--body); text-decoration: none; transition: background 0.2s, color 0.2s; }
+  .cta:hover { background: #9A4830; color: #fff; }
+  .cta svg { width: 15px; height: 15px; transition: transform 0.2s; }
+  .cta:hover svg { transform: translateX(3px); }
+  .hero .bar { position: absolute; z-index: 6; top: 0; left: 0; right: 0; padding-top: clamp(20px, 2.4vw, 32px); padding-bottom: 56px; background: linear-gradient(rgba(12, 11, 10, 0.42), rgba(12, 11, 10, 0)); pointer-events: none; }
+  .hero .bar .w { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .hero .bar a { pointer-events: auto; }
+  .hero .bar .lg { color: #fff; text-decoration: none; }
+  .hero .bar .logo { display: flex; align-items: flex-start; height: clamp(18px, 1.6vw, 22px); gap: 0.42em; }
+  .hero .bar .logo svg { height: 100%; width: auto; display: block; overflow: visible; fill: currentColor; }
+  .hero .bar .cta { margin-top: 0; flex: none; white-space: nowrap; }   /* button top right of the hero */
+
+  /* 2. the number */
+  .num { background: #E9E2DF; }
+  .fig .st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 56px); margin-top: clamp(40px, 5vw, 72px); }
+  .fig .st > div { border-top: 1px solid var(--hair); padding-top: 24px; }
+  .fig .v { font: 500 clamp(72px, 9.4vw, 136px)/0.86 var(--display); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; color: var(--ink); margin: 0 0 28px; white-space: nowrap; }
+  .fig .v sup { font-size: 0.34em; font-weight: 400; letter-spacing: -0.02em; vertical-align: top; position: relative; top: 0.1em; margin-left: 0.1em; color: var(--accent); }
+  .fig .st h3 { font: 500 18px/1.3 var(--body); color: var(--ink); margin: 0 0 8px; }
+  .fig .st p:not(.v) { font: 400 15.5px/1.55 var(--body); color: var(--soft); margin: 0; max-width: 34ch; }
+  /* 2. the opportunity: one statement set large, the figure in the accent */
+  body.lp .num h2 { font-size: clamp(34px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -0.04em; max-width: none; }
+  body.lp .num h2 em { font-style: normal; color: var(--accent); white-space: nowrap; }
+  /* three cards in one line under the statement; each card is horizontal: figure left, heading and description right (founder 2026-12-13) */
+  /* figure cards, set again from scratch (founder 2026-12-13): one hairline over the row with air on both sides; figure and percent sign one size, the sign lighter and in the accent; figure centred on its text */
+  .num .st { column-gap: clamp(32px, 3.4vw, 56px); margin-top: clamp(56px, 6vw, 88px); }
+  .num .st > div { border-top: 1px solid var(--hair); padding-top: clamp(28px, 3vw, 40px); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center; }
+  .num .v { grid-row: 1 / span 2; font-size: 56px; font-weight: 500; line-height: 1; letter-spacing: -0.045em; margin: 0; }
+  .num .v sup { font-size: 1em; font-weight: 300; vertical-align: baseline; top: 0; margin-left: 0.04em; letter-spacing: -0.02em; }
+  .num .st h3 { font-size: 17px; line-height: 1.25; margin: 0 0 4px; align-self: end; }
+  .num .st p:not(.v) { font-size: 15px; line-height: 1.45; max-width: none; align-self: start; }
+  .num .dis { font: 400 13px/1.55 var(--body); color: var(--soft); max-width: 90ch; margin: clamp(32px, 4vw, 56px) 0 0; }
+
+  /* 3. solutions: heading and copy pinned on the left, pictures slide through a frame on the right */
+  /* six domains as separate rows; the picture alternates right / left */
+  /* six solutions as cards, three in a row */
+  .sol .grid { display: block; }
+  .sol .scn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); align-items: stretch; margin-top: clamp(64px, 8vw, 120px); }
+  .sol .scn:nth-child(even) .sh { order: 2; }
+  /* copy fills the picture height: name on the picture top, list on the picture bottom */
+  .sol .cp { display: flex; flex-direction: column; }
+  .sol .cp h3 { font: 500 clamp(30px, 3.2vw, 46px)/1.05 var(--display); letter-spacing: -0.03em; margin: 0 0 14px; }
+  .sol .cp p { font: 400 18px/1.5 var(--body); color: var(--soft); margin: 0; max-width: 46ch; text-wrap: pretty; }
+  .sol .cp ul { list-style: none; margin: 24px 0 0; padding: 0; max-width: 520px; }
+  .sol .cp li { display: flex; align-items: flex-start; gap: 12px; font: 400 16px/1.4 var(--body); padding: 9px 0; border-top: 1px solid var(--hair); }
+  /* accent mark per robot type: the same 6 px square as the eyebrow */
+  .sol .cp li svg { flex: none; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }   /* Tabler Icons (MIT), outline set */
+  .sol .cp li:last-child { border-bottom: 1px solid var(--hair); }
+  .sol .sh { aspect-ratio: 16 / 9; align-self: start; margin: 0; border-radius: 16px; overflow: hidden; background: var(--dark); }
+  .sol .sh img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); transition: transform 2.4s cubic-bezier(0.2, 0.6, 0.2, 1); }
+  /* the picture settles from a light zoom when its card comes into view, and moves in a little under the pointer (founder 2026-12-13) */
+  .sol .scn.in .sh img { transform: scale(1); }
+  .sol .scn.in .sh:hover img { transform: scale(1.05); transition-duration: 1.2s; }
+  /* small numbering over each heading instead of icons (founder 2026-12-13) */
+  .sol .grid { counter-reset: sol; }
+  .sol .cp::before { counter-increment: sol; content: counter(sol, decimal-leading-zero); font: 500 13px/1 var(--mono); letter-spacing: 0.06em; color: var(--accent); margin-bottom: 18px; }
+  .sol .sh img[data-a="logistics"], .sol .sh img[data-a="indoor"] { object-position: 50% 82%; }   /* pictures 2 and 3 sit higher in the frame: the bottom stays in view */
+
+  /* no picture yet: plain grey placeholder */
+  .sol .sh.ph { background: #D5D1CD; }
+
+  /* 4. how it works: the one dark block */
+  .how { background: var(--dark); color: #fff; }
+  body.lp .how .eb, body.lp .how .lead { color: rgba(255, 255, 255, 0.66); }
+  .how .flow { margin-top: clamp(48px, 6vw, 88px); }
+  .how .flow rect.c { transition: fill 0.7s ease-out; }   /* cells glow up and fade out: hard switching read as flicker (founder 2026-12-13) */
+  .how .flow rect.c.on { fill: #DE8762; transition-duration: 0.12s; }   /* quick pop, soft decay: lively without flicker */
+  .how .flow rect.nb { transition: stroke 0.9s ease-out, fill 0.9s ease-out; }   /* operator and robot frames: rounded rectangles; a soft glow when a task leaves or arrives (founder 2026-12-13) */
+  .how .flow rect.nb.on { stroke: rgba(255, 255, 255, 0.64); fill: #252322; transition-duration: 0.15s; }
+  .how .flow g.ic { transition: stroke 0.7s ease-out; }
+  .how .flow rect.c.on + g.ic { stroke: #fff; transition-duration: 0.12s; }   /* the icon brightens with its cell */
+  .how .flow .ic { fill: none; stroke: rgba(255, 255, 255, 0.62); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .how .flow .oi { fill: none; stroke: #DE8762; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }   /* operator and robot icons, orange */
+  .how svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .how svg text { font-family: var(--body); }
+  .how svg text.m { font-family: var(--mono); }
+  .how .mob { display: none; }
+  .how .ben { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: clamp(56px, 7vw, 104px); }
+  .how .ben > div { border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 20px; display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; }
+  /* card rows are shared across the three cards (subgrid), so the three texts start on one line; one heading and one text per card (founder 2026-12-13) */
+  .how .ben { row-gap: 0; }
+  .how .ben span { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--lite); }
+  .how .ben h3 { font: 500 20px/1.25 var(--display); letter-spacing: -0.02em; margin: 16px 0 10px; text-wrap: balance; }
+  .how .ben p { font: 400 15.5px/1.55 var(--body); color: rgba(255, 255, 255, 0.66); margin: 0; text-wrap: pretty; }
+
+  /* track record: three projects, each with its own key figures (founder 2026-12-13: one giant number per card read as meaningless) */
+  .rec { background: #E9E2DF; }   /* same tinted band as Opportunity: separates Track record from How we launch (founder 2026-12-13) */
+  .rec .st span { display: block; font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .rec .st h3 { font: 500 clamp(24px, 2.1vw, 30px)/1.1 var(--display); letter-spacing: -0.025em; margin: 0 0 12px; }
+  .rec .st > div { display: flex; flex-direction: column; }
+  .rec dl { margin: auto 0 0; padding-top: 28px; }   /* rows sit on the card bottom: the saving figures line up */
+  .rec dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--hair); }
+  .rec dt { order: 2; font: 400 15px/1.35 var(--body); color: var(--soft); text-align: right; }
+  .rec dd { margin: 0; font: 500 clamp(28px, 2.7vw, 40px)/1 var(--display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+  .rec dd.hi { color: var(--accent); }
+
+  /* 5. partners: one row per group */
+  body.lp .par { padding: clamp(48px, 5vw, 72px) 0; background: #E9E2DF; }   /* tinted band between the light Solutions and the dark How it works */
+  .par .lg { display: flex; flex-direction: column; gap: 0; margin-top: clamp(44px, 5vw, 72px); margin-bottom: clamp(16px, 2vw, 28px); }
+  /* each file has different padding around its mark: crop to the mark (--x --y --w --h in file px) and scale it (--s) so all four marks cover the same area */
+  /* the span carries the section colour: the multiply blend then works while the reveal animation isolates the group (no white box) */
+  .par .lg > div { display: flex; gap: 48px; align-items: center; justify-content: space-between; }   /* one row of five */
+  .par .lg span { --m: 1.02; display: block; overflow: hidden; background: #E9E2DF; width: calc(var(--w) * var(--s) * var(--m) * 1px); height: calc(var(--h) * var(--s) * var(--m) * 1px); }
+  .par .lg img { display: block; max-width: none; height: auto; width: calc(var(--nw) * var(--s) * var(--m) * 1px); margin: calc(var(--y) * var(--s) * var(--m) * -1px) 0 0 calc(var(--x) * var(--s) * var(--m) * -1px); mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); transition: opacity 0.3s ease; }
+  .par .lg img:hover { opacity: 0.5; }   /* every logo stays grey and lightens the same way; no colour on hover (founder 2026-12-13) */
+
+  /* 6. how we launch */
+  /* Our approach: five principles between How it works and How we launch (founder 2026-12-13) */
+  .app .pr { list-style: none; margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(44px, 5vw, 76px) clamp(28px, 4vw, 64px); }
+  .app .pr li { display: flex; flex-direction: column; }
+  .app .pr span { font: 500 13px/1 var(--mono); letter-spacing: 0.06em; color: var(--accent); }
+  .app .pr h3 { font: 500 clamp(21px, 1.9vw, 27px)/1.15 var(--display); letter-spacing: -0.025em; margin: clamp(18px, 1.8vw, 26px) 0 12px; text-wrap: balance; }
+  .app .pr p { font: 400 clamp(15.5px, 1.15vw, 17px)/1.55 var(--body); color: var(--soft); margin: 0; text-wrap: pretty; }
+  @media (max-width: 900px) {
+    .app .pr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .app .pr { grid-template-columns: 1fr; }
+    .app .pr { gap: 40px; }
+  }
+  .lau { border-top: 1px solid var(--hair); }
+  .lau .st { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(40px, 5vw, 72px); }
+  .lau .s > * { margin-right: clamp(20px, 2.6vw, 40px); }
+  .lau .s > .hd { margin-right: 0; }
+  .lau .s .hd { display: flex; align-items: center; gap: 14px; margin: 14px 0 22px; }   /* icon beside the heading, line runs on to the next heading */
+  .lau .s .ic { display: block; flex: none; width: 34px; height: 34px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }   /* icons: Lucide, ISC licence */
+  .lau .s .tl { position: relative; flex: 1; height: 1px; background: var(--hair); margin: 0 16px 0 4px; }
+  .lau .s:last-child .tl { display: none; }
+
+  .lau .s .tl::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--accent); transition: width 0.7s linear; }
+  .lau .st.in .s .tl::after { width: 100%; }
+  .lau .st.in .s:nth-child(2) .tl::after { transition-delay: 0.7s; } .lau .st.in .s:nth-child(3) .tl::after { transition-delay: 1.4s; } .lau .st.in .s:nth-child(4) .tl::after { transition-delay: 2.1s; }
+  .lau .s span { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--accent); }
+  .lau .s h3 { font: 500 clamp(24px, 2.1vw, 30px)/1.1 var(--display); letter-spacing: -0.025em; margin: 0; }
+  .lau .s ul { list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
+  .lau .s p { font: 400 clamp(15.5px, 1.15vw, 17px)/1.55 var(--body); color: var(--soft); margin-top: 0; margin-bottom: 0; text-wrap: pretty; }
+
+  /* 7. contact: the form sits on the picture */
+  .end { position: relative; padding: 0 !important; min-height: min(88svh, 860px); display: grid; align-items: center; overflow: hidden; color: #fff; background: var(--dark); }
+  .end > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; animation: drift2 26s ease-in-out infinite alternate; }
+  @keyframes drift2 { from { transform: none; } to { transform: scale(1.06) translate(1%, -0.6%); } }
+  .end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 11, 10, 0.72) 0%, rgba(12, 11, 10, 0.4) 55%, rgba(12, 11, 10, 0.12) 100%); }
+  .end .w { position: relative; z-index: 2; width: 100%; padding-top: clamp(96px, 12vw, 176px); padding-bottom: clamp(96px, 12vw, 176px); }
+  body.lp .end .eb { color: rgba(255, 255, 255, 0.8); }
+  .end h2 { max-width: 18ch; }
+  body.lp .end .lead { color: rgba(255, 255, 255, 0.88); max-width: 42ch; }
+  .end form { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 760px; }
+  .end input[type=email], .end select { flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.42); background-color: rgba(255, 255, 255, 0.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #fff; font: 400 15.5px var(--body); transition: border-color 0.2s, background-color 0.2s; }
+  .end input[type=email]:focus, .end select:focus { border-color: #fff; background-color: rgba(255, 255, 255, 0.2); outline: none; }
+  .end select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 20px center; background-size: 11px; cursor: pointer; }
+  .end input::placeholder { color: rgba(255, 255, 255, 0.7); }
+  .end select option { color: #151414; }
+  .end button { height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; font: 500 16px var(--body); cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .end button:hover { background: #9A4830; color: #fff; }
+  .end button[disabled] { opacity: 0.6; cursor: default; }
+  .end .hp { position: absolute; left: -9999px; }
+  /* same size as the hero button: one primary button on the page (founder 2026-12-13) */
+  .end .open { margin-top: 36px; font-size: 16px; display: inline-flex; align-items: center; gap: 10px; }
+  .end .open svg { width: 15px; height: 15px; transition: transform 0.2s; }
+  .end .open:hover svg { transform: translateX(3px); }
+  .end dialog { width: min(540px, calc(100vw - 32px)); padding: 44px 40px 34px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; background: #1B1917; color: #fff; }
+  .end dialog::backdrop { background: rgba(12, 11, 10, 0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  body.lp .end dialog h3 { margin: 0; color: #fff; }
+  .end dialog form { margin-top: 28px; }
+  .end dialog form > * { flex: 1 1 100%; }
+  .end .x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; background: transparent; color: #fff; }
+  .end .x:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .end .x svg { width: 20px; height: 20px; }
+  @media (max-width: 560px) { .end dialog { padding: 40px 22px 26px; } }
+  .end .ms { flex-basis: 100%; font: 400 14.5px var(--body); margin: 6px 0 0 6px; min-height: 22px; }
+  .end .ms a { color: #fff; }
+  .foot { padding: 26px 0; background: var(--dark); border-top: 1px solid rgba(255, 255, 255, 0.12); font: 400 12px/1.4 var(--mono); letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.6); }
+  .foot .w { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .foot a { color: #fff; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+
+  @media (min-width: 901px) { .hero h1 br { display: inline; } }
+  /* between the phone layout and a wide screen the card is vertical: figure over the text */
+  @media (min-width: 901px) and (max-width: 1259px) { .num .st > div { grid-template-columns: minmax(0, 1fr); row-gap: 16px; } .num .v { grid-row: auto; } }
+  @media (max-width: 900px) {
+    body.lp .w { padding: 0 20px; }
+    .hero h1 br { display: none; }
+    body.lp .hd { grid-template-columns: 1fr; }
+    body.lp .hd .lead { margin: 0; }
+    .fig .st { grid-template-columns: 1fr; gap: 32px; }
+    .num h2 br.dk { display: none; }
+    body.lp .hd { gap: 20px; }
+    .sol .scn { display: flex; flex-direction: column; gap: 18px; margin-top: 44px; }
+    .sol .scn:nth-child(even) .sh { order: 0; }
+    .how .flow > svg { display: none; }
+    .how .mob { display: grid; gap: 12px; margin-top: 40px; }
+    .how .mob div { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; padding: 16px 18px; }
+    .how .mob div.core { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px; border-color: var(--lite); width: 200px; justify-self: center; }
+    .how .mob .core i { aspect-ratio: 1; display: grid; place-items: center; background: var(--accent); border-radius: 8px; }
+    .how .mob .core i { transition: background-color 0.7s ease-out; }
+    .how .mob .core i.on { background: #DE8762; transition-duration: 0.12s; }
+    .how .mob .core i .ic { transition: stroke 0.7s ease-out; }
+    .how .mob .core i.on .ic { stroke: #fff; transition-duration: 0.12s; }
+    .how .mob .core svg { width: 22px; height: 22px; }
+    .how .mob b { display: block; font: 400 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lite); margin-bottom: 8px; }
+    .how .mob span { display: flex; align-items: center; gap: 10px; font: 400 15px/1 var(--body); color: rgba(255, 255, 255, 0.86); padding: 6px 0; }
+    .how .mob span svg { width: 20px; height: 20px; flex: none; }
+    .how .mob b.cl { text-align: center; margin: 4px 0 -2px; }
+    .how .mob s { text-decoration: none; text-align: center; color: var(--lite); font-size: 18px; line-height: 1; }
+    .how .ben { grid-template-columns: 1fr; }
+    .how .ben > div + div { margin-top: 36px; }
+    .lau .st { grid-template-columns: 1fr 1fr; gap: 48px 0; }
+    .lau .s .tl { display: none; }
+    .lau .st.in .s:nth-child(n) .tl::after { transition-delay: 0s; }
+    .end > img { object-position: 78% 50%; }
+  }
+  @media (max-width: 560px) {
+    .how .ben, .lau .st { grid-template-columns: 1fr; }
+    .lau .s > * { margin-right: 0; }
+    .par .lg { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 28px; }
+    .par .lg > div { display: contents; }
+    .par .lg span { --m: 0.6; }
+        .end form > * { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js body.lp .rv { opacity: 1; transform: none; transition: none; }
+    .hero .sl.on img, .end > img { animation: none; }
+    .sol .sh img, .sol .scn.in .sh:hover img { transform: none; transition: none; }
+    .how svg animateMotion { display: none; }
+  }
+
+  /* ───── Landing 3 (founder 2026-12-14): Landing 2 with the rules of rubiqos.com/design-system applied on top; the structure and the copy are the same.
+     Source of the values: the design-system page and its stylesheets, read 2026-12-14 (:root tokens).
+     Applied: colours (warm grey ground #EDE7E5, near-black #151414, white; surface #E2D9D6; muted text = near-black at 60 %; lines = black at 20 %; no colour accent),
+     type roles (h1 72 / h2 56 / h3 26 / title-xl 28 / h4 21 / lede 22 / body 16 / body-sm 15 / eyebrow 12 mono capitals), radius (4 controls, 8 cards and pictures),
+     buttons (action: white, mono capitals, 44 high; hover near-black), eyebrow (8 px square in the heading colour), section rhythm (140 at 1440).
+     Not applied: the serif headline face (Season Serif is a trial file with no licence; the founder's rule is no serif), Server Mono (its file is not served cross-origin: Geist Mono stays),
+     the glass panel over photos, logo tiles, and the 12-column grid: each one changes the page layout. */
+  body.lp { --paper: #EDE7E5; --ink: #151414; --soft: rgba(21, 20, 20, 0.6); --hair: rgba(0, 0, 0, 0.2); --dark: #151414; --lite: rgba(255, 255, 255, 0.6); --accent: #151414; --surface: #E2D9D6; }
+  body.lp section { padding: clamp(80px, 9.7vw, 140px) 0; }
+  body.lp :focus-visible { outline: 2px solid rgba(21, 20, 20, 0.45); outline-offset: 2px; }
+  body.lp .hero :focus-visible, body.lp .how :focus-visible, body.lp .end :focus-visible, body.lp .foot :focus-visible { outline-color: rgba(255, 255, 255, 0.7); }
+
+  /* eyebrow: mono capitals after a square in the heading colour */
+  body.lp .eb { gap: 8px; font: 400 12px/1 var(--mono); letter-spacing: 0.01em; font-feature-settings: "zero" 1; }
+  body.lp .eb::before { width: 8px; height: 8px; border-radius: 0.6px; background: var(--ink); }
+  body.lp .how .eb::before, body.lp .end .eb::before { background: #fff; }
+
+  /* type roles */
+  body.lp h2 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1; }
+  .hero h1 { font-size: clamp(40px, 5vw, 72px); line-height: 0.95; }
+  body.lp .num h2 { font-size: clamp(34px, 5vw, 72px); line-height: 1; color: var(--soft); }   /* heading-muted; the figure stays in the heading colour */
+  body.lp .num h2 em { color: var(--ink); }
+  body.lp .lead, .hero p { font-size: clamp(17px, 1.53vw, 22px); line-height: 1.25; }
+  .hero p::before { background: #fff; height: 1px; }
+  .sol .cp h3 { font: 500 clamp(22px, 1.95vw, 28px)/1.25 var(--body); letter-spacing: -0.01em; margin-bottom: 10px; }   /* title-xl: a scene beside its picture */
+  .sol .cp p { font-size: 18px; line-height: 1.25; }
+  .sol .cp li { line-height: 1.25; }
+  .rec .st h3, .lau .s h3 { font-size: clamp(22px, 1.8vw, 26px); line-height: 1.1; letter-spacing: -0.01em; }
+  .app .pr h3 { font-size: clamp(21px, 1.8vw, 26px); line-height: 1.1; letter-spacing: -0.01em; }
+  .how .ben h3 { font-size: 21px; line-height: 1.2; letter-spacing: -0.01em; }
+  .app .pr p, .lau .s p { font-size: 16px; line-height: 1.25; }
+  .how .ben p, .fig .st p:not(.v) { font-size: 15px; line-height: 1.45; }
+  .rec dd { letter-spacing: -0.025em; }
+  /* numbers and labels in mono: muted, no colour */
+  .sol .cp::before, .app .pr span, .lau .s span, .rec .st span { color: var(--soft); letter-spacing: 0.01em; font-weight: 400; font-feature-settings: "zero" 1; }
+  .how .ben span { letter-spacing: 0.01em; font-weight: 400; font-feature-settings: "zero" 1; }
+  .fig .v sup { color: var(--soft); }
+
+  /* surfaces */
+  .num, .rec, body.lp .par, .par .lg span { background: var(--surface); }
+  .sol .sh { border-radius: 8px; }
+  .sol .sh.ph { background: #D3CECC; }
+
+  /* buttons: the action button (white, mono capitals; near-black on hover) */
+  .cta, .end button:not(.x) { height: 44px; padding: 0 18px; border-radius: 4px; border: 1px solid transparent; background: #fff; color: #1E1E1E; font: 400 12px/1 var(--mono); letter-spacing: 0.01em; text-transform: uppercase; font-feature-settings: "zero" 1; transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .cta:hover, .end button:not(.x):hover { background: #151414; color: #fff; border-color: rgba(255, 255, 255, 0.42); }
+  .end .open { font-size: 12px; }
+  .cta svg, .end .open svg { width: 13px; height: 13px; }
+  .end .x { border-radius: 4px; }
+  /* fields */
+  .end input[type=email], .end select { height: 44px; padding: 0 16px; border-radius: 4px; font-size: 14px; }
+  .end select { padding-right: 40px; background-position: right 16px center; }
+  .end dialog { border-radius: 8px; background: #151414; }
+  .end .ms { margin-left: 0; font-size: 13px; }
+
+  /* how it works: the diagram in the neutral scale */
+  .how .flow rect.c.on { fill: #8A8483; }
+  .how .flow .oi { stroke: #D3CECC; }
+  @media (max-width: 900px) {
+    .how .mob div { border-radius: 8px; }
+    .how .mob .core i { background: #3B3B3B; border-radius: 4px; }
+    .how .mob .core i.on { background: #8A8483; }
+  }
+</style>
+</head>
+<body class="lp">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><div class="sitenav"><template shadowrootmode="open"><style>
+:host { all: initial; display: block; position: sticky; top: 0; z-index: 50; height: 49px; box-sizing: border-box; margin: 0 calc(-1 * var(--navpad, 0px));
+  background: rgba(255, 255, 255, 0.92) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 0 !important; border-bottom: 1px solid rgba(21, 20, 20, 0.14) !important; padding: 0 !important;
+  font: 500 13px/17px system-ui, "Segoe UI", Roboto, sans-serif; color: #151414; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.in { height: 48px; display: flex; align-items: center; gap: 28px; padding: 0 calc(16px + var(--sb, 0px) - (100vw - 100%)) 0 16px; }
+.brand { flex: none; display: flex; align-items: center; color: #151414; text-decoration: none; }
+.logo { display: flex; align-items: flex-start; height: 18px; gap: 7.5px; }
+.logo svg { height: 100%; width: auto; display: block; overflow: visible; fill: currentColor; }
+nav { flex: 1; min-width: 0; display: flex; gap: 2px; overflow: hidden; }
+a, summary { font: inherit; color: #151414; text-decoration: none; white-space: nowrap; padding: 6px 12px; border-radius: 6px; cursor: pointer; outline: 0; }
+a:hover, summary:hover, details[open] summary { background: #EAF0FE; color: #2457E6; }
+a.on, a.on:hover, summary.on, summary.on:hover, details[open] summary.on { background: #2457E6; color: #fff; }
+a:focus-visible, summary:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2457E6; }
+nav a[href="/market/"] { margin-left: 15px; position: relative; }                 /* divider: product tabs | the two market overviews */
+nav a[href="/market/"]::before { content: ""; position: absolute; left: -9px; top: 6px; bottom: 6px; width: 1px; background: rgba(21, 20, 20, 0.22); }
+nav a[href="/demo/"] { margin-left: auto; }                                        /* Live demo and the tabs after it stand at the right end */
+details { flex: none; position: relative; margin-left: -26px; }
+summary { display: block; list-style: none; user-select: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
+.menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 200px; padding: 6px; display: flex; flex-direction: column; gap: 2px;
+  background: #fff; border: 1px solid rgba(21, 20, 20, 0.12); border-radius: 8px; box-shadow: 0 10px 30px rgba(21, 20, 20, 0.14); }
+.menu a { padding: 7px 12px; }
+.ov { display: contents; }
+.ov:not(:empty)::after { content: ""; height: 1px; margin: 4px 6px; background: rgba(21, 20, 20, 0.12); }
+@media (max-width: 720px) { .in { gap: 14px; } details { margin-left: -12px; } }
+</style><div class="in"><a class="brand" href="/" aria-label="RubiqOS"><span class="logo" role="img" aria-label="RubiqOS"><svg class="logo__mark" viewBox="0 0 133 125" fill="currentColor" aria-hidden="true"><path d="M52.166 95.6748C53.8226 95.6751 55.166 97.0181 55.166 98.6748V118.344C55.1658 120 53.8225 121.343 52.166 121.344H32.4971C30.8404 121.344 29.4973 120 29.4971 118.344V98.6748C29.4971 97.018 30.8402 95.6748 32.4971 95.6748H52.166ZM103.503 95.6748C105.16 95.6748 106.503 97.018 106.503 98.6748V118.344C106.503 120 105.16 121.344 103.503 121.344H83.834C82.1774 121.344 80.8342 120 80.834 118.344V98.6748C80.834 97.018 82.1772 95.6749 83.834 95.6748H103.503ZM26.4971 49.8379C28.1539 49.8379 29.4971 51.181 29.4971 52.8379V72.5059C29.4971 74.1627 28.1539 75.5058 26.4971 75.5059H6.82812C5.17134 75.5058 3.82812 74.1627 3.82812 72.5059V52.8379C3.82813 51.1811 5.17134 49.838 6.82812 49.8379H26.4971ZM77.835 49.8379C79.4916 49.8382 80.835 51.1812 80.835 52.8379V72.5059C80.835 74.1626 79.4916 75.5056 77.835 75.5059H58.166C56.5092 75.5059 55.166 74.1627 55.166 72.5059V52.8379C55.166 51.181 56.5092 49.8379 58.166 49.8379H77.835ZM129.172 49.8379C130.829 49.8379 132.172 51.181 132.172 52.8379V72.5059C132.172 74.1627 130.829 75.5059 129.172 75.5059H109.503C107.846 75.5057 106.503 74.1626 106.503 72.5059V52.8379C106.503 51.1811 107.846 49.838 109.503 49.8379H129.172ZM52.166 4C53.8225 4.00026 55.1658 5.3435 55.166 7V26.6689C55.166 28.3256 53.8226 29.6687 52.166 29.6689H32.4971C30.8402 29.6689 29.4971 28.3258 29.4971 26.6689V7C29.4973 5.34334 30.8404 4 32.4971 4H52.166ZM103.503 4C105.16 4 106.503 5.34334 106.503 7V26.6689C106.503 28.3258 105.16 29.6689 103.503 29.6689H83.834C82.1772 29.6688 80.834 28.3257 80.834 26.6689V7C80.8342 5.34341 82.1774 4.00012 83.834 4H103.503Z"/></svg><svg class="logo__word" viewBox="185 0 612 125" fill="currentColor" aria-hidden="true"><path d="M185.156 122V5.59375H230C238.438 5.59375 245.729 7.10417 251.875 10.125C258.021 13.0938 262.76 17.3385 266.094 22.8594C269.427 28.3281 271.094 34.8125 271.094 42.3125C271.094 49.8125 269.323 56.2969 265.781 61.7656C262.292 67.2344 257.37 71.4531 251.016 74.4219C244.661 77.3385 237.24 78.7969 228.75 78.7969H196.25V62.8594H229.141C233.932 62.8594 238.047 62.026 241.484 60.3594C244.974 58.6927 247.656 56.3229 249.531 53.25C251.406 50.1771 252.344 46.5312 252.344 42.3125C252.344 38.0938 251.406 34.474 249.531 31.4531C247.656 28.3802 244.974 26.0104 241.484 24.3438C237.995 22.6771 233.828 21.8438 228.984 21.8438H204.141V122H185.156ZM251.953 122L224.609 69.5H245.234L273.125 122H251.953ZM314.728 123.641C309.051 123.641 303.947 122.417 299.416 119.969C294.936 117.469 291.421 113.797 288.869 108.953C286.317 104.057 285.041 98.0677 285.041 90.9844V39.5H303.166V88.4062C303.166 94.7083 304.676 99.5 307.697 102.781C310.77 106.01 315.041 107.625 320.509 107.625C324.103 107.625 327.332 106.896 330.197 105.438C333.061 103.979 335.327 101.688 336.994 98.5625C338.66 95.4375 339.494 91.4271 339.494 86.5312V39.5H357.619V122H339.806V101.297H343.634C340.978 108.589 337.228 114.135 332.384 117.938C327.593 121.74 321.707 123.641 314.728 123.641ZM417.269 123.641C413.727 123.641 410.368 123.12 407.191 122.078C404.014 121.036 401.123 119.474 398.519 117.391C395.967 115.255 393.805 112.599 392.034 109.422H391.878V122H374.066V5.59375H392.191V51.2969H392.347C394.118 48.276 396.253 45.776 398.753 43.7969C401.305 41.8177 404.17 40.3333 407.347 39.3438C410.524 38.3542 413.883 37.8594 417.425 37.8594C424.508 37.8594 430.706 39.6562 436.019 43.25C441.383 46.8438 445.55 51.8698 448.519 58.3281C451.54 64.7865 453.05 72.2344 453.05 80.6719C453.05 89.2135 451.566 96.7135 448.597 103.172C445.628 109.63 441.461 114.656 436.097 118.25C430.784 121.844 424.508 123.641 417.269 123.641ZM413.284 108.328C417.555 108.328 421.279 107.26 424.456 105.125C427.685 102.99 430.185 99.8646 431.956 95.75C433.779 91.6354 434.691 86.6094 434.691 80.6719C434.691 74.7344 433.779 69.7344 431.956 65.6719C430.185 61.5573 427.685 58.4323 424.456 56.2969C421.279 54.1615 417.555 53.0938 413.284 53.0938C408.805 53.0938 404.899 54.2396 401.566 56.5312C398.232 58.8229 395.654 62.026 393.831 66.1406C392.008 70.2552 391.097 75.099 391.097 80.6719C391.097 86.2448 392.008 91.1146 393.831 95.2812C395.654 99.3958 398.232 102.599 401.566 104.891C404.899 107.182 408.805 108.328 413.284 108.328ZM465.591 122V39.5H483.716V122H465.591ZM465.278 23.6406V5.59375H484.106V23.6406H465.278ZM575.163 154.656H557.038V109.578H556.803C555.032 112.703 552.871 115.307 550.319 117.391C547.819 119.474 545.032 121.036 541.959 122.078C538.886 123.12 535.527 123.641 531.881 123.641C524.746 123.641 518.496 121.844 513.131 118.25C507.767 114.656 503.6 109.63 500.631 103.172C497.663 96.7135 496.178 89.2135 496.178 80.6719C496.178 72.2344 497.663 64.7865 500.631 58.3281C503.652 51.8698 507.845 46.8438 513.209 43.25C518.574 39.6562 524.772 37.8594 531.803 37.8594C535.397 37.8594 538.782 38.3542 541.959 39.3438C545.189 40.3333 548.079 41.8177 550.631 43.7969C553.235 45.724 555.397 48.1979 557.116 51.2188H557.35V39.5H575.163V154.656ZM535.944 108.328C540.423 108.328 544.329 107.182 547.663 104.891C550.996 102.599 553.574 99.3958 555.397 95.2812C557.22 91.1146 558.131 86.2448 558.131 80.6719C558.131 75.099 557.22 70.2552 555.397 66.1406C553.574 62.026 550.996 58.8229 547.663 56.5312C544.329 54.2396 540.423 53.0938 535.944 53.0938C531.725 53.0938 528.001 54.1615 524.772 56.2969C521.543 58.4323 519.017 61.5573 517.194 65.6719C515.423 69.7344 514.538 74.7344 514.538 80.6719C514.538 86.6094 515.423 91.6354 517.194 95.75C519.017 99.8646 521.543 102.99 524.772 105.125C528.001 107.26 531.725 108.328 535.944 108.328ZM642.469 123.875C632.156 123.875 622.911 121.375 614.734 116.375C606.609 111.323 600.229 104.292 595.594 95.2812C590.958 86.2708 588.641 75.8021 588.641 63.875C588.641 51.8438 590.958 41.3229 595.594 32.3125C600.229 23.25 606.609 16.2188 614.734 11.2188C622.911 6.21875 632.156 3.71875 642.469 3.71875C652.885 3.71875 662.13 6.21875 670.203 11.2188C678.328 16.2188 684.708 23.25 689.344 32.3125C694.031 41.3229 696.375 51.8438 696.375 63.875C696.375 75.8542 694.031 86.349 689.344 95.3594C684.708 104.37 678.328 111.375 670.203 116.375C662.13 121.375 652.885 123.875 642.469 123.875ZM642.469 106.688C648.979 106.688 654.865 105.047 660.125 101.766C665.385 98.4323 669.552 93.5625 672.625 87.1562C675.698 80.75 677.234 72.9896 677.234 63.875C677.234 54.7083 675.698 46.9219 672.625 40.5156C669.552 34.0573 665.385 29.1875 660.125 25.9062C654.865 22.5729 648.979 20.9062 642.469 20.9062C635.958 20.9062 630.073 22.5729 624.812 25.9062C619.604 29.1875 615.438 34.0573 612.312 40.5156C609.24 46.9219 607.703 54.7083 607.703 63.875C607.703 72.9896 609.24 80.75 612.312 87.1562C615.438 93.5625 619.604 98.4323 624.812 101.766C630.073 105.047 635.958 106.688 642.469 106.688ZM752.041 123.875C742.614 123.875 734.489 122.286 727.666 119.109C720.895 115.932 715.66 111.375 711.963 105.438C708.317 99.5 706.494 92.4167 706.494 84.1875H725.322C725.322 89.0312 726.39 93.224 728.525 96.7656C730.66 100.255 733.733 102.938 737.744 104.812C741.806 106.688 746.624 107.625 752.197 107.625C757.249 107.625 761.65 106.896 765.4 105.438C769.15 103.979 772.067 101.922 774.15 99.2656C776.285 96.6094 777.353 93.4844 777.353 89.8906C777.353 87.026 776.598 84.526 775.088 82.3906C773.629 80.2552 771.285 78.4062 768.056 76.8438C764.879 75.2292 760.634 73.8229 755.322 72.625L742.666 69.6562C730.999 66.9479 722.431 63.0417 716.963 57.9375C711.546 52.7812 708.838 46.1406 708.838 38.0156C708.838 31.1406 710.582 25.151 714.072 20.0469C717.561 14.8906 722.457 10.8802 728.759 8.01562C735.114 5.15104 742.509 3.71875 750.947 3.71875C759.489 3.71875 766.858 5.20312 773.056 8.17188C779.306 11.1406 784.176 15.3854 787.666 20.9062C791.155 26.4271 793.004 33.0156 793.213 40.6719H775.009C774.593 34.2135 772.223 29.1615 767.9 25.5156C763.577 21.8698 757.874 20.0469 750.791 20.0469C746.311 20.0469 742.327 20.776 738.838 22.2344C735.4 23.6927 732.692 25.6979 730.713 28.25C728.733 30.8021 727.744 33.7708 727.744 37.1562C727.744 39.8646 728.473 42.2083 729.931 44.1875C731.442 46.1667 733.785 47.9115 736.963 49.4219C740.14 50.9323 744.332 52.3125 749.541 53.5625L761.65 56.375C767.64 57.7292 772.796 59.3958 777.119 61.375C781.442 63.3542 785.009 65.6719 787.822 68.3281C790.686 70.9323 792.796 73.9531 794.15 77.3906C795.556 80.776 796.259 84.5781 796.259 88.7969C796.259 95.8802 794.436 102.052 790.791 107.312C787.197 112.573 782.093 116.661 775.478 119.578C768.864 122.443 761.051 123.875 752.041 123.875Z"/></svg></span></a><nav><a href="/">Fleet Manager</a><a href="/robots/">Robotic Fleet</a><a href="/butler/">AI Butler</a><a href="/market/">Resort Market Overview</a><a href="/catalog/">Robotic Market Overview</a><a href="/demo/">Live demo</a><a href="/proforma/">Proforma</a><a href="/pipeline/">Pipeline</a></nav><details><summary class="on">More</summary><div class="menu"><span class="ov"></span><a href="/home/">Landing</a><a href="/landing-2/">Landing 2</a><a href="/landing-3/" class="on">Landing 3</a><a href="/particles/">Particles</a><a href="/simulation/">Simulation</a></div></details></div></template></div>
+<script>(function () {
+  var h = document.currentScript.previousElementSibling, t = h.querySelector('template');
+  if (t) { h.attachShadow({ mode: 'open' }).appendChild(t.content); t.remove(); }            // a browser without declarative shadow DOM
+  var r = h.shadowRoot, nav = r.querySelector('nav'), d = r.querySelector('details'), ov = r.querySelector('.ov'), sum = r.querySelector('summary'),
+      on = r.querySelector('a.on'), here = on ? on.getAttribute('href') : '', inMore = sum.className === 'on';
+  var m = document.createElement('div'); m.style.cssText = 'position:absolute;top:-99px;width:50px;height:50px;overflow:scroll';
+  document.documentElement.appendChild(m); h.style.setProperty('--sb', (m.offsetWidth - m.clientWidth) + 'px'); m.remove();   // classic scrollbar width (0 for overlay scrollbars)
+  function fit() {                                                                            // tabs that do not fit go to «More»; none is clipped
+    var a = [].slice.call(nav.children), i;
+    a.forEach(function (x) { x.hidden = false; }); ov.textContent = '';
+    for (i = a.length - 1; i >= 0 && nav.scrollWidth > nav.clientWidth + 1; i--) { ov.insertBefore(a[i].cloneNode(true), ov.firstChild); a[i].hidden = true; }
+    sum.className = inMore || ov.querySelector('.on') ? 'on' : '';
+  }
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(nav); else addEventListener('resize', fit);
+  document.addEventListener('click', function (e) { if (e.target !== h) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  // one tab list for all pages: a page that the browser kept from an older build takes the current tabs from /nav.json
+  fetch('/nav.json', { cache: 'no-store' }).then(function (x) { return x.json(); }).then(function (n) {
+    var html = function (l) { return l.map(function (x) { return '<a href="' + x[0] + '"' + (x[0] === here ? ' class="on"' : '') + '>' + x[1] + '</a>'; }).join(''); },
+        a = html(n.items), b = html(n.more), cur = [].map.call(nav.children, function (x) { var c = x.cloneNode(true); c.hidden = false; c.removeAttribute('hidden'); return c.outerHTML; }).join(''),
+        old = [].map.call(r.querySelectorAll('.menu > a'), function (x) { return x.outerHTML; }).join('');
+    if (cur === a && old === b) return;
+    nav.innerHTML = a; [].forEach.call(r.querySelectorAll('.menu > a'), function (x) { x.remove(); }); ov.insertAdjacentHTML('afterend', b);
+    inMore = n.more.some(function (x) { return x[0] === here; }); fit();
+  }).catch(function () {});
+})();</script><script type="speculationrules">{"prefetch": [{"source": "list", "urls": ["/", "/robots/", "/butler/", "/market/", "/catalog/", "/demo/", "/proforma/", "/pipeline/"]}]}</script>
+
+<header class="hero" id="top">
+  <div class="sl on"><video muted playsinline preload="auto" data-a="video" data-poster="poster"></video></div>
+  <div class="sl"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></div>
+  <div class="sl"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></div>
+  <div class="sl"><img data-a="aerial" alt="A drone washes the solar panels on a resort roof"></div>
+  <div class="tx"><div class="w">
+    <h1>Robotics solutions <br>for hospitality operations</h1>
+    <p>A platform that manages a shared robotics fleet working across multiple operators and services.</p>
+  </div></div>
+  <!-- the landing's own header (founder 2026-12-13): the landing is designed as a separate site, the site nav above it is a working shell. Logo top left over the picture, the «Book a demo» button top right (founder 2026-12-13) -->
+  <div class="bar"><div class="w">
+    <a class="lg" href="#top" aria-label="RubiqOS"><span class="logo" role="img" aria-label="RubiqOS"><svg class="logo__mark" viewBox="0 0 133 125" fill="currentColor" aria-hidden="true"><path d="M52.166 95.6748C53.8226 95.6751 55.166 97.0181 55.166 98.6748V118.344C55.1658 120 53.8225 121.343 52.166 121.344H32.4971C30.8404 121.344 29.4973 120 29.4971 118.344V98.6748C29.4971 97.018 30.8402 95.6748 32.4971 95.6748H52.166ZM103.503 95.6748C105.16 95.6748 106.503 97.018 106.503 98.6748V118.344C106.503 120 105.16 121.344 103.503 121.344H83.834C82.1774 121.344 80.8342 120 80.834 118.344V98.6748C80.834 97.018 82.1772 95.6749 83.834 95.6748H103.503ZM26.4971 49.8379C28.1539 49.8379 29.4971 51.181 29.4971 52.8379V72.5059C29.4971 74.1627 28.1539 75.5058 26.4971 75.5059H6.82812C5.17134 75.5058 3.82812 74.1627 3.82812 72.5059V52.8379C3.82813 51.1811 5.17134 49.838 6.82812 49.8379H26.4971ZM77.835 49.8379C79.4916 49.8382 80.835 51.1812 80.835 52.8379V72.5059C80.835 74.1626 79.4916 75.5056 77.835 75.5059H58.166C56.5092 75.5059 55.166 74.1627 55.166 72.5059V52.8379C55.166 51.181 56.5092 49.8379 58.166 49.8379H77.835ZM129.172 49.8379C130.829 49.8379 132.172 51.181 132.172 52.8379V72.5059C132.172 74.1627 130.829 75.5059 129.172 75.5059H109.503C107.846 75.5057 106.503 74.1626 106.503 72.5059V52.8379C106.503 51.1811 107.846 49.838 109.503 49.8379H129.172ZM52.166 4C53.8225 4.00026 55.1658 5.3435 55.166 7V26.6689C55.166 28.3256 53.8226 29.6687 52.166 29.6689H32.4971C30.8402 29.6689 29.4971 28.3258 29.4971 26.6689V7C29.4973 5.34334 30.8404 4 32.4971 4H52.166ZM103.503 4C105.16 4 106.503 5.34334 106.503 7V26.6689C106.503 28.3258 105.16 29.6689 103.503 29.6689H83.834C82.1772 29.6688 80.834 28.3257 80.834 26.6689V7C80.8342 5.34341 82.1774 4.00012 83.834 4H103.503Z"/></svg><svg class="logo__word" viewBox="185 0 612 125" fill="currentColor" aria-hidden="true"><path d="M185.156 122V5.59375H230C238.438 5.59375 245.729 7.10417 251.875 10.125C258.021 13.0938 262.76 17.3385 266.094 22.8594C269.427 28.3281 271.094 34.8125 271.094 42.3125C271.094 49.8125 269.323 56.2969 265.781 61.7656C262.292 67.2344 257.37 71.4531 251.016 74.4219C244.661 77.3385 237.24 78.7969 228.75 78.7969H196.25V62.8594H229.141C233.932 62.8594 238.047 62.026 241.484 60.3594C244.974 58.6927 247.656 56.3229 249.531 53.25C251.406 50.1771 252.344 46.5312 252.344 42.3125C252.344 38.0938 251.406 34.474 249.531 31.4531C247.656 28.3802 244.974 26.0104 241.484 24.3438C237.995 22.6771 233.828 21.8438 228.984 21.8438H204.141V122H185.156ZM251.953 122L224.609 69.5H245.234L273.125 122H251.953ZM314.728 123.641C309.051 123.641 303.947 122.417 299.416 119.969C294.936 117.469 291.421 113.797 288.869 108.953C286.317 104.057 285.041 98.0677 285.041 90.9844V39.5H303.166V88.4062C303.166 94.7083 304.676 99.5 307.697 102.781C310.77 106.01 315.041 107.625 320.509 107.625C324.103 107.625 327.332 106.896 330.197 105.438C333.061 103.979 335.327 101.688 336.994 98.5625C338.66 95.4375 339.494 91.4271 339.494 86.5312V39.5H357.619V122H339.806V101.297H343.634C340.978 108.589 337.228 114.135 332.384 117.938C327.593 121.74 321.707 123.641 314.728 123.641ZM417.269 123.641C413.727 123.641 410.368 123.12 407.191 122.078C404.014 121.036 401.123 119.474 398.519 117.391C395.967 115.255 393.805 112.599 392.034 109.422H391.878V122H374.066V5.59375H392.191V51.2969H392.347C394.118 48.276 396.253 45.776 398.753 43.7969C401.305 41.8177 404.17 40.3333 407.347 39.3438C410.524 38.3542 413.883 37.8594 417.425 37.8594C424.508 37.8594 430.706 39.6562 436.019 43.25C441.383 46.8438 445.55 51.8698 448.519 58.3281C451.54 64.7865 453.05 72.2344 453.05 80.6719C453.05 89.2135 451.566 96.7135 448.597 103.172C445.628 109.63 441.461 114.656 436.097 118.25C430.784 121.844 424.508 123.641 417.269 123.641ZM413.284 108.328C417.555 108.328 421.279 107.26 424.456 105.125C427.685 102.99 430.185 99.8646 431.956 95.75C433.779 91.6354 434.691 86.6094 434.691 80.6719C434.691 74.7344 433.779 69.7344 431.956 65.6719C430.185 61.5573 427.685 58.4323 424.456 56.2969C421.279 54.1615 417.555 53.0938 413.284 53.0938C408.805 53.0938 404.899 54.2396 401.566 56.5312C398.232 58.8229 395.654 62.026 393.831 66.1406C392.008 70.2552 391.097 75.099 391.097 80.6719C391.097 86.2448 392.008 91.1146 393.831 95.2812C395.654 99.3958 398.232 102.599 401.566 104.891C404.899 107.182 408.805 108.328 413.284 108.328ZM465.591 122V39.5H483.716V122H465.591ZM465.278 23.6406V5.59375H484.106V23.6406H465.278ZM575.163 154.656H557.038V109.578H556.803C555.032 112.703 552.871 115.307 550.319 117.391C547.819 119.474 545.032 121.036 541.959 122.078C538.886 123.12 535.527 123.641 531.881 123.641C524.746 123.641 518.496 121.844 513.131 118.25C507.767 114.656 503.6 109.63 500.631 103.172C497.663 96.7135 496.178 89.2135 496.178 80.6719C496.178 72.2344 497.663 64.7865 500.631 58.3281C503.652 51.8698 507.845 46.8438 513.209 43.25C518.574 39.6562 524.772 37.8594 531.803 37.8594C535.397 37.8594 538.782 38.3542 541.959 39.3438C545.189 40.3333 548.079 41.8177 550.631 43.7969C553.235 45.724 555.397 48.1979 557.116 51.2188H557.35V39.5H575.163V154.656ZM535.944 108.328C540.423 108.328 544.329 107.182 547.663 104.891C550.996 102.599 553.574 99.3958 555.397 95.2812C557.22 91.1146 558.131 86.2448 558.131 80.6719C558.131 75.099 557.22 70.2552 555.397 66.1406C553.574 62.026 550.996 58.8229 547.663 56.5312C544.329 54.2396 540.423 53.0938 535.944 53.0938C531.725 53.0938 528.001 54.1615 524.772 56.2969C521.543 58.4323 519.017 61.5573 517.194 65.6719C515.423 69.7344 514.538 74.7344 514.538 80.6719C514.538 86.6094 515.423 91.6354 517.194 95.75C519.017 99.8646 521.543 102.99 524.772 105.125C528.001 107.26 531.725 108.328 535.944 108.328ZM642.469 123.875C632.156 123.875 622.911 121.375 614.734 116.375C606.609 111.323 600.229 104.292 595.594 95.2812C590.958 86.2708 588.641 75.8021 588.641 63.875C588.641 51.8438 590.958 41.3229 595.594 32.3125C600.229 23.25 606.609 16.2188 614.734 11.2188C622.911 6.21875 632.156 3.71875 642.469 3.71875C652.885 3.71875 662.13 6.21875 670.203 11.2188C678.328 16.2188 684.708 23.25 689.344 32.3125C694.031 41.3229 696.375 51.8438 696.375 63.875C696.375 75.8542 694.031 86.349 689.344 95.3594C684.708 104.37 678.328 111.375 670.203 116.375C662.13 121.375 652.885 123.875 642.469 123.875ZM642.469 106.688C648.979 106.688 654.865 105.047 660.125 101.766C665.385 98.4323 669.552 93.5625 672.625 87.1562C675.698 80.75 677.234 72.9896 677.234 63.875C677.234 54.7083 675.698 46.9219 672.625 40.5156C669.552 34.0573 665.385 29.1875 660.125 25.9062C654.865 22.5729 648.979 20.9062 642.469 20.9062C635.958 20.9062 630.073 22.5729 624.812 25.9062C619.604 29.1875 615.438 34.0573 612.312 40.5156C609.24 46.9219 607.703 54.7083 607.703 63.875C607.703 72.9896 609.24 80.75 612.312 87.1562C615.438 93.5625 619.604 98.4323 624.812 101.766C630.073 105.047 635.958 106.688 642.469 106.688ZM752.041 123.875C742.614 123.875 734.489 122.286 727.666 119.109C720.895 115.932 715.66 111.375 711.963 105.438C708.317 99.5 706.494 92.4167 706.494 84.1875H725.322C725.322 89.0312 726.39 93.224 728.525 96.7656C730.66 100.255 733.733 102.938 737.744 104.812C741.806 106.688 746.624 107.625 752.197 107.625C757.249 107.625 761.65 106.896 765.4 105.438C769.15 103.979 772.067 101.922 774.15 99.2656C776.285 96.6094 777.353 93.4844 777.353 89.8906C777.353 87.026 776.598 84.526 775.088 82.3906C773.629 80.2552 771.285 78.4062 768.056 76.8438C764.879 75.2292 760.634 73.8229 755.322 72.625L742.666 69.6562C730.999 66.9479 722.431 63.0417 716.963 57.9375C711.546 52.7812 708.838 46.1406 708.838 38.0156C708.838 31.1406 710.582 25.151 714.072 20.0469C717.561 14.8906 722.457 10.8802 728.759 8.01562C735.114 5.15104 742.509 3.71875 750.947 3.71875C759.489 3.71875 766.858 5.20312 773.056 8.17188C779.306 11.1406 784.176 15.3854 787.666 20.9062C791.155 26.4271 793.004 33.0156 793.213 40.6719H775.009C774.593 34.2135 772.223 29.1615 767.9 25.5156C763.577 21.8698 757.874 20.0469 750.791 20.0469C746.311 20.0469 742.327 20.776 738.838 22.2344C735.4 23.6927 732.692 25.6979 730.713 28.25C728.733 30.8021 727.744 33.7708 727.744 37.1562C727.744 39.8646 728.473 42.2083 729.931 44.1875C731.442 46.1667 733.785 47.9115 736.963 49.4219C740.14 50.9323 744.332 52.3125 749.541 53.5625L761.65 56.375C767.64 57.7292 772.796 59.3958 777.119 61.375C781.442 63.3542 785.009 65.6719 787.822 68.3281C790.686 70.9323 792.796 73.9531 794.15 77.3906C795.556 80.776 796.259 84.5781 796.259 88.7969C796.259 95.8802 794.436 102.052 790.791 107.312C787.197 112.573 782.093 116.661 775.478 119.578C768.864 122.443 761.051 123.875 752.041 123.875Z"/></svg></span></a>
+    <a class="cta" href="#contact">Book a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></div>
+</header>
+
+<main>
+<section class="num fig" id="opportunity">
+  <div class="w">
+    <div class="rv">
+      <p class="eb">Opportunity</p>
+      <h2>Reduce your property operating <br class="dk">cost by <em>up to 20%</em></h2>
+    </div>
+    <!-- three figures behind the statement, three horizontal cards in one line: figure, short heading, description (founder 2026-12-13). Robot figure -80% is the founder's; no sources line -->
+    <div class="st">
+      <div class="rv"><p class="v">~35<sup>%</sup></p><h3>Labour cost</h3><p>Share of hotel revenue, the largest cost line.</p></div>
+      <div class="rv"><p class="v">+60<sup>%</sup></p><h3>Wage growth</h3><p>Hourly earnings in hospitality since 2015.</p></div>
+      <div class="rv"><p class="v">−80<sup>%</sup></p><h3>Robot price</h3><p>Average robot unit price over the past decade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sol" id="solutions">
+  <div class="w pin"><div class="stage">
+    <div class="hdx hd rv"><div><p class="eb">Solutions</p><h2>Integrated robotics solution for resorts</h2></div>
+      <p class="lead">We do not manufacture robots. We select, integrate and manage proven robots across multiple operational domains.</p></div>
+    <div class="grid">
+      <div class="scn rv"><figure class="sh"><img data-a="mobility" alt="Guests ride an autonomous shuttle through the resort"></figure><div class="cp"><h3>Guest mobility</h3><p>On-demand autonomous transport for guests and their luggage, on land and on water.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></svg>Autonomous buggies</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 17h-2v-11a1 1 0 0 1 1 -1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8"/><path d="M16 5l1.5 7l4.5 0"/><path d="M2 10l15 0"/><path d="M7 5l0 5"/><path d="M12 5l0 5"/></svg>Autonomous shuttles</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h14.4a3 3 0 0 0 2.5 -1.34l3.1 -4.66h-6.23a4 4 0 0 0 -1.49 .29l-3.56 1.42a4 4 0 0 1 -1.49 .29h-5.73l-1.5 4"/><path d="M6 13l1.5 -5"/><path d="M6 8h8l2 3"/></svg>Autonomous boats</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -10"/><path d="M9 6v-1a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v1"/><path d="M6 10h12"/><path d="M6 16h12"/><path d="M9 20v1"/><path d="M15 20v1"/></svg>Luggage carts</li></ul></div></div>
+      <div class="scn rv"><figure class="sh"><img data-a="logistics" alt="Autonomous mobile robots carry crates across the service yard"></figure><div class="cp"><h3>Logistics and warehouse</h3><p>Goods flow from the receiving dock to the point of use without manual handling.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-13l9 -4l9 4v13"/><path d="M13 13h4v8h-10v-6h6"/><path d="M13 21v-9a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v3"/></svg>Automated storage with picking robots</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M12 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 17l5 0"/><path d="M3 17v-6h13v6"/><path d="M5 11v-4h4"/><path d="M9 11v-6h4l3 6"/><path d="M22 15h-3v-10"/><path d="M16 13l3 0"/></svg>Autonomous forklifts</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -4"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/></svg>Autonomous mobile robots (AMRs)</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12l0 9"/><path d="M12 12l-8 -4.5"/><path d="M16 5.25l-8 4.5"/></svg>Autonomous delivery bots</li></ul></div></div>
+      <div class="scn rv"><figure class="sh"><img data-a="outdoor" alt="Autonomous machines clean and maintain the resort grounds"></figure><div class="cp"><h3>Cleaning and maintenance</h3><p>Indoor and outdoor cleaning, grounds upkeep and asset maintenance performed by autonomous machines.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1 -18 0a9 9 0 0 1 18 0"/><path d="M14 9a2 2 0 1 1 -4 0a2 2 0 0 1 4 0"/><path d="M12 16h.01"/></svg>Indoor cleaning and laundry</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></svg>Outdoor cleaning and waste collection</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M7 15l0 .01"/><path d="M17 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M10.5 17l6.5 0"/><path d="M20 15.2v-4.2a1 1 0 0 0 -1 -1h-6l-2 -5h-6v6.5"/><path d="M18 5h-1a1 1 0 0 0 -1 1v4"/></svg>Lawn mowing and beach cleaning</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M2 16a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M15 12v-7.5a1.5 1.5 0 0 1 3 0"/><path d="M9 12v-7.5a1.5 1.5 0 0 0 -3 0"/><path d="M15 5l-6 0"/><path d="M9 10l6 0"/></svg>Pool maintenance</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.28 14h15.44a1 1 0 0 0 .97 -1.243l-1.5 -6a1 1 0 0 0 -.97 -.757h-12.44a1 1 0 0 0 -.97 .757l-1.5 6a1 1 0 0 0 .97 1.243"/><path d="M4 10h16"/><path d="M10 6l-1 8"/><path d="M14 6l1 8"/><path d="M12 14v4"/><path d="M7 18h10"/></svg>Facade and solar panel cleaning</li></ul></div></div>
+      <div class="scn rv"><figure class="sh"><img data-a="marina" alt="Autonomous electric boats at the resort marina"></figure><div class="cp"><h3>Marina operations</h3><p>Autonomous vessel handling and berth services.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v12m-8 -8a8 8 0 0 0 16 0m1 0h-2m-14 0h-2"/><path d="M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>Autonomous boats and berths</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10h4v4h-4l0 -4"/><path d="M10 10l-3.5 -3.5"/><path d="M9.96 6a3.5 3.5 0 1 0 -3.96 3.96"/><path d="M14 10l3.5 -3.5"/><path d="M18 9.96a3.5 3.5 0 1 0 -3.96 -3.96"/><path d="M14 14l3.5 3.5"/><path d="M14.04 18a3.5 3.5 0 1 0 3.96 -3.96"/><path d="M10 14l-3.5 3.5"/><path d="M6 14.04a3.5 3.5 0 1 0 3.96 3.96"/></svg>Cleaning and inspection drones</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054"/><path d="M4 20l3.5 -3.5"/><path d="M15 4l-3.5 3.5"/><path d="M20 9l-3.5 3.5"/></svg>Power, water, fuel and provisions supplied to the berth</li></ul></div></div>
+      <div class="scn rv"><figure class="sh"><img data-a="fb" alt="A room-service delivery robot on a covered resort walkway"></figure><div class="cp"><h3>F&amp;B and room service</h3><p>Back-of-house kitchen automation and in-room delivery.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 10a1.5 1.5 0 0 1 -1.5 -1.5a5.5 5.5 0 0 1 11 0v10.5a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-2c0 -1.38 .71 -2.444 1.88 -3.175l4.424 -2.765c1.055 -.66 1.696 -1.316 1.696 -2.56a2.5 2.5 0 1 0 -5 0a1.5 1.5 0 0 1 -1.5 1.5"/></svg>Room service delivery robots</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3"/></svg>Kitchen automation</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.486 8.965c.168 .02 .34 .033 .514 .035c.79 .009 1.539 -.178 2 -.5c.461 -.32 1.21 -.507 2 -.5c.79 -.007 1.539 .18 2 .5c.461 .322 1.21 .509 2 .5c.79 .009 1.539 -.178 2 -.5c.461 -.32 1.21 -.507 2 -.5c.79 -.007 1.539 .18 2 .5c.461 .322 1.21 .509 2 .5c.17 0 .339 -.014 .503 -.034"/><path d="M3 6l1.721 10.329a2 2 0 0 0 1.973 1.671h10.612a2 2 0 0 0 1.973 -1.671l1.721 -10.329"/></svg>Dishwashing automation</li></ul></div></div>
+      <div class="scn rv"><figure class="sh"><img data-a="safety" alt="A surveillance drone over the resort beach and a patrol robot on the promenade"></figure><div class="cp"><h3>Safety and security</h3><p>Autonomous monitoring of beaches, water and the resort perimeter.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M15 15l3.35 3.35"/><path d="M9 15l-3.35 3.35"/><path d="M5.65 5.65l3.35 3.35"/><path d="M18.35 5.65l-3.35 3.35"/></svg>Lifeguard and surveillance drones</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.69 7.44a6.973 6.973 0 0 0 -1.69 4.56c0 1.747 .64 3.345 1.699 4.571"/><path d="M2 9.504c7.715 8.647 14.75 10.265 20 2.498c-5.25 -7.761 -12.285 -6.142 -20 2.504"/><path d="M18 11v.01"/><path d="M11.5 10.5c-.667 1 -.667 2 0 3"/></svg>Shark monitoring</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"/><path d="M15 19l2 2l4 -4"/></svg>Perimeter patrol robots</li></ul></div></div>
+    </div>
+  </div></div>
+</section>
+<!-- partners sit under Solutions: five logos in one row (founder 2026-12-13) -->
+<section class="par" id="partners">
+  <div class="w rv">
+    <p class="eb">Partners</p><h2>Work with leaders</h2>
+    <div class="lg">
+      <div>
+        <span style="--nw:350;--x:1;--y:59;--w:347;--h:57;--s:0.528"><img data-a="robotcom" loading="lazy" alt="Robot.com"></span>
+        <span style="--nw:570;--x:158;--y:250;--w:257;--h:74;--s:0.543"><img data-a="inorbit" loading="lazy" alt="InOrbit"></span>
+        <span style="--nw:246;--x:24;--y:32;--w:204;--h:113;--s:0.486"><img data-a="xlab" loading="lazy" alt="X Lab"></span>
+        <span style="--nw:438;--x:15;--y:12;--w:413;--h:57;--s:0.56"><img data-a="rayon" loading="lazy" alt="Rayon"></span>
+        <span style="--nw:102;--x:0;--y:0;--w:102;--h:20;--s:1.5"><img data-a="veeroute" loading="lazy" alt="Veeroute"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="w">
+    <div class="hd rv">
+      <div><p class="eb">How it works</p><h2>Fleet orchestration platform</h2></div>
+      <p class="lead">RubiqOS runs the whole fleet as a single department. Tasks from operators and resort services arrive as one stream and are dispatched across the robots.</p>
+    </div>
+    <div class="flow rv" id="flow" role="img" aria-label="Diagram: the hotel, warehouse, marina, restaurant and other operators send tasks to RubiqOS. RubiqOS, a platform of nine modules (schedule, allocate, navigation, execute, fleet state, traffic, work log, performance, site use), assigns them to shuttles, mobile robots, boats, drones and cleaning robots."></div>
+    <div class="ben">
+      <div class="rv"><span>01 / INTEGRATION</span><h3>Single control tower</h3><p>RubiqOS integrates every operator system (PMS, ERP, POS, MMS, BMS) and every robot fleet across the resort into one platform through open APIs. The result is a single control tower to monitor and manage the whole fleet, across all operators and vendors.</p></div>
+      <div class="rv"><span>02 / ORCHESTRATION</span><h3>Shared fleet</h3><p>RubiqOS analyses incoming tasks from all operators and optimises their execution: priority, sequence, time window, routing and fleet allocation. One robot serves several operators, which raises utilisation and reduces the fleet size.</p></div>
+      <div class="rv"><span>03 / EXECUTION</span><h3>Interchangeable, field-proven robots</h3><p>Each task is dispatched to a specific robot, tracked to completion and logged. Exceptions are escalated to staff. We deploy only solutions proven in operation. Any robot can be replaced or upgraded with no vendor lock-in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="app" id="approach">
+  <div class="w">
+    <div class="rv"><p class="eb">Our approach</p><h2>Core principles</h2></div>
+    <ol class="pr">
+      <li class="rv"><span>01</span><h3>People serve people</h3><p>Hospitality is delivered by people. When your staff spend the day firefighting, the guest suffers. We automate repetitive back-of-house operations to free your staff for guest care.</p></li>
+      <li class="rv"><span>02</span><h3>Proven solutions only</h3><p>Robotics is a frontier technology, and it matures unevenly. We deploy only solutions that have proven their reliability and their return in live operations.</p></li>
+      <li class="rv"><span>03</span><h3>Integration is key</h3><p>A robot does not work on its own. Bought off the shelf, it does not deliver the saving. It has to be integrated into the operations, the environment and all property systems.</p></li>
+      <li class="rv"><span>04</span><h3>Single platform</h3><p>RubiqOS integrates every resort system and manages a shared fleet that works for all operators and services on the property.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="lau" id="launch">
+  <div class="w">
+    <div class="rv"><p class="eb">Process</p><h2>How we launch</h2></div>
+    <div class="st rv">
+      <div class="s">
+        <span>01</span>
+        <div class="hd">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+          <h3>Plan</h3><div class="tl"></div>
+        </div>
+        <p>A business case for your property: scope, investment, saving and payback.</p>
+      </div>
+      <div class="s">
+        <span>02</span>
+        <div class="hd">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg>
+          <h3>Design</h3><div class="tl"></div>
+        </div>
+        <p>The fleet integrated into your design, infrastructure and systems.</p>
+      </div>
+      <div class="s">
+        <span>03</span>
+        <div class="hd">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+          <h3>Pilot</h3><div class="tl"></div>
+        </div>
+        <p>One department live, measured against your baseline.</p>
+      </div>
+      <div class="s">
+        <span>04</span>
+        <div class="hd">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+          <h3>Deploy</h3><div class="tl"></div>
+        </div>
+        <p>Phased rollout, with the fleet operated and maintained as a service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rec fig" id="record">
+  <div class="w">
+    <div class="rv">
+      <p class="eb">Proof</p>
+      <h2>Case studies</h2>
+    </div>
+    <div class="st">
+      <div class="rv"><span>Resort</span><h3>Private island resort</h3><p>Automation designed in at the concept stage across a destination with 30+ operators.</p>
+        <dl><div><dt>Guests</dt><dd>1,500</dd></div><div><dt>Operating expenditure</dt><dd>$140M</dd></div><div><dt>Saving identified</dt><dd class="hi">$27M</dd></div></dl></div>
+      <div class="rv"><span>Retail</span><h3>Retail chain</h3><p>Fleet architecture for back-of-house delivery in live urban conditions.</p>
+        <dl><div><dt>Robots</dt><dd>300</dd></div><div><dt>Locations</dt><dd>2,000</dd></div><div><dt>Estimated annual saving</dt><dd class="hi">€6.7M</dd></div></dl></div>
+      <div class="rv"><span>Hotel</span><h3>City hotel</h3><p>Automation audit and business case: operations to automate and the net saving.</p>
+        <dl><div><dt>Rooms</dt><dd>270</dd></div><div><dt>Operating expenditure</dt><dd>£10M</dd></div><div><dt>Saving identified</dt><dd class="hi">£900K</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="end" id="contact" aria-label="Book a demo">
+  <img data-a="coast" loading="lazy" alt="">
+  <div class="w rv">
+    <p class="eb">Next step</p>
+    <h2>Optimise your operating plan</h2>
+    <p class="lead">We analyse your operating plan and propose an automation solution tailored to your operations, with a cost-benefit analysis: fleet size, investment, annual saving and payback period.</p>
+    <button type="button" class="open" id="leadOpen" aria-haspopup="dialog">Book a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <!-- the lead form opens from the button (founder 2026-12-13): the block itself shows the button only -->
+  <dialog id="leadDlg" aria-labelledby="leadTtl">
+    <button type="button" class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h3 id="leadTtl">Book a demo</h3>
+    <form id="lead" action="https://formsubmit.co/hello@rubiqos.com" method="POST" novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="email" name="email" required placeholder="name@company.com" autocomplete="email" aria-label="Your email">
+      <select name="role" aria-label="Who you are"><option value="Resort developer / operator">Resort developer / operator</option><option value="Robot maker">Robot maker</option><option value="Investor">Investor</option><option value="Other">Other</option></select>
+      <button type="submit">Send</button>
+      <p class="ms" aria-live="polite"></p>
+    </form>
+  </dialog>
+</section>
+</main>
+
+<footer class="foot"><div class="w"><span>RubiqOS · Robotics solutions for hospitality operations</span><a href="mailto:hello@rubiqos.com">hello@rubiqos.com</a></div></footer>
+
+<script>
+(function () {
+  // The one place for the picture addresses (the company's own site rubiqos.com).
+  var B = 'https://rubiqos.com', A = B + '/_astro/', ASSET = {
+    video: B + '/video/rubiqos-pool-1080p.mp4', poster: B + '/video/rubiqos-pool-poster.jpg',
+    fb: '/landing/solutions-fb.webp', safety: '/landing/solutions-safety.webp',   // generated 2026-12-13, local files in landing/
+    mobility: A + 'solutions-mobility.Dozh_A9G_c3S1s.webp', outdoor: A + 'solutions-outdoor.B83TqUZ4_Z1aufYL.webp',
+    logistics: A + 'solutions-logistics.CcvWAMmP_Za0BTz.webp', marina: A + 'solutions-marina.oSxiyFJ4_Z9wyHG.webp',
+    indoor: A + 'solutions-indoor.CEr7gKGh_gc232.webp', aerial: A + 'solutions-aerial.B-tplHbY_1iBKii.webp',
+    coast: A + 'resort-coast-dusk.CKixjy1w_Z1GCUij.webp',
+    robotcom: A + 'robot-com.Ccp2TYOn_fgw1R.webp', inorbit: A + 'inorbit.i2daRSyY_Zdm6UC.webp',
+    xlab: A + 'xlab.CBmt39vb_Z1n3iYE.webp', rayon: A + 'rayon.C7Mo2SwD_ZaRA51.webp',
+    veeroute: '/landing/partner-veeroute.svg'   // makers' own logo files, local copies in landing/
+  };
+  document.querySelectorAll('[data-a]').forEach(function (e) { if (e.dataset.poster) e.poster = ASSET[e.dataset.poster]; e.src = ASSET[e.dataset.a]; });
+
+  // hero: scene loop. The video scene is shorter than the clip, so the clip never reaches its last frames.
+  var sl = [].slice.call(document.querySelectorAll('.hero .sl')), bt = [].slice.call(document.querySelectorAll('.hero .ix button')), vid = document.querySelector('.hero video'), cur = 0, tm;
+  function show(i) {
+    cur = (i + sl.length) % sl.length;
+    var t = cur === 0 ? 4400 : 6000;
+    sl.forEach(function (s, k) { s.classList.toggle('on', k === cur); });
+    bt.forEach(function (b, k) { b.classList.remove('on'); b.style.setProperty('--t', t + 'ms'); if (k === cur) { void b.offsetWidth; b.classList.add('on'); } });
+    if (cur === 0 && vid) { try { vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    clearTimeout(tm); tm = setTimeout(function () { show(cur + 1); }, t);
+  }
+  bt.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+  show(0);
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); var s = e.target.closest('section'); if (s) s.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+  document.querySelectorAll('.rv').forEach(function (e) { io.observe(e); });
+
+  // the 14 counts up once
+
+  var c = document.querySelector('[data-count]');
+  if (c && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var done = false, co = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !done) { done = true; var n = +c.dataset.count, t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / 1300); c.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); } }, { threshold: 0.4 });
+    c.textContent = '0'; co.observe(c);
+  }
+
+  // how it works: tasks -> RubiqOS -> robots, with task dots that travel along the lines (drawn for the dark block)
+  var L = ['Accommodation', 'Warehouse', 'Marina', 'Food and beverage', 'Spa and wellness'], R = ['Guest buggies', 'Delivery robots', 'Cleaning robots', 'Robotic mowers', 'Warehouse robots'];
+  // one line icon per operator and per robot type, 24 x 24, in the order of L and R. Library icons only, never hand-drawn (founder 2026-12-13)
+  var LI = ['<path d="M5 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M22 17v-3h-20" /><path d="M2 8v9" /><path d="M12 14h10v-2a3 3 0 0 0 -3 -3h-7v5" />', '<path d="M3 21v-13l9 -4l9 4v13" /><path d="M13 13h4v8h-10v-6h6" /><path d="M13 21v-9a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v3" />', '<path d="M12 9v12m-8 -8a8 8 0 0 0 16 0m1 0h-2m-14 0h-2" /><path d="M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />', '<path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3" />', '<path d="M3 16a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M8 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M4 22l4 -2v-3h12" /><path d="M11 20h9" /><path d="M8 14l3 -2l1 -4c3 1 3 4 3 6" />'];   // Tabler Icons (MIT), paths unchanged: bed, building-warehouse, anchor, tools-kitchen-2, massage
+  var RI = ['<path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" />', '<path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M5 17h-2v-4m-1 -8h11v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" /><path d="M3 9l4 0" />', '<path d="M21 12a9 9 0 1 1 -18 0a9 9 0 0 1 18 0" /><path d="M14 9a2 2 0 1 1 -4 0a2 2 0 0 1 4 0" /><path d="M12 16h.01" />', '<path d="M3 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M7 15l0 .01" /><path d="M17 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M10.5 17l6.5 0" /><path d="M20 15.2v-4.2a1 1 0 0 0 -1 -1h-6l-2 -5h-6v6.5" /><path d="M18 5h-1a1 1 0 0 0 -1 1v4" />', '<path d="M3 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M12 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M7 17l5 0" /><path d="M3 17v-6h13v6" /><path d="M5 11v-4h4" /><path d="M9 11v-6h4l3 6" /><path d="M22 15h-3v-10" /><path d="M16 13l3 0" />'];   // Tabler Icons (MIT), paths unchanged: car, truck-delivery, vacuum-cleaner, tractor, forklift
+  var item = function (x, y, g, t, r, id) {   // r: operators read towards the engine, text right aligned, icon after the name
+    return '<rect x="' + x + '" y="' + (y - bh / 2) + '" width="' + (bw - 1) + '" height="' + bh + '" rx="8" class="nb" id="' + id + '" fill="#1F1D1C" stroke="rgba(255,255,255,.24)"/><g class="oi" transform="translate(' + (r ? x + bw - 43 : x + 20) + ' ' + (y - 11) + ') scale(.9167)">' + g + '</g><text x="' + (r ? x + bw - 55 : x + 54) + '" y="' + (y + 5.5) + '"' + (r ? ' text-anchor="end"' : '') + ' font-size="16" font-weight="500" fill="#fff">' + t + '</text>'; };
+  // centre = the platform as a 3 x 3 block of modules inside one outer contour
+  // one line icon per module, 24 x 24, in the order of M (the names stay in M as the register of the cells)
+  var IC = ['<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', '<path d="M3 12h6l5-6h7M9 12l5 6h7M18 3l3 3-3 3M18 15l3 3-3 3"/>', '<path d="M3 11 21 3l-8 18-2-8z"/>', '<path d="M7 4l12 8-12 8z"/>', '<path d="M2 12h4l3 8 6-16 3 8h4"/>', '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>', '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', '<path d="M5 20V11M12 20V4M19 20v-6"/>', '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'];
+  var M = ['Schedule', 'Allocate', 'Navigation', 'Execute', 'Fleet state', 'Traffic', 'Work log', 'Performance', 'Site use'];
+  // names of the three parts: left column, centre block, right column
+  var T = ['Operators and services', 'RubiqOS engine', 'Shared fleet'];
+  var W = 1200, top = 68, step = 76, bh = 52, bw = 220, cx = 600, cy = top + 2 * step + bh / 2, hf = 100, pad = 10, gap = 6, cs = (2 * hf - 2 * pad - 2 * gap) / 3, s = '';
+  var LN = 'rgba(255,255,255,.2)', DOT = '#D3CECC', ACC = '#3B3B3B';
+  s += '<svg viewBox="0 0 ' + W + ' ' + (top + 4 * step + bh + 8) + '" aria-hidden="true">';
+  for (var i = 0; i < 5; i++) {
+    var y = top + i * step + bh / 2, py = cy + (i - 2) * 12, // bus at the cube = 48 px, a little narrower than one cell (56 px)
+        a = 'M' + bw + ' ' + y + ' C ' + (bw + 110) + ' ' + y + ', ' + (cx - hf - 110) + ' ' + py + ', ' + (cx - hf) + ' ' + py, b = 'M' + (cx + hf) + ' ' + py + ' C ' + (cx + hf + 110) + ' ' + py + ', ' + (W - bw - 110) + ' ' + y + ', ' + (W - bw) + ' ' + y;
+    s += '<path id="fa' + i + '" d="' + a + '" fill="none" stroke="' + LN + '" stroke-width="1"/><path id="fb' + i + '" d="' + b + '" fill="none" stroke="' + LN + '" stroke-width="1"/>';
+  }
+  s += '<g id="fdots"></g>';
+  for (i = 0; i < 5; i++) {
+    y = top + i * step + bh / 2;
+    s += item(1, y, LI[i], L[i], 0, 'nl' + i) + item(W - bw, y, RI[i], R[i], 0, 'nr' + i);
+  }
+  s += '<text class="m" x="' + cx + '" y="' + (cy - hf - 16) + '" text-anchor="middle" font-size="12" letter-spacing="1" fill="' + DOT + '">' + T[1].toUpperCase() + '</text>';
+  s += '<text class="m" x="21" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[0].toUpperCase() + '</text><text class="m" x="' + (W - bw + 20) + '" y="' + (top - 22) + '" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.62)">' + T[2].toUpperCase() + '</text>';
+  s += '<rect x="' + (cx - hf) + '" y="' + (cy - hf) + '" width="' + 2 * hf + '" height="' + 2 * hf + '" rx="8" fill="#1F1D1C" stroke="' + DOT + '" stroke-width="1"/>';   // outer contour as thin as the task lines (founder 2026-12-13)
+  for (var k = 0; k < 9; k++) {
+    var x0 = cx - hf + pad + (k % 3) * (cs + gap), y0 = cy - hf + pad + Math.floor(k / 3) * (cs + gap);
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + cs + '" height="' + cs + '" rx="4" class="c" fill="' + ACC + '"/><g class="ic" transform="translate(' + (x0 + cs / 2 - 12) + ' ' + (y0 + cs / 2 - 12) + ')">' + IC[k] + '</g>';
+  }
+  s += '</svg>';
+  s += '<div class="mob"><div><b>' + T[0] + '</b>' + L.map(function (t, i) { return '<span><svg class="oi" viewBox="0 0 24 24">' + LI[i] + '</svg>' + t + '</span>'; }).join('') + '</div><s>↓</s><b class="cl">' + T[1] + '</b><div class="core">' + IC.map(function (g) { return '<i class="c"><svg class="ic" viewBox="0 0 24 24">' + g + '</svg></i>'; }).join('') + '</div><s>↓</s><div><b>' + T[2] + '</b>' + R.map(function (t, i) { return '<span><svg class="oi" viewBox="0 0 24 24">' + RI[i] + '</svg>' + t + '</span>'; }).join('') + '</div></div>';
+  document.getElementById('flow').innerHTML = s;
+  // the block works like the engine: a task comes in from an operator, the cells Schedule -> Allocate -> Navigation or Traffic -> Execute
+  // switch on one after another, the job leaves to a robot, and on arrival Work log, Performance, Site use record it. Fleet state ticks as telemetry.
+  // Rhythm: a task flies in on a steady beat (accelerating), four cells pop in a quick cascade, the job fans out to one to three robots (decelerating),
+  // each arrival ticks Fleet state and the records. Cells pop fast and fade soft (CSS).
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var svg = document.querySelector('#flow svg'), dg = svg.querySelector('#fdots'), cells = svg.querySelectorAll('rect.c'), mc = document.querySelectorAll('#flow .core i'), cnt = [0, 0, 0, 0, 0, 0, 0, 0, 0], live = 0;
+    var rnd = function (n) { return Math.floor(Math.random() * n); };
+    var lit = function (n, ms) {
+      var set = function () { cells[n].classList.toggle('on', cnt[n] > 0); mc[n].classList.toggle('on', cnt[n] > 0); };
+      cnt[n]++; set(); setTimeout(function () { cnt[n]--; set(); }, ms);
+    };
+    var nc = {}, glow = function (id) { var e = svg.querySelector('#' + id); nc[id] = (nc[id] || 0) + 1; e.classList.add('on'); setTimeout(function () { if (!--nc[id]) e.classList.remove('on'); }, 260); };   // the frame of an operator or a robot lights softly
+    var seq = function (list, gapMs, ms, cb) { list.forEach(function (n, q) { setTimeout(function () { lit(n, ms); }, q * gapMs); }); if (cb) setTimeout(cb, list.length * gapMs); };
+    var travel = function (id, dur, cb, out) {
+      var path = svg.querySelector(id);
+      if (!svg.getBoundingClientRect().width) return setTimeout(cb, dur);
+      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), len = path.getTotalLength(), t0 = performance.now();
+      if (!len) return setTimeout(cb, dur); // path not laid out yet: no dot at the svg origin
+      c.setAttribute('r', 4); c.setAttribute('fill', DOT); c.style.display = 'none'; dg.appendChild(c);
+      (function f(t) { var q = Math.min(1, Math.max(0, (t - t0) / dur)), pt = path.getPointAtLength(len * (out ? 1 - (1 - q) * (1 - q) : q * q)); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.display = pt.x > 1 ? '' : 'none'; if (q < 1) requestAnimationFrame(f); else { c.remove(); cb(); } })(t0);
+    };
+    var task = function (src) {
+      if (live >= 7) return; // no pile-up when the browser holds animation frames back
+      live++; glow('nl' + src);
+      travel('#fa' + src, 900, function () {
+        seq([0, 1, Math.random() < 0.5 ? 2 : 5, 3], 130, 170, function () {
+          var n = 1 + rnd(3), first = rnd(5), left = n;
+          for (var k = 0; k < n; k++) (function (k) {
+            setTimeout(function () {
+              travel('#fb' + (first + k * 2) % 5, 1000, function () { glow('nr' + (first + k * 2) % 5); if (!--left) live--; lit(4, 170); if (!k) seq([6, 7, 8].slice(0, 1 + rnd(3)), 130, 170); }, true);
+            }, k * 150);
+          })(k);
+        });
+      });
+    };
+    /* tasks leave in bursts: 1-3 different operators send with a short lag, so several dots move at once (founder 2026-12-13) */
+    (function loop() {
+      if (!document.hidden) {
+        var q = Math.random(), n = q < 0.25 ? 1 : q < 0.7 ? 2 : 3, first = rnd(5), step = 1 + rnd(4);
+        for (var k = 0; k < n; k++) setTimeout(task, k * (160 + rnd(200)), (first + k * step) % 5);
+      }
+      setTimeout(loop, 1500);
+    })();
+  }
+
+  // contact form: FormSubmit AJAX to hello@rubiqos.com; the mail app opens only if the request fails
+  var f = document.getElementById('lead'), st = f.querySelector('.ms'), btn = f.querySelector('button'), em = f.querySelector('[name=email]'), role = f.querySelector('[name=role]');
+  // the form lives in a dialog: the button of the last block and every «Book a demo» link open it
+  var dlg = document.getElementById('leadDlg');
+  function openLead(e) { if (e) e.preventDefault(); if (dlg.open) return; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); em.focus(); }
+  document.getElementById('leadOpen').addEventListener('click', openLead);
+  [].forEach.call(document.querySelectorAll('a[href="#contact"]'), function (a) { a.addEventListener('click', openLead); });
+  dlg.querySelector('.x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { var r = dlg.getBoundingClientRect(); if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close(); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!em.checkValidity() || !em.value.trim()) { st.textContent = 'Enter a valid email address.'; em.focus(); return; }
+    var data = { email: em.value.trim(), role: role.value, _subject: 'Assessment request (landing)', _captcha: 'false', _template: 'table', _honey: f.querySelector('[name=_honey]').value };
+    btn.disabled = true; st.textContent = 'Sending…';
+    fetch('https://formsubmit.co/ajax/hello@rubiqos.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || String(j.success) !== 'true') throw new Error('send failed'); f.reset(); st.textContent = 'Thank you. We will be in touch within a day.'; btn.disabled = false; })
+      .catch(function () { btn.disabled = false; st.innerHTML = 'The form did not send. Write to <a href="mailto:hello@rubiqos.com?subject=Demo%20request">hello@rubiqos.com</a>.'; });
+  });
+})();
+</script>
+</body>
+</html>
