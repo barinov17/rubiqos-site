@@ -67,12 +67,14 @@
   body.site .err { color: var(--bad); min-height: 1.2em; margin: 0; font-size: 13px; }
   @media (max-width: 760px) { body.site .fg { grid-template-columns: 1fr; } }
 .pipes { display: inline-flex; margin: 0; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; background: var(--card); }
-.pipes button { font: 500 13px var(--body); color: var(--ink); background: none; border: 0; border-left: 1px solid var(--line); padding: 7px 14px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+body.site .pipes button { font: 500 12px/16px var(--body); color: var(--ink); background: none; border: 0; border-left: 1px solid var(--line); padding: 4px 10px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.pipes .pi { display: inline-flex; width: 14px; height: 14px; }
+.pipes .pi svg { width: 14px; height: 14px; }
 .pipes button:first-child { border-left: 0; }
 .pipes button:hover { background: var(--accent-soft); }
 .pipes button.on { background: var(--accent); color: #fff; }
 .pipes button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
-.pipes small { font: 500 11.5px var(--body); opacity: .75; }
+body.site .pipes small { font: 500 11px var(--body); opacity: .75; }
 /* page code (founder 2026-12-15): a courtesy lock like /access/, checked in the browser; it keeps a casual visitor out, it is not security */
 html.lk .wrap { display: none; }
 #lk { display: none; }
@@ -320,12 +322,20 @@ function renderBoard(){
     board.appendChild(colEl);
   });
 }
+/* Lucide icons v0.468.0 (ISC licence), copied from lucide-static: building-2, bot, landmark. */
+var SVG0 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+var PIPE_ICON = {
+  dev:  SVG0+'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>',
+  robo: SVG0+'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',
+  inv:  SVG0+'<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>'
+};
 function renderPipes(){
   var box = $("pipes"); box.textContent="";
   PIPES.forEach(function(p){
     var n = deals.filter(function(d){ return d.pipe===p.id && !d.lost && !isFinal(d); }).length;
+    var ic = h("span",{class:"pi","aria-hidden":"true"}); ic.innerHTML = PIPE_ICON[p.id] || "";
     box.appendChild(h("button",{type:"button",role:"tab",id:"pipe-"+p.id,"aria-selected":p===cur?"true":"false",class:p===cur?"on":null,
-      on:{click:function(){ refocus="pipe-"+p.id; setPipe(p, true); }}},[p.name, h("small",{text:String(n)})]));
+      on:{click:function(){ refocus="pipe-"+p.id; setPipe(p, true); }}},[ic, p.name, h("small",{text:String(n)})]));
   });
 }
 function setPipe(p, push){ cur = p; if(push) history.replaceState(null,"","#"+p.hash); render(); }
