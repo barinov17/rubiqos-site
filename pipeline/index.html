@@ -73,6 +73,14 @@ body.site .pipes button { font: 500 12px/16px var(--body); color: var(--ink); ba
 body.site .pipes button:hover { background: var(--accent-soft); }
 body.site .pipes button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 body.site .pipes button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+/* date field: DD-MM-YYYY text + native calendar (Lucide "calendar", ISC) */
+body.site .dt { position: relative; display: flex; gap: 6px; align-items: center; }
+body.site .dt #f-date { flex: 1; }
+body.site .calb { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r); color: var(--ink); cursor: pointer; }
+body.site .calb:hover { background: var(--accent-soft); }
+body.site .calb svg { width: 16px; height: 16px; }
+body.site #f-pick { position: absolute; right: 0; bottom: 0; width: 32px; height: 32px; opacity: 0; pointer-events: none; padding: 0; border: 0; }
+body.site .dq { display: flex; gap: 12px; font-size: 12px; }
 #add { display: inline-flex; align-items: center; gap: 6px; }
 #add svg { width: 16px; height: 16px; flex: none; } /* Lucide "plus", ISC */
 body.site .pipes small { font: 500 11px var(--body); opacity: .75; }
@@ -183,7 +191,7 @@ document.getElementById('lk').addEventListener('submit', function (e) {
       <label class="f" for="f-pipe"><span>Pipeline</span><select id="f-pipe"></select></label>
       <label class="f" for="f-stage"><span>Stage</span><select id="f-stage"></select></label>
       <label class="f wide" for="f-next"><span>Next action</span><input id="f-next" maxlength="200" placeholder="What you do next"></label>
-      <label class="f" for="f-date"><span>Action date</span><input id="f-date" inputmode="numeric" maxlength="10" placeholder="YYYY-MM-DD" autocomplete="off"></label>
+      <div class="f"><label for="f-date"><span>Action date</span></label><div class="dt"><input id="f-date" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" autocomplete="off"><button type="button" class="calb" id="f-cal" aria-label="Open calendar" title="Open calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></button><input type="date" id="f-pick" tabindex="-1" aria-hidden="true"></div><div class="dq"><button type="button" class="lnk" data-add="0">Today</button><button type="button" class="lnk" data-add="1">Tomorrow</button><button type="button" class="lnk" data-add="7">+1 week</button><button type="button" class="lnk" data-add="">Clear</button></div></div>
       <label class="f" for="f-link"><span>Link (https://)</span><input id="f-link" maxlength="300" placeholder="LinkedIn, website"></label>
       <label class="f wide" for="f-notes"><span>Notes</span><textarea id="f-notes" maxlength="4000"></textarea></label>
       <label class="chk" for="f-lost"><input type="checkbox" id="f-lost"> Closed lost</label>
@@ -368,7 +376,7 @@ function openEdit(id){
   $("f-pipe").value = d.pipe; formPipe();
   $("dlg-h").textContent = (id ? "Edit " : "New ")+PIPE[d.pipe].noun;
   $("f-company").value=d.company; $("f-contact").value=d.contact;
-  $("f-stage").value=d.stage; $("f-next").value=d.next; $("f-date").value=d.nextDate;
+  $("f-stage").value=d.stage; $("f-next").value=d.next; $("f-date").value=toUi(d.nextDate);
   $("f-link").value=d.link; $("f-notes").value=d.notes; $("f-lost").checked=d.lost;
   $("f-err").textContent=""; $("f-del").hidden=!id; $("f-del").textContent="Delete";
   $("dlg").showModal(); $("f-company").focus();
@@ -379,8 +387,8 @@ $("form").addEventListener("submit", function(e){
   if(!company){ $("f-err").textContent="Enter the name."; $("f-company").focus(); return; }
   var link = $("f-link").value.trim();
   if(link && link.indexOf("https://")!==0){ $("f-err").textContent="The link must start with https://"; $("f-link").focus(); return; }
-  var nd = $("f-date").value.trim();
-  if(nd && !(isDate(nd) && !isNaN(new Date(nd+"T00:00:00")))){ $("f-err").textContent="Enter the action date as YYYY-MM-DD."; $("f-date").focus(); return; }
+  var ndUi = $("f-date").value.trim(), nd = ndUi ? toIso(ndUi) : "";
+  if(ndUi && !nd){ $("f-err").textContent="Enter the action date as DD-MM-YYYY."; $("f-date").focus(); return; }
   var now = new Date().toISOString();
   var prev = editId ? deals.find(function(x){ return x.id===editId; }) : null;
   var d = norm({
@@ -391,6 +399,35 @@ $("form").addEventListener("submit", function(e){
   if(prev) deals[deals.indexOf(prev)] = d; else deals.push(d);
   refocus = "co-"+d.id;
   $("dlg").close(); save(); render();
+});
+/* Action date: shown as DD-MM-YYYY, stored as YYYY-MM-DD */
+function toUi(iso){ return isDate(iso) ? iso.slice(8,10)+"-"+iso.slice(5,7)+"-"+iso.slice(0,4) : ""; }
+function toIso(ui){
+  var m = /^(\d{1,2})[-.\/](\d{1,2})[-.\/](\d{4})$/.exec(ui); if(!m) return "";
+  var dd=+m[1], mm=+m[2], yy=+m[3], t=new Date(yy, mm-1, dd);
+  if(t.getFullYear()!==yy || t.getMonth()!==mm-1 || t.getDate()!==dd) return "";
+  return yy+"-"+("0"+mm).slice(-2)+"-"+("0"+dd).slice(-2);
+}
+function isoOf(t){ return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2); }
+$("f-date").addEventListener("input", function(e){
+  if(e.inputType && e.inputType.indexOf("delete")===0) return;
+  if(this.selectionStart!==this.value.length) return; /* editing in the middle: leave as typed */
+  var dg = this.value.replace(/\D/g,"").slice(0,8);
+  var out = dg.slice(0,2); if(dg.length>2) out += "-"+dg.slice(2,4); if(dg.length>4) out += "-"+dg.slice(4);
+  if(dg.length===2 || dg.length===4) out += "-";
+  this.value = out;
+});
+$("f-cal").addEventListener("click", function(){
+  var pk = $("f-pick"); pk.value = toIso($("f-date").value.trim()) || isoOf(new Date());
+  try { pk.showPicker(); } catch(x) { pk.focus(); pk.click(); }
+});
+$("f-pick").addEventListener("change", function(){ if(this.value){ $("f-date").value = toUi(this.value); $("f-err").textContent=""; } });
+document.querySelectorAll(".dq [data-add]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var a = b.getAttribute("data-add");
+    if(a===""){ $("f-date").value=""; return; }
+    var t = new Date(); t.setDate(t.getDate()+(+a)); $("f-date").value = toUi(isoOf(t)); $("f-err").textContent="";
+  });
 });
 $("f-cancel").addEventListener("click", function(){ $("dlg").close(); });
 $("f-del").addEventListener("click", function(){
