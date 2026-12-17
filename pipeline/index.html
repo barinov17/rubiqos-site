@@ -73,6 +73,8 @@ body.site .pipes button { font: 500 12px/16px var(--body); color: var(--ink); ba
 body.site .pipes button:hover { background: var(--accent-soft); }
 body.site .pipes button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 body.site .pipes button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+#add { display: inline-flex; align-items: center; gap: 6px; }
+#add svg { width: 16px; height: 16px; flex: none; } /* Lucide "plus", ISC */
 body.site .pipes small { font: 500 11px var(--body); opacity: .75; }
 /* page code (founder 2026-12-15): a courtesy lock like /access/, checked in the browser; it keeps a casual visitor out, it is not security */
 html.lk .wrap { display: none; }
@@ -159,7 +161,7 @@ document.getElementById('lk').addEventListener('submit', function (e) {
   <div class="head">
     <h1>Pipeline</h1>
     <div class="pipes" id="pipes" role="tablist" aria-label="Pipeline"></div>
-    <button class="btn primary" id="add" type="button">New deal</button>
+    <button class="btn primary" id="add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add</button>
   </div>
   <div class="note" id="note" role="status" hidden></div>
   <div class="board" id="board"></div>
@@ -348,7 +350,6 @@ function formPipe(){
 }
 function render(){
   renderPipes();
-  $("add").textContent = "New "+cur.noun;
   renderBoard();
   $("exp").disabled = !deals.length;
   if(refocus){ var el=$(refocus); if(el && !el.disabled) el.focus(); refocus=null; }
