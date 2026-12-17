@@ -66,14 +66,13 @@
   body.site .fa div { display: flex; gap: 8px; }
   body.site .err { color: var(--bad); min-height: 1.2em; margin: 0; font-size: 13px; }
   @media (max-width: 760px) { body.site .fg { grid-template-columns: 1fr; } }
-.pipes { display: inline-flex; margin: 0; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; background: var(--card); }
-body.site .pipes button { font: 500 12px/16px var(--body); color: var(--ink); background: none; border: 0; border-left: 1px solid var(--line); padding: 4px 10px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.pipes { display: inline-flex; gap: 6px; margin: 0; }
+body.site .pipes button { font: 500 12px/16px var(--body); color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 10px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
 .pipes .pi { display: inline-flex; width: 14px; height: 14px; }
 .pipes .pi svg { width: 14px; height: 14px; }
-.pipes button:first-child { border-left: 0; }
-.pipes button:hover { background: var(--accent-soft); }
-.pipes button.on { background: var(--accent); color: #fff; }
-.pipes button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+body.site .pipes button:hover { background: var(--accent-soft); }
+body.site .pipes button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+body.site .pipes button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 body.site .pipes small { font: 500 11px var(--body); opacity: .75; }
 /* page code (founder 2026-12-15): a courtesy lock like /access/, checked in the browser; it keeps a casual visitor out, it is not security */
 html.lk .wrap { display: none; }
